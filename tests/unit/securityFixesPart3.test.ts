@@ -43,7 +43,7 @@ describe('Part 3: Open redirect validation & per-request deleted account checks'
     expect(getSafeNextPath('/\\evil.com', '/dashboard/github')).toBe('/dashboard/github');
 
     expect(getSafeNextPath('/dashboard')).toBe('/dashboard');
-    expect(getSafeNextPath('/reset-password')).toBe('/reset-password');
+    expect(getSafeNextPath('/onboarding')).toBe('/onboarding');
     expect(getSafeNextPath('/dashboard/projects?tab=skills#top', '/dashboard/github')).toBe(
       '/dashboard/projects?tab=skills#top',
     );

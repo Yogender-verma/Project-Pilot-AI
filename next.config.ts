@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'avatars.githubusercontent.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+        pathname: '/a/**',
+      },
     ],
   },
   async headers() {
@@ -41,7 +46,7 @@ const nextConfig: NextConfig = {
               "object-src 'none'",
               "script-src 'self' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://avatars.githubusercontent.com https://*.supabase.co https://i.ytimg.com",
+              "img-src 'self' data: blob: https://avatars.githubusercontent.com https://lh3.googleusercontent.com https://*.supabase.co https://i.ytimg.com",
               "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.github.com",
               "font-src 'self' data:",
             ].join('; '),

@@ -19,8 +19,11 @@ export async function syncSupabaseUser(authUser: SupabaseUser) {
 
   const isEmailVerified = Boolean(
     authUser.email_confirmed_at ||
+      authUser.app_metadata?.provider === 'google' ||
       authUser.identities?.some(
-        (identity) => identity.provider !== 'email' || identity.identity_data?.email_verified,
+        (identity) =>
+          (identity.provider === 'google' && identity.identity_data?.email_verified !== false) ||
+          (identity.provider !== 'email' && Boolean(identity.identity_data?.email_verified)),
       ),
   );
 

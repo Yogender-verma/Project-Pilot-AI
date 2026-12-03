@@ -145,11 +145,7 @@
       "roleChangeMax": 5,
       "roleChangeWindowMs": 600000,
       "roleChangeDailyMax": 10,
-      "roleChangeDailyWindowMs": 86400000,
-      "authIpMax": 120,
-      "authIpWindowMs": 900000,
-      "authEmailMax": 5,
-      "authEmailWindowMs": 900000
+      "roleChangeDailyWindowMs": 86400000
     }
   },
   {

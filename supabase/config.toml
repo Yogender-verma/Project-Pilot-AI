@@ -1,0 +1,22 @@
+# Supabase CLI & Auth Configuration for ProjectPilot AI (Google OAuth only)
+# Never put the Google Client Secret in git; set SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET in Supabase Dashboard.
+
+project_id = "coopcjgqcxqoyupsczsd"
+
+[auth]
+enabled = true
+site_url = "https://projectpilotai-6i2j.vercel.app"
+additional_redirect_urls = ["https://projectpilotai-6i2j.vercel.app/**", "http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+
+[auth.email]
+enable_signup = false
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false

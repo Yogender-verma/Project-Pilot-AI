@@ -206,9 +206,6 @@ describe('Part A: Rate limits and error message sanitization', () => {
         exchangeCodeForSession: vi.fn(async () => ({
           error: { message: 'Internal GoTrue token verifier detail xyz' },
         })),
-        verifyOtp: vi.fn(async () => ({
-          error: { message: 'OTP internal table mismatch' },
-        })),
         getUser: vi.fn(async () => ({ data: { user: null } })),
       },
     });
@@ -218,11 +215,5 @@ describe('Part A: Rate limits and error message sanitization', () => {
     const codeLoc = decodeURIComponent(codeRes.headers.get('location') || '');
     expect(codeLoc).toContain('/login?error=');
     expect(codeLoc).not.toContain('Internal GoTrue');
-
-    const otpReq = new NextRequest('http://localhost:3000/auth/callback?token_hash=abc&type=email');
-    const otpRes = await authCallbackGet(otpReq);
-    const otpLoc = decodeURIComponent(otpRes.headers.get('location') || '');
-    expect(otpLoc).toContain('/login?error=');
-    expect(otpLoc).not.toContain('OTP internal table');
   });
 });

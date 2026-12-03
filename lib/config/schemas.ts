@@ -118,10 +118,6 @@ export const rateLimitsConfigSchema = z.object({
   roleChangeWindowMs: z.number().int().positive(),
   roleChangeDailyMax: z.number().int().positive(),
   roleChangeDailyWindowMs: z.number().int().positive().default(86_400_000),
-  authIpMax: z.number().int().positive().default(120),
-  authIpWindowMs: z.number().int().positive().default(900_000),
-  authEmailMax: z.number().int().positive().default(5),
-  authEmailWindowMs: z.number().int().positive().default(900_000),
 });
 
 export const cacheConfigSchema = z.object({

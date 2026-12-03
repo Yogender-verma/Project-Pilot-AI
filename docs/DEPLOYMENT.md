@@ -19,7 +19,7 @@
 - `SUPABASE_SERVICE_ROLE_KEY` — Server-only admin key (used strictly on server routes/workers)
 - `GOOGLE_GENERATIVE_AI_API_KEY` — Google Gemini API key
 - `CRON_SECRET` — Random high-entropy bearer secret (>= 16 chars, matches Vercel Cron authorization)
-- `NEXT_PUBLIC_APP_URL` — Canonical deployment origin (`https://...`)
+- `NEXT_PUBLIC_APP_URL` — Canonical deployment origin (`https://projectpilotai-6i2j.vercel.app`)
 
 ### Recommended / Feature Integrations
 - `TOKEN_ENCRYPTION_KEY` — 32-byte key (64 hex chars or 44-char base64) for AES-256-GCM GitHub token encryption
@@ -54,6 +54,21 @@ Run migrations and idempotent seeding from a trusted CI/operator environment usi
    ```bash
    npx prisma migrate status
    ```
+
+## Supabase Auth: Google-Only OAuth Setup
+
+ProjectPilot AI authenticates users exclusively via Google OAuth through Supabase (`supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: getAuthRedirectUrl('/auth/callback') } })`), matching [supabase/config.toml](../supabase/config.toml).
+
+1. **Google Cloud Console:**
+   - Create/select a Google Cloud project and configure the **OAuth consent screen** as **External** and **Publish App** (leave **Testing** mode so any Gmail user can sign in).
+   - Create an **OAuth client ID** (**Web application**) with:
+     - **Authorized JavaScript origins:** `https://projectpilotai-6i2j.vercel.app` and `http://localhost:3000`
+     - **Authorized redirect URI:** `https://coopcjgqcxqoyupsczsd.supabase.co/auth/v1/callback`
+2. **Supabase Dashboard:**
+   - Go to **Authentication -> Providers -> Google**, enable it, and enter your Google Client ID and Client Secret (never commit the Google Client Secret to git or `.env` files).
+   - Go to **Authentication -> URL Configuration**, set **Site URL** to `https://projectpilotai-6i2j.vercel.app`, and add `https://projectpilotai-6i2j.vercel.app/**` and `http://localhost:3000/**` under **Redirect URLs**.
+3. **Vercel Environment:**
+   - Set `NEXT_PUBLIC_APP_URL` to `https://projectpilotai-6i2j.vercel.app` and redeploy.
 
 ## Post-Deploy Smoke Checks
 1. Confirm `GET /` and `GET /login` render cleanly with security headers present.

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { UserAvatarImage } from '@/components/ui/UserAvatarImage';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -894,18 +894,12 @@ export default function SettingsPage({
             <CardContent>
               <div className="p-4 bg-white/5 rounded-xl border border-white/5 flex flex-col sm:flex-row items-center gap-6 mb-6 text-xs sm:text-sm">
                 <div className="relative w-20 h-20 rounded-full border border-white/10 bg-white/5 flex items-center justify-center overflow-hidden shrink-0 group">
-                  {previewUrl ? (
-                    <Image
-                      src={previewUrl}
-                      alt="Profile Avatar Preview"
-                      width={80}
-                      height={80}
-                      className="w-full h-full object-cover"
-                      unoptimized={previewUrl.startsWith('data:') || previewUrl.startsWith('blob:')}
-                    />
-                  ) : (
-                    <UserIcon className="w-8 h-8 text-slate-500" />
-                  )}
+                  <UserAvatarImage
+                    src={previewUrl}
+                    alt="Profile Avatar Preview"
+                    size={80}
+                    fallback={<UserIcon className="w-8 h-8 text-slate-500" aria-hidden="true" />}
+                  />
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}

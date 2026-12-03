@@ -18,7 +18,7 @@ import {
   Settings,
   User as UserIcon
 } from 'lucide-react';
-import Image from 'next/image';
+import { UserAvatarImage } from '@/components/ui/UserAvatarImage';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React from 'react';
@@ -168,18 +168,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => 
           style={!collapsed ? { backgroundColor: 'var(--hover-bg)' } : {}}
         >
           <div className="w-10 h-10 rounded-full overflow-hidden border accent-border flex items-center justify-center accent-bg-hover shrink-0">
-            {displayUser.avatarUrl ? (
-              <Image
-                src={displayUser.avatarUrl}
-                alt={`${displayUser.name}'s profile avatar`}
-                width={40}
-                height={40}
-                className="w-full h-full object-cover"
-                unoptimized={displayUser.avatarUrl.startsWith('data:') || displayUser.avatarUrl.startsWith('blob:')}
-              />
-            ) : (
-              <UserIcon className="w-5 h-5 accent-text" aria-hidden="true" />
-            )}
+            <UserAvatarImage
+              src={displayUser.avatarUrl}
+              alt={`${displayUser.name}'s profile avatar`}
+              size={40}
+              fallback={<UserIcon className="w-5 h-5 accent-text" aria-hidden="true" />}
+            />
           </div>
           {!collapsed && (
             <div className="truncate flex-1">

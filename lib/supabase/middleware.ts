@@ -6,7 +6,6 @@ const PROTECTED_PREFIXES = [
   '/onboarding',
   '/auth-callback',
   '/restore-account',
-  '/reset-password',
 ];
 
 function isProtectedPath(pathname: string): boolean {

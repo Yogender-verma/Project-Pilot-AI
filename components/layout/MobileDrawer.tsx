@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { UserAvatarImage } from '@/components/ui/UserAvatarImage';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { createClient } from '@/lib/supabase/client';
@@ -317,21 +317,18 @@ style={{
     backgroundColor: "rgba(var(--color-primary-rgb),0.10)",
   }}
 >
-                  {displayUser.avatarUrl ? (
-                    <Image
-                      src={displayUser.avatarUrl}
-                      alt={`${displayUser.name}'s profile avatar`}
-                      width={40}
-                      height={40}
-                      className="w-full h-full object-cover"
-                      unoptimized={displayUser.avatarUrl.startsWith('data:') || displayUser.avatarUrl.startsWith('blob:')}
-                    />
-                  ) : (
-                    <UserIcon
-  className="w-4.5 h-4.5"
-  style={{ color: "var(--color-primary)" }}
-/>
-                  )}
+                  <UserAvatarImage
+                    src={displayUser.avatarUrl}
+                    alt={`${displayUser.name}'s profile avatar`}
+                    size={40}
+                    fallback={
+                      <UserIcon
+                        className="w-4.5 h-4.5"
+                        style={{ color: "var(--color-primary)" }}
+                        aria-hidden="true"
+                      />
+                    }
+                  />
                 </div>
                 <div className="truncate flex-1">
                   <h4 className="text-xs sm:text-sm font-bold truncate" style={{ color: 'var(--text-primary)' }}>
