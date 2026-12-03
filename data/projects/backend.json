@@ -1,0 +1,1044 @@
+{
+  "roleSlug": "backend",
+  "templates": [
+    {
+      "level": "EASY",
+      "orderIndex": 1,
+      "title": "Notes REST API",
+      "summary": "A CRUD API for notes with validation and proper status codes.",
+      "guide": "1. Set up a Node.js project with Express. 2. Define routes: GET/POST /notes, GET/PUT/DELETE /notes/:id. 3. Store notes in a JSON file first, then in memory with an id generator. 4. Validate request bodies and return correct HTTP status codes (201, 400, 404). 5. Add a central error handler. 6. Document each endpoint in the README with example requests.",
+      "theory": {
+        "plan": "Build a clean REST service for creating, reading, updating, and deleting personal notes. Start by sketching the resource contract (endpoints, JSON shapes, HTTP status codes), then stand up the Express server, build CRUD handlers around a repository module, add schema validation with central error handling, and finish with curl examples in a README.",
+        "techStack": [
+          { "name": "Node.js", "why": "Fast JavaScript runtime ideal for lightweight JSON APIs and quick iteration." },
+          { "name": "Express", "why": "Minimal HTTP router and middleware pipeline that makes REST route structure explicit." },
+          { "name": "REST & HTTP", "why": "Standard status codes (200, 201, 400, 404) and verbs (GET, POST, PUT, DELETE) make any client integration predictable." },
+          { "name": "Git", "why": "Tracks incremental milestones from initial setup through documentation." }
+        ],
+        "architecture": "Requests enter Express -> JSON body parser -> request validation middleware -> notes route handlers -> in-memory / JSON file store -> JSON response formatter, with uncaught errors funnelled into one final 4-argument Express error middleware.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan API contract and scaffold server",
+            "whatToBuild": "Design the Note JSON shape (id, title, body, createdAt, updatedAt), list all 5 REST endpoints in docs or comments, initialize package.json, and boot an Express server with a /health route.",
+            "commonMistakes": [
+              "Using verbs in URLs like /createNote instead of POST /notes.",
+              "Forgetting express.json() middleware so req.body stays undefined."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Setup notes store and base routes",
+            "whatToBuild": "Create a storage module supporting JSON-file or in-memory persistence with unique IDs and implement GET /notes and POST /notes.",
+            "commonMistakes": [
+              "Mutating route handler arrays inline without a clean storage abstraction.",
+              "Returning HTTP 200 instead of 201 Created when inserting a new note."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement full CRUD and 404 handling",
+            "whatToBuild": "Add GET /notes/:id, PUT /notes/:id, and DELETE /notes/:id endpoints, returning HTTP 404 when the requested note ID does not exist.",
+            "commonMistakes": [
+              "Coercing missing IDs into null responses with HTTP 200 instead of 404.",
+              "Allowing callers to overwrite server-controlled fields like id or createdAt."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add request validation, error handler, and tests",
+            "whatToBuild": "Validate title/body fields with clear 400 error payloads, add a central Express error handler, and verify status codes across happy and invalid paths.",
+            "commonMistakes": [
+              "Throwing raw stack traces back to clients in production JSON responses.",
+              "Duplicating try/catch error formatting in every single route handler."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Publish repository and API README",
+            "whatToBuild": "Add .env.example, clean startup scripts, curl/HTTP request examples for every endpoint, and push the completed API to GitHub.",
+            "commonMistakes": [
+              "Committing node_modules or local .env files into Git.",
+              "Documenting outdated route paths that do not match the server code."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 8,
+      "readinessImpact": 2,
+      "skillSlugs": [
+        "nodejs",
+        "express",
+        "rest-api",
+        "http",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan contract and initialize server",
+          "commitMessage": "feat: plan notes API contract and initialize Express server",
+          "description": "Node.js project configured with Express and a working health endpoint.",
+          "expectedOutcome": "GET /health responds 200 JSON and API contract is outlined.",
+          "detectionHint": "dependency:express path:package.json"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Notes store and create/list routes",
+          "commitMessage": "feat: implement notes storage and POST/GET endpoints",
+          "description": "Notes can be created with generated IDs and listed cleanly.",
+          "expectedOutcome": "POST /notes returns 201 and GET /notes returns persisted items.",
+          "detectionHint": "path:routes/** OR path:src/routes/**"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Single-note read, update, and delete",
+          "commitMessage": "feat: add GET, PUT, and DELETE handlers for notes by id",
+          "description": "Complete CRUD operations with 404 handling for unknown IDs.",
+          "expectedOutcome": "Missing note IDs return 404 while updates and deletes persist.",
+          "detectionHint": "path:**/notes*"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Input validation, error middleware, and tests",
+          "commitMessage": "test: add payload validation, central error handler, and route checks",
+          "description": "Bad payloads return 400 and unexpected errors pass through one handler.",
+          "expectedOutcome": "Invalid request bodies return structured 400 JSON without crashing.",
+          "detectionHint": "dependency:zod OR dependency:joi OR path:**/error*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "README documentation and clean repo setup",
+          "commitMessage": "docs: document notes API endpoints and setup instructions",
+          "description": "README lists setup steps, env vars, and curl examples for every route.",
+          "expectedOutcome": "Anyone cloning the repo can run the API and test every route.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 2,
+      "title": "URL Shortener",
+      "summary": "Shorten links, redirect visitors, and count clicks.",
+      "guide": "1. Design a links table: id, code, original_url, clicks, created_at. 2. Generate unique short codes and handle collisions. 3. POST /shorten validates the URL and returns the short link. 4. GET /:code redirects (HTTP 302) and increments the click count. 5. Add GET /stats/:code. 6. Reject invalid URLs and unknown codes cleanly.",
+      "theory": {
+        "plan": "Build a reliable URL shortener backed by PostgreSQL. First plan the short-code strategy and links schema, then set up Express and PostgreSQL, build POST /shorten and GET /:code redirection with atomic click counting, add analytics and URL validation tests, and finish with deployment/README notes.",
+        "techStack": [
+          { "name": "PostgreSQL & SQL", "why": "Unique index constraints guarantee no two long URLs accidentally collide on the same short code." },
+          { "name": "Node.js & Express", "why": "Handles fast HTTP redirects and JSON POST endpoints with minimal overhead." },
+          { "name": "HTTP Redirects", "why": "Understanding 301 vs 302 prevents browser caching from hiding future click analytics." }
+        ],
+        "architecture": "Client calls POST /shorten -> URL validator (http/https only) -> short-code generator -> PostgreSQL links table. Visitor hits GET /:code -> atomic UPDATE links SET clicks = clicks + 1 WHERE code = $1 RETURNING original_url -> 302 Location redirect.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan code generation and database schema",
+            "whatToBuild": "Design the links table (id, code UNIQUE, original_url, clicks, created_at) and document collision retry rules before writing routes.",
+            "commonMistakes": [
+              "Using HTTP 301 permanent redirects, which causes browsers to skip your server and miss click counts.",
+              "Not indexing the code column, causing slow table scans on every redirect."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Set up Express server and links migration",
+            "whatToBuild": "Connect Node.js to PostgreSQL via environment config and run the migration creating the links table with a unique code index.",
+            "commonMistakes": [
+              "Hardcoding database passwords in source instead of DATABASE_URL.",
+              "Forgetting NOT NULL defaults on clicks = 0."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement shorten and redirect endpoints",
+            "whatToBuild": "Build POST /shorten generating collision-safe base62/random codes and GET /:code redirecting via 302 while atomically incrementing clicks.",
+            "commonMistakes": [
+              "Doing SELECT clicks then UPDATE clicks = old + 1, which loses counts under concurrent traffic.",
+              "Generating predictable sequential IDs when non-guessable codes are preferred."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add stats endpoint, strict URL validation, and tests",
+            "whatToBuild": "Validate incoming URLs to allow only valid http/https URLs (rejecting javascript: URIs), add GET /stats/:code, and test invalid URLs/missing codes.",
+            "commonMistakes": [
+              "Allowing arbitrary URL schemes like javascript: or data: to be shortened into redirects.",
+              "Returning 500 instead of 404 when a short code does not exist."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document schema, env vars, and usage",
+            "whatToBuild": "Add .env.example and README documentation showing database migration commands and example shorten/redirect/stats calls.",
+            "commonMistakes": [
+              "Omitting BASE_URL configuration so returned short URLs hardcode localhost.",
+              "Leaving test records in migrations without a repeatable script."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 10,
+      "readinessImpact": 2,
+      "skillSlugs": [
+        "nodejs",
+        "express",
+        "sql",
+        "postgresql",
+        "http"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Design schema and setup Postgres table",
+          "commitMessage": "feat: add links schema and unique short code index",
+          "description": "Links SQL table/migration created with unique code index.",
+          "expectedOutcome": "Migration applies cleanly with id, code, original_url, clicks, and created_at.",
+          "detectionHint": "path:**/migrations/** OR path:schema.sql OR path:prisma/schema.prisma"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement POST /shorten endpoint",
+          "commitMessage": "feat: implement POST /shorten with unique code generation",
+          "description": "Server generates collision-safe short codes and persists links.",
+          "expectedOutcome": "POST /shorten saves the URL and returns 201 with the short code.",
+          "detectionHint": "path:**/shorten* OR path:routes/**"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Redirect and atomic click tracking",
+          "commitMessage": "feat: add 302 redirect endpoint with atomic click increment",
+          "description": "Visiting /:code redirects with HTTP 302 and increments clicks.",
+          "expectedOutcome": "Browser redirects to original_url and clicks increases by 1 per hit.",
+          "detectionHint": "path:**/redirect* OR path:src/routes/**"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Stats route, URL validation, and tests",
+          "commitMessage": "test: validate http/https URLs and add stats endpoint checks",
+          "description": "GET /stats/:code works and non-http URLs are rejected with 400.",
+          "expectedOutcome": "Invalid URLs return 400; unknown codes return 404; stats reflect clicks.",
+          "detectionHint": "dependency:zod OR dependency:validator OR path:**/stats*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document setup and example requests",
+          "commitMessage": "docs: document URL shortener setup and endpoint usage",
+          "description": "README covers .env variables, migration, and curl tests.",
+          "expectedOutcome": "Repository contains clear run instructions and .env.example.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 3,
+      "title": "Task Tracker API with a Database",
+      "summary": "A task API backed by PostgreSQL using an ORM.",
+      "guide": "1. Create a PostgreSQL database and connect with an ORM such as Prisma. 2. Model users and tasks with a one-to-many relation. 3. Build CRUD endpoints with filtering by status and pagination. 4. Run migrations and add seed data. 5. Keep the database URL in environment variables. 6. Write a README explaining the schema.",
+      "theory": {
+        "plan": "Move beyond single-table scripts by modeling a real relational database with Users and Tasks linked via foreign keys. You will set up an ORM (Prisma or Drizzle), build relational CRUD endpoints with filtering and pagination, write a repeatable seed script, verify edge cases, and document the ER schema.",
+        "techStack": [
+          { "name": "PostgreSQL & SQL", "why": "Foreign key constraints enforce referential integrity between users and their tasks." },
+          { "name": "ORM (Prisma/Drizzle)", "why": "Generates type-safe queries and trackable database migrations." },
+          { "name": "Node.js & REST", "why": "Exposes clean filtering (?status=done) and pagination (?page=1&limit=10) parameters." },
+          { "name": "Git", "why": "Keeps schema migrations paired cleanly with the application code that uses them." }
+        ],
+        "architecture": "Express API receives query params -> validates pagination/filter args -> calls ORM service layer -> executes indexed relational SQL queries scoped by userId -> returns paginated { items, total, page, totalPages } JSON.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan schema relations and query patterns",
+            "whatToBuild": "Sketch User (one) -> Task (many) schema with status enum, dueDate, indexes on (userId, status), and API query contract.",
+            "commonMistakes": [
+              "Omitting an index on userId foreign keys, slowing down per-user task queries.",
+              "Storing status as free text without validating allowed values."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Configure ORM, migrations, and DATABASE_URL",
+            "whatToBuild": "Initialize ORM config, read DATABASE_URL from env with .env.example, and apply the initial migration creating users and tasks tables.",
+            "commonMistakes": [
+              "Using db push without migration files in teams/CI pipelines.",
+              "Hardcoding local credentials instead of reading process.env.DATABASE_URL."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build relational CRUD endpoints",
+            "whatToBuild": "Implement user and task endpoints ensuring tasks reference an existing user and returning 400/404 cleanly on invalid user IDs.",
+            "commonMistakes": [
+              "Trusting raw request fields directly in ORM update() calls (mass assignment).",
+              "Leaving orphaned tasks when deleting a parent user."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add filtering, pagination, seed script, and tests",
+            "whatToBuild": "Support status filters and bounded page/limit pagination, write an idempotent seed script, and test filtering/sorting.",
+            "commonMistakes": [
+              "Allowing ?limit=1000000 without capping maximum page size.",
+              "Making seed scripts crash if run twice instead of upserting."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document schema diagram and runbook",
+            "whatToBuild": "Write a concise README explaining the User->Task relation, migration command, seed command, and sample queries.",
+            "commonMistakes": [
+              "Forgetting to document required seed commands for reviewers.",
+              "Leaving stale column names in API docs after renaming fields."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 12,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "postgresql",
+        "sql",
+        "orm",
+        "rest-api",
+        "nodejs",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan and migrate relational schema",
+          "commitMessage": "feat: add relational users and tasks database schema",
+          "description": "Users and tasks one-to-many tables created with migration and indexes.",
+          "expectedOutcome": "Migration creates User and Task tables with foreign key relation.",
+          "detectionHint": "path:prisma/schema.prisma OR path:**/migrations/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Database connection and env config",
+          "commitMessage": "chore: configure ORM client with DATABASE_URL env variable",
+          "description": "App reads DATABASE_URL cleanly and provides .env.example.",
+          "expectedOutcome": "Server connects to PostgreSQL without hardcoded credentials.",
+          "detectionHint": "path:.env.example"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement task CRUD linked to users",
+          "commitMessage": "feat: implement relational CRUD endpoints for tasks",
+          "description": "Create, read, update, and delete tasks linked to valid users.",
+          "expectedOutcome": "Tasks store userId relation and return structured JSON.",
+          "detectionHint": "path:routes/** OR path:src/routes/**"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Filtering, pagination, seed, and tests",
+          "commitMessage": "test: add status filtering, pagination, and seed script tests",
+          "description": "Bounded pagination, status filter, and idempotent seed script tested.",
+          "expectedOutcome": "GET /tasks filters by status and caps page size safely.",
+          "detectionHint": "path:**/seed* OR path:**/tasks*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "README with schema and setup guide",
+          "commitMessage": "docs: document database relations, seeding, and task endpoints",
+          "description": "README explains migrations, schema relations, and API calls.",
+          "expectedOutcome": "Reviewer can migrate, seed, and query the API in 3 commands.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 1,
+      "title": "Blog API with Authentication",
+      "summary": "Register, log in, and protect routes with JWT and roles.",
+      "guide": "1. Add users with hashed passwords (bcrypt). 2. Build register and login endpoints returning a signed JWT with an expiry. 3. Write middleware that verifies the token. 4. Add roles (author, admin) and enforce them on routes. 5. Only authors can edit their own posts. 6. Add integration tests for auth success and failure. 7. Add rate limiting on login.",
+      "theory": {
+        "plan": "Secure a multi-user blog API with authentication, role-based access control, ownership checks, and brute-force protection. Start with a clear auth & ownership matrix, configure password hashing and JWT verification middleware, protect post mutations by authorId or admin role, add rate limiting and integration tests, and document security headers/env setup.",
+        "techStack": [
+          { "name": "Authentication & Security", "why": "Bcrypt/argon2 hashing + short-lived signed JWTs protect user accounts even if data leaks." },
+          { "name": "Express & PostgreSQL", "why": "Middleware intercepts tokens cleanly before hitting relational post/user queries." },
+          { "name": "Automated Testing", "why": "Auth bugs often fail silently (e.g., forgetting ownership checks); integration tests lock down 401 and 403 paths." }
+        ],
+        "architecture": "Client submits credentials -> /auth/login (rate-limited) -> bcrypt.compare -> signed JWT (sub, role, exp). Protected routes run authenticateToken middleware (401 on missing/bad token) -> post handler verifies post.authorId === req.user.id OR role === 'ADMIN' (403 otherwise).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan user roles, JWT claims, and password security",
+            "whatToBuild": "Design User (email UNIQUE, passwordHash, role ENUM) and Post (authorId FK) models, plus an authorization matrix for guest, author, and admin.",
+            "commonMistakes": [
+              "Returning passwordHash inside User JSON responses.",
+              "Signing JWTs with empty or fallback hardcoded secrets."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Implement signup, bcrypt hashing, and JWT login",
+            "whatToBuild": "Build POST /auth/register hashing passwords with bcrypt (10+ salt rounds) and POST /auth/login issuing signed expiring JWTs.",
+            "commonMistakes": [
+              "Returning different error messages for 'user not found' vs 'wrong password' (user enumeration).",
+              "Setting JWT without an expiresIn option."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build auth middleware and ownership-scoped posts CRUD",
+            "whatToBuild": "Verify Authorization: Bearer tokens in middleware and ensure PUT/DELETE /posts/:id enforce author ownership or admin role.",
+            "commonMistakes": [
+              "Trusting an authorId sent in req.body instead of req.user.id from the verified token.",
+              "Checking only login status (401) while forgetting ownership checks (403)."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add login rate limiting and integration test suite",
+            "whatToBuild": "Throttle repeated login attempts per IP/email and write Supertest/Vitest tests verifying 200, 401, 403, and 429 responses.",
+            "commonMistakes": [
+              "Testing only happy paths without testing Cross-User Edit = 403.",
+              "Forgetting to check expired or tampered tokens return 401 cleanly."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document security configuration and README",
+            "whatToBuild": "Document JWT_SECRET generation in .env.example and publish README examples showing protected bearer calls.",
+            "commonMistakes": [
+              "Checking real JWT_SECRET values into .env.example.",
+              "Missing instructions on seeding or creating an admin role."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 20,
+      "readinessImpact": 4,
+      "skillSlugs": [
+        "authentication",
+        "security",
+        "express",
+        "postgresql",
+        "testing",
+        "rest-api"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan user roles and password-hashed schema",
+          "commitMessage": "feat: add user authentication schema with bcrypt password hashing",
+          "description": "Users/posts schema configured and password hashing wired with bcrypt.",
+          "expectedOutcome": "No plaintext passwords stored; passwordHash omitted from responses.",
+          "detectionHint": "dependency:bcrypt OR dependency:bcryptjs OR dependency:argon2"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement register and JWT login endpoints",
+          "commitMessage": "feat: build register and login endpoints returning signed JWT",
+          "description": "Register and login verify passwords and issue expiring JWTs.",
+          "expectedOutcome": "POST /auth/login returns signed token with exp; bad credentials return 401.",
+          "detectionHint": "dependency:jsonwebtoken OR dependency:jose"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Auth middleware and ownership-enforced posts",
+          "commitMessage": "feat: enforce JWT auth middleware and author ownership checks",
+          "description": "Middleware verifies tokens and blocks edits across different authors.",
+          "expectedOutcome": "Unauthenticated requests fail 401; non-owner edits fail 403.",
+          "detectionHint": "path:**/middleware/auth* OR path:**/roles*"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Login rate limiting and integration tests",
+          "commitMessage": "test: add login rate limiting and auth integration tests",
+          "description": "Login rate limiting added alongside automated tests for 401/403/429.",
+          "expectedOutcome": "Test suite proves auth, ownership isolation, and login throttling work.",
+          "detectionHint": "dependency:express-rate-limit OR dependency:supertest"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Security notes and API README",
+          "commitMessage": "docs: document auth endpoints, env variables, and role rules",
+          "description": "README and .env.example document auth flow cleanly.",
+          "expectedOutcome": "Clean setup guide with zero leaked secrets in repository.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 2,
+      "title": "E-commerce Orders API",
+      "summary": "Products, carts, and orders with safe stock handling.",
+      "guide": "1. Model products, carts, orders and order items. 2. Create an order inside a database transaction so stock never goes negative. 3. Handle two users buying the last item at once. 4. Add pagination, sorting and search on products. 5. Version the API (/v1) and document it with OpenAPI. 6. Add tests for the stock edge cases.",
+      "theory": {
+        "plan": "Build a versioned e-commerce backend where stock integrity is mathematically guaranteed under concurrent checkouts. You will model normalized tables, expose searchable product endpoints, wrap order checkout inside atomic database transactions with row locking/conditional updates, prove race-condition safety with concurrent tests, and publish an OpenAPI spec.",
+        "techStack": [
+          { "name": "PostgreSQL & SQL Transactions", "why": "ACID transactions plus conditional UPDATE stock >= qty or FOR UPDATE locks prevent negative inventory." },
+          { "name": "ORM", "why": "Provides clean relational modeling across Products, CartItems, Orders, and OrderItems." },
+          { "name": "API Design & REST", "why": "/v1 prefixing and OpenAPI specs let frontend/mobile consumers integrate safely." },
+          { "name": "Testing", "why": "Concurrent checkout tests via Promise.all prove no overselling happens when 2 buyers hit the last item." }
+        ],
+        "architecture": "Client hits /v1/products (indexed pagination/sort/filter) and POST /v1/orders. Checkout runs INSIDE one transaction: lock product rows in consistent ID order (or atomic UPDATE WHERE stock >= qty), verify stock, insert Order & OrderItems using snapshot prices, clear CartItems, and commit.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Model catalog and order tables with /v1 architecture",
+            "whatToBuild": "Design Product (with priceCents, stock CHECK >= 0), CartItem, Order, and OrderItem (storing unitPrice snapshot) under a versioned /v1 API plan.",
+            "commonMistakes": [
+              "Storing money as floats instead of integer cents.",
+              "Linking OrderItem only to live Product.price without saving unitPrice at purchase time."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Set up searchable product catalog API",
+            "whatToBuild": "Implement GET /v1/products with search query, sorting, bounded pagination, and database indexes.",
+            "commonMistakes": [
+              "Allowing arbitrary sort column strings directly into raw SQL (SQL injection risk).",
+              "Fetching all products in JS before slicing for pagination."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement transactional checkout with concurrency control",
+            "whatToBuild": "Write POST /v1/orders inside prisma.$transaction / BEGIN..COMMIT using atomic stock >= qty updates or SELECT ... FOR UPDATE ordered by productId to avoid deadlocks.",
+            "commonMistakes": [
+              "Checking stock outside the transaction before decrementing inside it (classic TOCTOU race condition).",
+              "Locking products in unsanitized cart order, causing deadlocks under parallel checkouts."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Test parallel stock races and out-of-stock handling",
+            "whatToBuild": "Write automated concurrency tests firing Promise.all on two checkouts for the last 1 item and confirming 1 succeeds and 1 rejects cleanly with 409 Conflict.",
+            "commonMistakes": [
+              "Testing only sequential checkouts while leaving concurrent overselling untested.",
+              "Returning 500 instead of 409 Conflict when inventory is insufficient."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Publish OpenAPI specification and README",
+            "whatToBuild": "Write an openapi.yaml / swagger spec for /v1 endpoints and update README with concurrency notes and test instructions.",
+            "commonMistakes": [
+              "Listing incorrect response status codes in the OpenAPI YAML.",
+              "Leaving API endpoints unversioned after planning /v1."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 25,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "sql",
+        "postgresql",
+        "orm",
+        "api-design",
+        "rest-api",
+        "testing"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Model catalog, cart, and order tables",
+          "commitMessage": "feat: model products, carts, and orders relational schema",
+          "description": "Relational schema with foreign keys, integer cents, and stock checks.",
+          "expectedOutcome": "Migration creates tables cleanly and stores unitPrice snapshots on OrderItem.",
+          "detectionHint": "path:prisma/schema.prisma OR path:**/migrations/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Add searchable, paginated /v1 products API",
+          "commitMessage": "feat: build versioned /v1 products API with search and pagination",
+          "description": "Products list supports search, whitelisted sorting, and pagination.",
+          "expectedOutcome": "GET /v1/products returns paginated results cleanly.",
+          "detectionHint": "path:**/products*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement race-safe transactional checkout",
+          "commitMessage": "feat: add atomic transaction checkout preventing overselling",
+          "description": "Order creation locks inventory inside one transaction so stock never drops below zero.",
+          "expectedOutcome": "Simultaneous orders for last item result in 1 success and 1 conflict rejection.",
+          "detectionHint": "content:transaction OR content:FOR UPDATE"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Write concurrency and stock edge-case tests",
+          "commitMessage": "test: verify concurrent checkout safety and out-of-stock edge cases",
+          "description": "Tests cover zero stock, multi-item rollback, and parallel checkouts.",
+          "expectedOutcome": "Parallel checkout tests pass with zero negative stock.",
+          "detectionHint": "path:**/*.test.* OR path:tests/**"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish OpenAPI spec and README",
+          "commitMessage": "docs: add OpenAPI specification and ecommerce README",
+          "description": "OpenAPI YAML/JSON and README document all /v1 routes cleanly.",
+          "expectedOutcome": "Valid OpenAPI spec checked in and endpoints documented.",
+          "detectionHint": "path:**/openapi* OR path:**/swagger* OR path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 3,
+      "title": "Cached File and Image Service",
+      "summary": "Upload files, cache responses in Redis, and limit abuse.",
+      "guide": "1. Accept uploads with size and type limits. 2. Store files on disk or object storage and keep metadata in the database. 3. Add Redis caching for metadata reads with a TTL and clear it on update. 4. Add per-user rate limiting using Redis counters. 5. Serve files with correct cache headers. 6. Measure response time before and after caching and record it in the README.",
+      "theory": {
+        "plan": "Build a safe media upload and metadata service optimized with Redis caching and HTTP ETag/Cache-Control headers. Plan file security constraints (MIME/magic bytes/size cap), wire file uploads and metadata persistence, layer Redis caching + cache invalidation + Redis rate limiting, test invalid uploads and cache hits, and benchmark read latency in the README.",
+        "techStack": [
+          { "name": "Node.js & Express", "why": "Streams multipart uploads without buffering huge payloads blindly in memory." },
+          { "name": "Redis & Caching", "why": "Sub-millisecond metadata caching and atomic INCR/EXPIRE rate-limit counters." },
+          { "name": "Security & HTTP Headers", "why": "Magic-byte validation stops disguised executables while ETag/Cache-Control cut repeat bandwidth." }
+        ],
+        "architecture": "POST /files -> Redis sliding/fixed window rate limiter -> size/magic-byte check -> disk/object storage + metadata DB write. GET /files/:id -> check Redis metadata cache (`file:<id>`) -> fallback to DB & SETEX -> return JSON or binary stream with Cache-Control and ETag.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan storage limits, Redis keys, and cache invalidation",
+            "whatToBuild": "Define max byte limits, allowed image/PDF MIME types + magic headers, Redis key naming (`file:<id>`, `rl:<user>`), and TTL invalidation strategy.",
+            "commonMistakes": [
+              "Trusting req.file.originalname extension or browser MIME header without inspecting magic bytes.",
+              "Serving user uploads inline as HTML/SVG without Content-Disposition/sanitization (stored XSS)."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build validated upload route and metadata store",
+            "whatToBuild": "Accept multipart file uploads with byte caps, validate magic bytes, save safely with randomized filenames, and record metadata.",
+            "commonMistakes": [
+              "Using user-supplied filenames directly on disk (path traversal vulnerability).",
+              "Deleting DB records on failure without cleaning up partial written files."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Add Redis read-through cache, invalidation, and rate limits",
+            "whatToBuild": "Cache metadata reads in Redis with TTL, DEL keys immediately on file update/delete, and rate limit uploads per user using Redis INCR + EXPIRE.",
+            "commonMistakes": [
+              "Leaving stale metadata in Redis after deleting or renaming a file.",
+              "Forgetting to set an expiry on Redis rate-limit keys so keys grow unbounded."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Set HTTP Cache-Control/ETag headers and write tests",
+            "whatToBuild": "Serve immutable assets with strong Cache-Control/ETag handling (304 Not Modified) and write tests covering oversized files, bad types, cache hits, and rate limits.",
+            "commonMistakes": [
+              "Returning 200 full payload when If-None-Match matches current ETag.",
+              "Failing hard if Redis temporarily disconnects instead of falling back cleanly."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Benchmark latency and write README",
+            "whatToBuild": "Measure p50/p95 read timings with cache cold vs warm and document benchmark metrics and Redis setup in the README.",
+            "commonMistakes": [
+              "Reporting synthetic numbers without specifying sample count or methodology.",
+              "Omitting Docker/Redis startup instructions in README."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 22,
+      "readinessImpact": 4,
+      "skillSlugs": [
+        "redis",
+        "caching",
+        "nodejs",
+        "security",
+        "http",
+        "express"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan limits and validated file upload pipeline",
+          "commitMessage": "feat: add size and magic-byte validated file upload route",
+          "description": "Uploads enforce byte caps, MIME/magic checks, and safe filenames.",
+          "expectedOutcome": "Disallowed file types and oversized payloads reject with 400/413.",
+          "detectionHint": "dependency:multer OR dependency:busboy OR dependency:formidable"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Persist file metadata and storage mapping",
+          "commitMessage": "feat: persist uploaded file metadata and serve downloads safely",
+          "description": "File metadata persisted in DB with path-traversal-safe retrieval.",
+          "expectedOutcome": "Uploaded files have queryable metadata and safe download URLs.",
+          "detectionHint": "path:**/files* OR path:**/uploads*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Redis caching, invalidation, and rate limits",
+          "commitMessage": "feat: add Redis metadata caching, invalidation, and upload limits",
+          "description": "Metadata cached in Redis with TTL, cleared on delete, and uploads rate limited.",
+          "expectedOutcome": "Second metadata read hits Redis; excessive uploads trigger 429.",
+          "detectionHint": "dependency:redis OR dependency:ioredis"
+        },
+        {
+          "orderIndex": 4,
+          "title": "HTTP cache headers and automated tests",
+          "commitMessage": "test: verify ETag 304 responses, invalid uploads, and Redis cache hits",
+          "description": "Cache-Control/ETag responses return 304 and edge cases are tested.",
+          "expectedOutcome": "Tests pass for magic-byte rejection, cache invalidation, and ETag handling.",
+          "detectionHint": "content:Cache-Control OR content:ETag"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Record before/after latency benchmarks in README",
+          "commitMessage": "docs: add cache latency benchmarks and Redis setup README",
+          "description": "README compares DB vs Redis timings and documents environment config.",
+          "expectedOutcome": "Measured cold vs warm timings and setup steps documented.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 1,
+      "title": "Real-time Chat Backend",
+      "summary": "Rooms, messages and presence over WebSockets, scaled across instances.",
+      "guide": "1. Add a WebSocket server with token-based authentication on connect. 2. Build rooms, join and leave events, and message history stored in PostgreSQL. 3. Track online presence. 4. Use Redis pub/sub so messages reach users connected to different server instances. 5. Handle reconnects and duplicate delivery. 6. Run two instances locally to prove it works. 7. Add load-test results to the README.",
+      "theory": {
+        "plan": "Engineer a horizontally scalable real-time chat server backed by PostgreSQL and Redis Pub/Sub. Plan the WebSocket event contract and message idempotency keys, build JWT-authenticated WebSocket upgrades, implement room history + online presence + Redis Pub/Sub fan-out across server instances, test multi-instance sync & deduplication, and document dual-instance/load test metrics.",
+        "techStack": [
+          { "name": "WebSockets (ws / Socket.IO)", "why": "Low-latency bidirectional frame delivery for chat messages and presence updates." },
+          { "name": "Redis Pub/Sub", "why": "Broadcasts room events cleanly across independent Node instances behind a load balancer." },
+          { "name": "PostgreSQL & Authentication", "why": "Persistent message history + handshake JWT verification keep rooms private and durable." },
+          { "name": "System Design", "why": "Solves real distributed problems: client reconnect storms, out-of-order frames, and idempotent clientMessageId dedupe." }
+        ],
+        "architecture": "Client connects via WebSocket with Bearer/handshake JWT -> authenticates before join -> joins Redis/local room set. Sending a message checks clientMessageId dedupe -> writes to PostgreSQL -> publishes JSON event on Redis `room:<id>` channel -> every server instance subscribed forwards frame to connected room sockets.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Design event protocol, rooms schema, and auth handshake",
+            "whatToBuild": "Define message/presence event JSON envelopes, clientMessageId deduplication key, PostgreSQL rooms/messages tables, and token verification at upgrade time.",
+            "commonMistakes": [
+              "Accepting unauthenticated WebSocket connections and checking auth only on message events.",
+              "Not including a clientMessageId so retries insert duplicate chat lines."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build authenticated WebSocket server and room history",
+            "whatToBuild": "Reject missing/invalid tokens during WebSocket handshake and support join_room, leave_room, and paginated PostgreSQL message history loading.",
+            "commonMistakes": [
+              "Loading millions of old messages synchronously on join without a LIMIT cursor.",
+              "Using socket.id across reconnects instead of authenticated userId."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Add Redis Pub/Sub multi-instance sync and presence",
+            "whatToBuild": "Track room online presence in Redis sets with heartbeats/disconnect cleanup and fan out room messages via Redis Pub/Sub across instances.",
+            "commonMistakes": [
+              "Reusing the same Redis connection for subscribe and publish commands (ioredis forbids non-pubsub commands on subscriber mode).",
+              "Storing online users only in local Node memory, breaking multi-instance setups."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Handle reconnects, deduplication, and automated tests",
+            "whatToBuild": "Enforce idempotent clientMessageId writes (catch duplicate/ON CONFLICT), handle clean heartbeat pings, and write tests spinning up two server ports connected via Redis.",
+            "commonMistakes": [
+              "Broadcast loops where instance A echoes a message back from Redis as a duplicate.",
+              "Leaking socket listeners on client disconnect."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Run dual-instance load test and document architecture",
+            "whatToBuild": "Benchmark latency/throughput across two running instances and document the pub/sub topology and load results in README.",
+            "commonMistakes": [
+              "Testing only a single Node process while claiming horizontal scale.",
+              "Omitting sample commands to launch two ports locally."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 40,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "websockets",
+        "redis",
+        "authentication",
+        "postgresql",
+        "system-design",
+        "nodejs"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan protocol and authenticate WebSocket handshake",
+          "commitMessage": "feat: add authenticated WebSocket server and chat schema",
+          "description": "Token-verified WebSocket upgrades plus rooms/messages schema in PostgreSQL.",
+          "expectedOutcome": "Connections without valid JWTs are rejected before joining rooms.",
+          "detectionHint": "dependency:ws OR dependency:socket.io"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Rooms, join/leave events, and persisted history",
+          "commitMessage": "feat: implement chat rooms, persistence, and history pagination",
+          "description": "Messages persist in PostgreSQL and cursor history loads on join.",
+          "expectedOutcome": "Joining a room loads recent messages and new messages persist.",
+          "detectionHint": "path:**/rooms* OR path:**/messages*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Online presence and Redis Pub/Sub fan-out",
+          "commitMessage": "feat: add Redis pub/sub cross-instance sync and presence tracking",
+          "description": "Separate Redis pub/sub clients sync messages and online presence across servers.",
+          "expectedOutcome": "User connected to instance B receives message sent on instance A.",
+          "detectionHint": "content:subscribe OR content:publish OR content:presence"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Idempotent delivery, reconnects, and multi-instance tests",
+          "commitMessage": "test: verify message deduplication, reconnects, and dual-instance sync",
+          "description": "Duplicate clientMessageId retries deduplicated and automated tests pass.",
+          "expectedOutcome": "Reconnects do not duplicate persisted or broadcast messages.",
+          "detectionHint": "content:reconnect OR content:messageId"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Load benchmarks and architecture README",
+          "commitMessage": "docs: add two-instance load test metrics and chat architecture README",
+          "description": "Load test script/numbers and multi-instance instructions documented.",
+          "expectedOutcome": "README documents measured throughput and two-instance run commands.",
+          "detectionHint": "path:**/loadtest* OR path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 2,
+      "title": "Background Job Queue System",
+      "summary": "Reliable jobs with retries, scheduling and a dashboard.",
+      "guide": "1. Choose a queue (BullMQ with Redis). 2. Create a producer API and separate worker processes. 3. Implement jobs such as sending email and generating reports. 4. Add retries with exponential backoff and a dead-letter queue. 5. Make jobs idempotent so a retry never repeats side effects. 6. Add scheduled jobs and graceful shutdown. 7. Expose job status through an API.",
+      "theory": {
+        "plan": "Separate HTTP latency from heavy background processing by building a fault-tolerant job queue system with dedicated worker processes. Plan idempotency and failure states, set up producer/worker processes on Redis + BullMQ, implement exponential backoff + dead-letter handling + cron schedules, write failure/retry tests, and package with Docker + README.",
+        "techStack": [
+          { "name": "Message Queues (BullMQ) & Redis", "why": "Atomic Redis lists/streams give durable delivery, delayed retries, and repeatable cron schedules." },
+          { "name": "Node.js Worker Processes", "why": "Isolates CPU/IO-heavy jobs so web API response times stay flat." },
+          { "name": "Docker & System Design", "why": "Compose coordinates API, worker, and Redis containers with clean SIGTERM graceful shutdown." },
+          { "name": "Testing", "why": "Simulated transient failures prove idempotency and dead-letter routing actually work." }
+        ],
+        "architecture": "HTTP Producer API validates request + assigns idempotency key -> enqueues job in Redis queue -> returns 202 Accepted with jobId. Worker process pulls job -> checks idempotency lock -> executes task -> retries on error with exponential backoff -> moves exhausted jobs to DLQ -> updates status queried by GET /jobs/:id.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan job schemas, states, and idempotency keys",
+            "whatToBuild": "Define job types (email, report), state lifecycle (queued, active, completed, failed, dead-letter), and idempotency keys per job effect.",
+            "commonMistakes": [
+              "Running the worker inside the same event loop as the web server under heavy jobs.",
+              "Not keeping an idempotency record so retrying a crashed step sends duplicate emails."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Separate producer API and worker process",
+            "whatToBuild": "Create a standalone producer HTTP API returning 202 + jobId and a separate worker entry point handling SIGTERM/SIGINT graceful shutdown.",
+            "commonMistakes": [
+              "Killing Node immediately on deploy instead of awaiting worker.close() so active jobs tear in half.",
+              "Storing non-serializable objects inside job payloads."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement retries, backoff, dead-letter queue, and schedules",
+            "whatToBuild": "Configure max attempts with exponential backoff, route exhausted jobs to a dead-letter store/queue with failure context, and add repeatable cron jobs.",
+            "commonMistakes": [
+              "Retrying permanent 4xx errors infinitely instead of capping attempts and inspecting DLQ.",
+              "Using fixed 1s intervals without backoff jitter during downstream outages."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add job status API, idempotent execution, and tests",
+            "whatToBuild": "Expose GET /jobs/:id + DLQ replay endpoint and test transient failures recovering once without duplicate side effects.",
+            "commonMistakes": [
+              "Testing only immediate happy completion without verifying backoff and DLQ handoff.",
+              "Leaving old completed job logs in Redis forever without removeOnComplete bounds."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Containerize stack and document queue operations",
+            "whatToBuild": "Provide Dockerfile/Compose running API + worker + Redis and document failure handling, DLQ replay, and graceful shutdown in README.",
+            "commonMistakes": [
+              "Hardcoding localhost Redis URL instead of REDIS_URL inside Compose containers.",
+              "Omitting instructions to trigger test failures cleanly."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 35,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "message-queues",
+        "redis",
+        "nodejs",
+        "docker",
+        "system-design",
+        "testing"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Separate producer API and BullMQ worker",
+          "commitMessage": "feat: separate producer API and Redis queue worker process",
+          "description": "Independent producer API and worker entrypoint wired with BullMQ/Redis.",
+          "expectedOutcome": "Enqueued jobs return 202 and execute in separate worker process.",
+          "detectionHint": "dependency:bullmq OR dependency:bull OR dependency:amqplib"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Exponential backoff retries and dead-letter queue",
+          "commitMessage": "feat: configure exponential backoff retries and dead-letter queue",
+          "description": "Failed jobs retry with exponential delay and escalate to DLQ after max attempts.",
+          "expectedOutcome": "Transient failures recover automatically; exhausted jobs land in DLQ.",
+          "detectionHint": "content:backoff OR content:attempts OR content:dead"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Idempotent handlers, cron schedules, and graceful shutdown",
+          "commitMessage": "feat: make jobs idempotent with cron schedules and clean shutdown",
+          "description": "Repeated job IDs skip duplicate side effects; scheduled jobs & SIGTERM hooks active.",
+          "expectedOutcome": "Retried job executes side effect once and drains cleanly on SIGTERM.",
+          "detectionHint": "content:idempotency OR content:repeat OR content:cron"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Job status API and automated retry/idempotency tests",
+          "commitMessage": "test: expose job status endpoints and verify retry idempotency",
+          "description": "GET /jobs/:id returns live state and automated tests cover failures/DLQ.",
+          "expectedOutcome": "Status API tracks job progress and tests verify retry semantics.",
+          "detectionHint": "path:**/jobs*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Docker Compose setup and operations README",
+          "commitMessage": "docs: add Docker Compose setup and job queue runbook README",
+          "description": "Docker Compose runs API, worker, and Redis; README explains DLQ replay.",
+          "expectedOutcome": "Single compose command launches system with clear docs.",
+          "detectionHint": "path:README.md OR path:docker-compose.yml"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 3,
+      "title": "Containerised Services with CI/CD",
+      "summary": "Two services behind a gateway, containerised and deployed by a pipeline.",
+      "guide": "1. Split an app into two small services (for example users and orders) behind a simple API gateway. 2. Write a Dockerfile for each and a Docker Compose file with PostgreSQL and Redis. 3. Add health-check endpoints and structured logging. 4. Add a CI pipeline that installs, lints, tests and builds the images on each push. 5. Deploy to a free host. 6. Write an architecture diagram and a short note on trade-offs.",
+      "theory": {
+        "plan": "Orchestrate two bounded backend services (Users and Orders) behind a gateway proxy, containerize every runtime, wire health probes and structured JSON logging, automate lint/test/image builds in CI, and publish live deployment plus architectural trade-offs.",
+        "techStack": [
+          { "name": "Docker & Linux Containers", "why": "Multi-stage Dockerfiles guarantee identical runtime environments between laptop, CI, and cloud hosts." },
+          { "name": "CI/CD (GitHub Actions)", "why": "Automatically blocks regressions and broken container builds on every push or PR." },
+          { "name": "System Design & Structured Logging", "why": "Request correlation IDs and /health checks make multi-service debugging practical." },
+          { "name": "Testing & Git", "why": "Service contract tests ensure API gateway routes do not drift from downstream services." }
+        ],
+        "architecture": "External traffic -> API Gateway (propagates x-request-id, routes /users/* and /orders/*) -> Users Service & Orders Service containers -> isolated schemas/tables in PostgreSQL + Redis cache. Each service exposes GET /health checking DB connectivity.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Design service boundaries and repository layout",
+            "whatToBuild": "Map Users vs Orders responsibilities, API gateway routing rules, request-id tracing headers, and monorepo folder structure.",
+            "commonMistakes": [
+              "Splitting trivial functions into microservices causing network chatter without clear ownership.",
+              "Directly importing one service's internal files/DB models inside the other."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build Users, Orders, and API gateway services",
+            "whatToBuild": "Implement the gateway reverse-proxy/router plus both downstream services with /health checks and structured JSON logs.",
+            "commonMistakes": [
+              "Returning HTTP 200 on /health even when the PostgreSQL connection is down.",
+              "Logging unstructured console strings without requestId or service name."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Containerize services with multi-stage Dockerfiles & Compose",
+            "whatToBuild": "Write lean non-root Dockerfiles for each service and a docker-compose.yml wiring services, Postgres healthcheck, and Redis.",
+            "commonMistakes": [
+              "Running containers as root with devDependencies still installed.",
+              "Starting Node containers before PostgreSQL passes pg_isready health checks."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Configure CI pipeline and automated service tests",
+            "whatToBuild": "Add .github/workflows/ci.yml running install, lint, unit/integration tests, and Docker builds on every push.",
+            "commonMistakes": [
+              "Passing only locally while CI fails due to missing env stubs or Linux case sensitivity.",
+              "Never running docker build in CI so broken Dockerfiles slip through."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Deploy stack and document architecture trade-offs",
+            "whatToBuild": "Deploy services to a cloud host, draw an architecture diagram in README, and explain microservices vs modular monolith trade-offs.",
+            "commonMistakes": [
+              "Publishing without documenting how services discover each other or fail gracefully.",
+              "Leaving hardcoded localhost URLs instead of Compose/prod env vars."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 45,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "docker",
+        "ci-cd",
+        "system-design",
+        "linux",
+        "testing",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan and split services behind API gateway",
+          "commitMessage": "feat: create gateway, users, and orders service boundaries",
+          "description": "Two bounded services separated cleanly behind an API gateway.",
+          "expectedOutcome": "Gateway proxies /users and /orders cleanly with request-id headers.",
+          "detectionHint": "path:services/** OR path:apps/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Write Dockerfiles and Compose stack",
+          "commitMessage": "chore: add service Dockerfiles and Docker Compose Postgres/Redis stack",
+          "description": "Multi-stage Dockerfiles and Compose orchestrate all containers cleanly.",
+          "expectedOutcome": "docker compose up boots gateway, both services, Postgres, and Redis.",
+          "detectionHint": "path:**/Dockerfile OR path:docker-compose.yml OR path:compose.yaml"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement health probes and structured JSON logs",
+          "commitMessage": "feat: add dependency /health probes and structured JSON logging",
+          "description": "/health checks downstream DB state and logs include service/request IDs.",
+          "expectedOutcome": "/health fails non-200 when DB unreachable; logs parse cleanly as JSON.",
+          "detectionHint": "content:/health OR dependency:pino OR dependency:winston"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Add CI workflow for lint, tests, and Docker builds",
+          "commitMessage": "ci: configure GitHub Actions to lint, test, and build images",
+          "description": "CI pipeline tests services and builds Docker images on each push.",
+          "expectedOutcome": "Workflow executes lint, test suite, and docker build without errors.",
+          "detectionHint": "path:.github/workflows/**"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Deploy and document architecture and trade-offs",
+          "commitMessage": "docs: document service deployment, diagram, and trade-offs in README",
+          "description": "Live deployment URL, architecture diagram, and trade-off notes in README.",
+          "expectedOutcome": "README clearly outlines deployment setup, diagram, and design trade-offs.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    }
+  ]
+}

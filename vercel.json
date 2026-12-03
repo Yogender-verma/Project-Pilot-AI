@@ -1,0 +1,13 @@
+{
+  "regions": ["bom1"],
+  "crons": [
+    {
+      "path": "/api/cron/purge-deleted-accounts",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/keep-alive",
+      "schedule": "0 12 * * *"
+    }
+  ]
+}

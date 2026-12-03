@@ -1,0 +1,404 @@
+[
+  {
+    "slug": "html",
+    "name": "HTML",
+    "category": "language",
+    "aliases": [
+      "html5",
+      "semantic html",
+      "markup"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: HTML Elements Reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element",
+        "type": "reference"
+      },
+      {
+        "title": "web.dev: Learn HTML",
+        "url": "https://web.dev/learn/html",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "css",
+    "name": "CSS",
+    "category": "language",
+    "aliases": [
+      "css3",
+      "sass",
+      "scss",
+      "flexbox",
+      "css grid",
+      "stylesheets"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: CSS Layout (Flexbox & Grid)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
+        "type": "guide"
+      },
+      {
+        "title": "web.dev: Learn CSS",
+        "url": "https://web.dev/learn/css",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "dom",
+    "name": "DOM Manipulation",
+    "category": "concept",
+    "aliases": [
+      "document object model",
+      "queryselector",
+      "event listeners",
+      "event handling"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: Introduction to the DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction",
+        "type": "docs"
+      },
+      {
+        "title": "MDN: Introduction to Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "react",
+    "name": "React",
+    "category": "framework",
+    "aliases": [
+      "reactjs",
+      "react.js",
+      "jsx",
+      "react hooks",
+      "usestate",
+      "useeffect"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "React Official Quick Start",
+        "url": "https://react.dev/learn",
+        "type": "docs"
+      },
+      {
+        "title": "React Built-in Hooks Reference",
+        "url": "https://react.dev/reference/react/hooks",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "nextjs",
+    "name": "Next.js",
+    "category": "framework",
+    "aliases": [
+      "next.js",
+      "next js",
+      "app router",
+      "server side rendering",
+      "ssr",
+      "static site generation"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Next.js App Router Documentation",
+        "url": "https://nextjs.org/docs/app",
+        "type": "docs"
+      },
+      {
+        "title": "Next.js Learn Interactive Course",
+        "url": "https://nextjs.org/learn",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "tailwind",
+    "name": "Tailwind CSS",
+    "category": "tool",
+    "aliases": [
+      "tailwindcss",
+      "tailwind css",
+      "utility-first css"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Tailwind CSS Documentation",
+        "url": "https://tailwindcss.com/docs/styling-with-utility-classes",
+        "type": "docs"
+      },
+      {
+        "title": "Tailwind CSS Responsive Design Guide",
+        "url": "https://tailwindcss.com/docs/responsive-design",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "responsive-design",
+    "name": "Responsive Design",
+    "category": "concept",
+    "aliases": [
+      "mobile first",
+      "media queries",
+      "responsive layout",
+      "responsive web design"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "web.dev: Learn Responsive Design",
+        "url": "https://web.dev/learn/design",
+        "type": "course"
+      },
+      {
+        "title": "MDN: Responsive Design Basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "accessibility",
+    "name": "Accessibility",
+    "category": "quality",
+    "aliases": [
+      "a11y",
+      "aria",
+      "wcag",
+      "screen reader",
+      "keyboard navigation"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "web.dev: Learn Accessibility",
+        "url": "https://web.dev/learn/accessibility",
+        "type": "course"
+      },
+      {
+        "title": "W3C WAI-ARIA Authoring Practices Guide",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "state-management",
+    "name": "State Management",
+    "category": "concept",
+    "aliases": [
+      "redux",
+      "zustand",
+      "context api",
+      "recoil",
+      "mobx",
+      "global state"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "React Docs: Managing State",
+        "url": "https://react.dev/learn/managing-state",
+        "type": "docs"
+      },
+      {
+        "title": "Redux Official Getting Started",
+        "url": "https://redux.js.org/introduction/getting-started",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "data-fetching",
+    "name": "Data Fetching",
+    "category": "concept",
+    "aliases": [
+      "fetch api",
+      "axios",
+      "react query",
+      "tanstack query",
+      "swr",
+      "ajax",
+      "async await"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: Using the Fetch API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+        "type": "docs"
+      },
+      {
+        "title": "TanStack Query Overview",
+        "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "web-performance",
+    "name": "Web Performance",
+    "category": "quality",
+    "aliases": [
+      "lighthouse",
+      "core web vitals",
+      "lazy loading",
+      "code splitting",
+      "bundle size",
+      "performance optimization"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "web.dev: Core Web Vitals",
+        "url": "https://web.dev/articles/vitals",
+        "type": "guide"
+      },
+      {
+        "title": "web.dev: Learn Performance",
+        "url": "https://web.dev/learn/performance",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "frontend-testing",
+    "name": "Frontend Testing",
+    "category": "quality",
+    "aliases": [
+      "react testing library",
+      "cypress",
+      "playwright",
+      "e2e testing",
+      "component testing",
+      "testing library"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Testing Library Documentation",
+        "url": "https://testing-library.com/docs/",
+        "type": "docs"
+      },
+      {
+        "title": "Playwright Getting Started",
+        "url": "https://playwright.dev/docs/intro",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "build-tools",
+    "name": "Build Tools",
+    "category": "tool",
+    "aliases": [
+      "vite",
+      "webpack",
+      "babel",
+      "bundler",
+      "npm scripts",
+      "eslint",
+      "prettier"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Vite Getting Started Guide",
+        "url": "https://vite.dev/guide/",
+        "type": "docs"
+      },
+      {
+        "title": "ESLint Getting Started",
+        "url": "https://eslint.org/docs/latest/use/getting-started",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "ui-design",
+    "name": "UI Design",
+    "category": "design",
+    "aliases": [
+      "figma",
+      "wireframes",
+      "design systems",
+      "ux",
+      "user interface design",
+      "prototyping"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "web.dev: Design Principles & Responsive UI",
+        "url": "https://web.dev/learn/design/intro",
+        "type": "guide"
+      },
+      {
+        "title": "Material Design 3 Guidelines",
+        "url": "https://m3.material.io/foundations/overview/principles",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "vue",
+    "name": "Vue.js",
+    "category": "framework",
+    "aliases": [
+      "vuejs",
+      "vue.js",
+      "vuex",
+      "pinia"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Vue.js Official Guide",
+        "url": "https://vuejs.org/guide/introduction.html",
+        "type": "docs"
+      },
+      {
+        "title": "Pinia State Management Guide",
+        "url": "https://pinia.vuejs.org/introduction.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "angular",
+    "name": "Angular",
+    "category": "framework",
+    "aliases": [
+      "angular framework",
+      "rxjs",
+      "angular cli"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Angular Official Documentation",
+        "url": "https://angular.dev/overview",
+        "type": "docs"
+      },
+      {
+        "title": "Angular Tutorials",
+        "url": "https://angular.dev/tutorials",
+        "type": "course"
+      }
+    ]
+  }
+]

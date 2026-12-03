@@ -1,0 +1,1041 @@
+{
+  "roleSlug": "fullstack",
+  "templates": [
+    {
+      "level": "EASY",
+      "orderIndex": 1,
+      "title": "Full-Stack Notes App",
+      "summary": "A React front end talking to an Express and PostgreSQL back end.",
+      "guide": "1. Create two folders: client (React with Vite) and server (Express). 2. Design a notes table and write CRUD endpoints. 3. Build the React screens: list, create, edit, delete. 4. Call the API with fetch and handle loading and error states. 5. Enable CORS only for your client origin. 6. Keep configuration in environment variables. 7. Write a README showing how to run both parts.",
+      "theory": {
+        "plan": "Connect a React single-page frontend cleanly to an Express + PostgreSQL REST API across distinct client/server boundaries. Plan the notes table schema and CORS/env configuration first, build Express CRUD routes connected to Postgres, scaffold the React Vite client, wire fetch states (loading, error, optimistic feedback) end-to-end, and document local dual-process startup in README.",
+        "techStack": [
+          { "name": "React & Data Fetching", "why": "Component UI screens communicate declaratively over JSON endpoints with explicit loading/error views." },
+          { "name": "Node.js & Express", "why": "Clean REST service enforcing origin-scoped CORS and PostgreSQL parameterized queries." },
+          { "name": "PostgreSQL", "why": "Durable relational storage persists notes cleanly across server restarts." }
+        ],
+        "architecture": "Browser React UI (`client/`, Vite) --HTTP JSON + strict CORS origin--> Express API (`server/`, PORT from env) --SQL queries--> PostgreSQL (`DATABASE_URL`).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan client/server layout, CORS origins, and database schema",
+            "whatToBuild": "Set up `client/` and `server/` directories, `.env.example` templates for both (`DATABASE_URL`, `CLIENT_ORIGIN`, `VITE_API_URL`), and design the `notes` table.",
+            "commonMistakes": [
+              "Using `cors({ origin: '*' })` blindly in production instead of allowing only `process.env.CLIENT_ORIGIN`.",
+              "Hardcoding `http://localhost:4000` inside every React component instead of an env base URL."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build Express REST API backed by PostgreSQL",
+            "whatToBuild": "Create Postgres notes table/migration and implement GET/POST/PUT/DELETE `/notes` routes with input validation and proper HTTP codes.",
+            "commonMistakes": [
+              "Using string concatenation in SQL queries instead of parameterized `$1` queries.",
+              "Returning empty objects on failure instead of clean 400/404 status codes."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build React client views for list, create, edit, and delete",
+            "whatToBuild": "Scaffold Vite React app with note cards, create/edit form, and delete actions wired via a typed API helper module.",
+            "commonMistakes": [
+              "Storing stale form state when clicking Edit across two different notes.",
+              "Forgetting to handle loading spinners or error messages when backend is down."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Enforce strict CORS, test end-to-end CRUD, and polish UX",
+            "whatToBuild": "Restrict Express CORS exclusively to configured frontend origin, show retryable error alerts + empty notes state, and verify create/edit/delete across reloads.",
+            "commonMistakes": [
+              "Leaving React UI broken on empty responses instead of rendering a clear empty state.",
+              "Committing live database URLs or local `.env` files."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document full-stack startup commands in README",
+            "whatToBuild": "Add root README with step-by-step DB migration, server boot, client dev server, and screenshot/walkthrough.",
+            "commonMistakes": [
+              "Assuming evaluators guess which port server runs on.",
+              "Missing instructions for setting env vars in both `client/` and `server/`."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 16,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "react",
+        "nodejs",
+        "express",
+        "postgresql",
+        "rest-api",
+        "data-fetching"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Configure env templates and notes database table",
+          "commitMessage": "chore: scaffold client/server env templates and notes SQL schema",
+          "description": "Separate client/server setup, .env.example files, and PostgreSQL schema.",
+          "expectedOutcome": "Environment config separates client origin and DATABASE_URL cleanly.",
+          "detectionHint": "path:.env.example OR path:schema.sql OR path:prisma/schema.prisma"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Build Express CRUD API backed by PostgreSQL",
+          "commitMessage": "feat: implement Express and Postgres CRUD endpoints for notes",
+          "description": "Validated Express endpoints persist, update, and delete notes in Postgres.",
+          "expectedOutcome": "All CRUD routes persist notes in PostgreSQL cleanly.",
+          "detectionHint": "dependency:express path:server/** OR path:backend/**"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Scaffold React client connected via API helper",
+          "commitMessage": "feat: build React notes UI wired to API with loading and error states",
+          "description": "Vite React UI supports listing, adding, editing, and removing notes safely.",
+          "expectedOutcome": "UI updates seamlessly and displays retry states if API fails.",
+          "detectionHint": "dependency:react content:fetch( OR dependency:axios"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Enforce strict CORS origin and integration checks",
+          "commitMessage": "fix: restrict CORS to client origin and verify CRUD flows",
+          "description": "CORS locked to configured client origin and full CRUD roundtrips verified.",
+          "expectedOutcome": "Allowed client origin succeeds; disallowed origins blocked cleanly.",
+          "detectionHint": "dependency:cors OR content:Access-Control-Allow-Origin"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish full-stack README and setup walkthrough",
+          "commitMessage": "docs: write fullstack notes setup and runbook in README",
+          "description": "README documents running Postgres, Express, and Vite together.",
+          "expectedOutcome": "Evaluator can launch database, server, and client cleanly.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 2,
+      "title": "Bookmark Manager with Tags",
+      "summary": "Save links, tag them, and search your collection.",
+      "guide": "1. Design tables: users, bookmarks, tags and a join table. 2. Build endpoints to add, list, update and delete bookmarks. 3. Support many tags per bookmark and filter by tag. 4. Build a React interface with a tag filter and search box. 5. Validate URLs on both client and server. 6. Add pagination to the list. 7. Deploy the front end and back end.",
+      "theory": {
+        "plan": "Build a relational many-to-many full-stack app where bookmarks carry multiple reusable tags, support filtered/paginated SQL search, validate URLs on both client and server (`http://`/`https://` only), and deploy live cleanly.",
+        "techStack": [
+          { "name": "PostgreSQL & Database Design", "why": "Many-to-many join table (`bookmark_tags`) models tags cleanly without duplicated strings." },
+          { "name": "Node.js & REST API", "why": "Transactional upsert creates missing tags automatically when saving bookmarks." },
+          { "name": "React & Cloud Deployment", "why": "Interactive tag-pill filter + debounced search backed by cloud-hosted frontend + API." }
+        ],
+        "architecture": "React UI (Tag Filter Chips + Search Bar + Bookmark Form validating URL) -> REST API (Zod `https?://` validator + paginated SQL joins on `bookmarks` <-> `bookmark_tags` <-> `tags`) -> Cloud Database.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Model many-to-many bookmark and tag SQL schema",
+            "whatToBuild": "Design `bookmarks`, `tags` (unique normalized name), and composite-key join table `bookmark_tags` with FK indexes.",
+            "commonMistakes": [
+              "Storing comma-separated `'react,sql'` tag strings inside a column instead of a proper join table.",
+              "Allowing duplicate `'React'` and `'react'` tag rows without lowercase normalization."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build bookmark CRUD, tag upsert, and paginated search API",
+            "whatToBuild": "Create endpoints to add/update/delete bookmarks with tag lists, filter by tag/query, and return bounded paginated responses.",
+            "commonMistakes": [
+              "Inserting duplicate tags when updating a bookmark instead of diffing/replacing join rows cleanly.",
+              "Missing indexes on tag_id causing slow filtered lists."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build React tag-filter, search, and bookmark management UI",
+            "whatToBuild": "Implement React interface with clickable tag chips, text search box, pagination controls, and create/edit modal or form.",
+            "commonMistakes": [
+              "Running tag filters only client-side on page 1 instead of querying all pages via API.",
+              "Rendering clickable `<a href={bookmark.url}>` without blocking unsafe `javascript:` URIs!"
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Validate http/https URLs on both client and server",
+            "whatToBuild": "Validate `http:`/`https:` URLs cleanly in frontend forms AND backend Zod/validator schema, plus unit tests covering bad protocols.",
+            "commonMistakes": [
+              "Checking URL validation only in browser UI while letting invalid strings hit POST /bookmarks directly.",
+              "Accepting `javascript:alert(1)` because `new URL(...)` treats it as technically valid."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Deploy frontend/backend and document live URLs",
+            "whatToBuild": "Deploy client, API, and Postgres cleanly, verify live bookmark creation, and record URLs + schema notes in README.",
+            "commonMistakes": [
+              "Forgetting production CORS origin allowlist for the deployed Vercel/Netlify domain.",
+              "Deploying empty database without seed sample bookmarks."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 18,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "database-design",
+        "sql",
+        "react",
+        "rest-api",
+        "nodejs",
+        "cloud-deployment"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Design many-to-many bookmarks and tags schema",
+          "commitMessage": "feat: create many-to-many bookmarks, tags, and join schema",
+          "description": "Normalized bookmarks, unique normalized tags, and join table migrated.",
+          "expectedOutcome": "Schema prevents duplicate tags cleanly via unique constraints.",
+          "detectionHint": "path:**/migrations/** OR path:prisma/schema.prisma OR path:schema.sql"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Build bookmark CRUD and paginated filter endpoints",
+          "commitMessage": "feat: implement bookmark CRUD endpoints with tag filtering and paging",
+          "description": "Endpoints attach multiple tags, filter by tag/query, and paginate.",
+          "expectedOutcome": "GET /bookmarks?tag=sql&page=1 returns clean filtered subset.",
+          "detectionHint": "path:**/bookmarks*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement React tag-pill filter and search interface",
+          "commitMessage": "feat: build React bookmark collection UI with tag filters and search",
+          "description": "Users filter by tag chips, search text, page through links, and add bookmarks.",
+          "expectedOutcome": "Clicking tag chips updates results smoothly via API.",
+          "detectionHint": "content:tag dependency:react"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Enforce http/https validation on client & server with tests",
+          "commitMessage": "test: enforce safe http/https URL validation across client and server",
+          "description": "Client + server reject malformed and unsafe javascript: URLs cleanly.",
+          "expectedOutcome": "Bad URLs blocked in UI and return 400 on direct API POST.",
+          "detectionHint": "dependency:zod OR dependency:validator OR dependency:joi"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Deploy app and publish live URLs in README",
+          "commitMessage": "docs: deploy bookmark manager and document live setup in README",
+          "description": "Frontend, API, and Postgres hosted live with README links.",
+          "expectedOutcome": "Live site links verified in README alongside local run guide.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 3,
+      "title": "Live Poll App",
+      "summary": "Create polls, vote once per person, and see results.",
+      "guide": "1. Model polls, options and votes. 2. Build the endpoint to create a poll and a public page to vote. 3. Stop duplicate voting using a unique constraint plus a cookie or user id. 4. Show results as bars that update when new votes arrive, using polling first. 5. Close polls automatically after an end time. 6. Deploy and test voting from two devices.",
+      "theory": {
+        "plan": "Deliver a shareable live polling app with strong single-vote guarantees enforced in the database rather than fragile localStorage alone. Plan polls/options/votes relational constraints, build poll creation and voting APIs, enforce duplicate-vote uniqueness (`@@unique([pollId, voterHash])`) + automatic expiration (`endsAt`), render live-polling percentage bar charts, and verify multi-device deploys.",
+        "techStack": [
+          { "name": "PostgreSQL & SQL Constraints", "why": "Composite `UNIQUE(pollId, voterHash)` guarantees atomic duplicate-vote prevention even under double clicks." },
+          { "name": "Node.js REST API", "why": "HTTP-only cookie / voter identifier + transactional vote insertion validate poll deadline server-side." },
+          { "name": "React, Data Fetching & Deployment", "why": "Interval/SWR/React Query polling updates result bars cleanly without manual refreshes." }
+        ],
+        "architecture": "Voter opens `/poll/:id` -> Server issues signed HttpOnly voter cookie if absent -> Vote submission verifies `now < poll.endsAt` and inserts Vote with `UNIQUE(pollId, voterToken)` -> Bar chart view polls `GET /polls/:id/results` every few seconds.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Model polls, options, votes, and unique voter constraint",
+            "whatToBuild": "Design `polls` (with `endsAt`), `options`, and `votes` tables including composite unique constraint `(pollId, voterId)`.",
+            "commonMistakes": [
+              "Relying only on browser `localStorage.setItem('voted')` which anyone bypasses in incognito.",
+              "Storing vote counts without backing Vote records or atomic checks."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Implement poll creation and vote submission endpoints",
+            "whatToBuild": "Build POST /polls creating 2–10 options atomically and POST /polls/:id/vote setting signed/HttpOnly voter cookie and catching unique violations gracefully.",
+            "commonMistakes": [
+              "Accepting votes for an option ID belonging to a DIFFERENT poll.",
+              "Returning 500 internal error on duplicate votes instead of friendly 409 Conflict."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build voting page and live-updating result bars",
+            "whatToBuild": "Create React poll page showing clickable options, submitting votes cleanly, and displaying percentage progress bars updated on an automatic polling interval.",
+            "commonMistakes": [
+              "Forgetting `clearInterval` on component unmount.",
+              "Dividing by zero when totalVotes = 0."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Enforce server-side poll closing (endsAt) and add tests",
+            "whatToBuild": "Reject late votes server-side when `now >= endsAt`, display Closed badge in UI, and test duplicate vote & expired poll edge cases.",
+            "commonMistakes": [
+              "Hiding vote button only in frontend JS while server still accepts POST /vote after `endsAt`.",
+              "Timezone drift when storing local timestamps without UTC."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Deploy and verify two-device voting in README",
+            "whatToBuild": "Deploy frontend + backend + DB, verify voting from desktop and phone browsers cleanly, and document architecture & test steps in README.",
+            "commonMistakes": [
+              "Cookie `SameSite`/`Secure` flags blocking voter cookies across cross-origin frontend/backend deploys.",
+              "Omitting live poll link example in README."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 16,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "react",
+        "sql",
+        "rest-api",
+        "nodejs",
+        "data-fetching",
+        "cloud-deployment"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Design polls, options, and unique vote schema",
+          "commitMessage": "feat: add polls, options, and unique voter database schema",
+          "description": "Database tables enforce one vote per voter per poll and poll endsAt.",
+          "expectedOutcome": "Schema rejects duplicate (pollId, voterId) rows cleanly.",
+          "detectionHint": "path:**/migrations/** OR path:prisma/schema.prisma"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Build poll creation and duplicate-safe vote API",
+          "commitMessage": "feat: implement create poll and duplicate-safe vote endpoints",
+          "description": "Endpoints create polls atomically, issue voter cookie, and handle 409 duplicates.",
+          "expectedOutcome": "Second vote from same voter fails with 409 instead of inflating tally.",
+          "detectionHint": "path:**/polls* OR path:**/votes*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Create React voting view with live polling result bars",
+          "commitMessage": "feat: build poll voting screen and live-polling results chart",
+          "description": "Result bars recalculate percentages safely (0 votes safe) on interval.",
+          "expectedOutcome": "Votes cast in another browser appear smoothly in live results bars.",
+          "detectionHint": "content:setInterval OR dependency:@tanstack/react-query OR dependency:swr"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Enforce endsAt poll closing and test edge cases",
+          "commitMessage": "test: enforce poll expiration deadline and test vote rules",
+          "description": "Expired polls lock voting on server/client and tests pass cleanly.",
+          "expectedOutcome": "Voting after endsAt returns clear 403/400 error and closed banner.",
+          "detectionHint": "content:endsAt OR content:expires OR content:endTime"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Deploy and document multi-device verification in README",
+          "commitMessage": "docs: deploy live poll app and document multi-device setup",
+          "description": "App deployed publicly with cookie/CORS notes and README walkthrough.",
+          "expectedOutcome": "Verified working across two devices with live link in README.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 1,
+      "title": "Blog Platform with Auth and Images",
+      "summary": "Users sign up, write posts, upload images and comment.",
+      "guide": "1. Create a Next.js app with TypeScript and a PostgreSQL database through an ORM. 2. Implement sign-up, login and sessions with secure cookies. 3. Build post creation with a rich editor and image upload to object storage. 4. Add comments with ownership rules so users edit only their own. 5. Render public pages on the server for SEO. 6. Add input sanitisation against XSS. 7. Write integration tests for auth and ownership.",
+      "theory": {
+        "plan": "Build a modern publishing platform in TypeScript and Next.js combining server-rendered SEO post pages, cookie-backed session authentication, safe external image storage, sanitized user content/comments, strict ownership authorization, and integration tests.",
+        "techStack": [
+          { "name": "Next.js & TypeScript", "why": "Renders fast SEO-friendly public articles on the server while keeping authoring flows typed." },
+          { "name": "PostgreSQL & ORM", "why": "Manages users, published posts, comments, and author ownership cleanly." },
+          { "name": "Authentication, Security & Testing", "why": "HttpOnly sessions, XSS sanitization, and ownership integration tests prevent common web flaws." }
+        ],
+        "architecture": "Public routes (`/`, `/posts/[slug]`) render SSR/ISR on Next.js server -> Auth flow verifies bcrypt password & sets HttpOnly session cookie -> Authenticated dashboard creates posts, uploads validated images to S3/Cloudinary/Supabase Storage, and edits/deletes only `where: { id, authorId }` -> Comments sanitized cleanly before render.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan data model, auth cookies, and scaffold Next.js + ORM",
+            "whatToBuild": "Initialize Next.js + TypeScript + ORM connected to PostgreSQL and model User, Post (unique slug, published), and Comment with ownership FKs.",
+            "commonMistakes": [
+              "Storing raw images as large base64 blobs inside PostgreSQL rows instead of object storage.",
+              "Keeping JWTs in client localStorage instead of HttpOnly cookies."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build signup, hashed password login, and HttpOnly sessions",
+            "whatToBuild": "Implement auth signup/login with bcrypt/argon2 or Supabase Auth + signed HttpOnly cookies and server-side session lookup.",
+            "commonMistakes": [
+              "Trusting client-passed userId headers/body instead of reading verified server session.",
+              "Leaving weak or predictable cookie signing keys."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement post authoring, validated image uploads, and SSR pages",
+            "whatToBuild": "Build rich/markdown post editor with validated image uploads to object storage, plus SSR public post pages with metadata.",
+            "commonMistakes": [
+              "Skipping file size and MIME/magic checks before generating upload URLs.",
+              "Leaking draft unpublished posts on public SSR routes."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add comments, XSS sanitization, ownership checks, and tests",
+            "whatToBuild": "Sanitize user-authored post/comment HTML against `<script>`/event handlers (`sanitize-html`/`dompurify`), enforce `authorId` ownership on edits/deletes, and write integration tests.",
+            "commonMistakes": [
+              "Rendering raw `dangerouslySetInnerHTML` without an allowlist sanitizer.",
+              "Allowing User B to delete User A's comment by sending comment ID."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document object storage, auth env vars, and publish README",
+            "whatToBuild": "Complete `.env.example` (DB, session secret, storage bucket) and publish README walkthrough and test commands.",
+            "commonMistakes": [
+              "Omitting storage CORS or public-read bucket instructions.",
+              "Failing to document database migration command before starting app."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 34,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "nextjs",
+        "authentication",
+        "orm",
+        "postgresql",
+        "security",
+        "testing",
+        "typescript"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Setup Next.js, TypeScript, and PostgreSQL ORM schema",
+          "commitMessage": "feat: scaffold Next.js blog platform with Postgres ORM schema",
+          "description": "User, Post, and Comment schema migrated cleanly in PostgreSQL.",
+          "expectedOutcome": "Typed Next.js app connects to Postgres via ORM cleanly.",
+          "detectionHint": "dependency:next path:prisma/schema.prisma OR dependency:drizzle-orm"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement cookie-based authentication and sessions",
+          "commitMessage": "feat: add hashed auth registration, login, and HttpOnly sessions",
+          "description": "Secure session auth protects authoring routes on the server.",
+          "expectedOutcome": "Users register/log in cleanly via HttpOnly session cookies.",
+          "detectionHint": "dependency:bcrypt OR dependency:bcryptjs OR dependency:@supabase/ssr"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Build post authoring, object-storage images, and SSR routes",
+          "commitMessage": "feat: build post editor, external image upload, and SSR blog pages",
+          "description": "Posts upload images to object storage and render SSR with SEO tags.",
+          "expectedOutcome": "Published posts load via server-rendered URLs with stored images.",
+          "detectionHint": "content:upload OR dependency:@aws-sdk/client-s3 OR dependency:cloudinary"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Add comments, XSS sanitization, ownership rules, and tests",
+          "commitMessage": "test: enforce XSS sanitization, comment ownership, and auth tests",
+          "description": "XSS payloads stripped cleanly; User A vs User B ownership integration tests pass.",
+          "expectedOutcome": "Tests verify cross-user edits fail 403 and `<script>` tags are stripped.",
+          "detectionHint": "dependency:dompurify OR dependency:sanitize-html OR path:**/comments*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document env vars, bucket config, and blog README",
+          "commitMessage": "docs: document storage config, auth env, and blog setup README",
+          "description": "README documents local setup, storage provider, and integration tests.",
+          "expectedOutcome": "Clear .env.example and reproducible local build steps published.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 2,
+      "title": "Online Store with Test Payments",
+      "summary": "Catalogue, cart, checkout and order history using a payment provider in test mode.",
+      "guide": "1. Model products, carts, orders and payments. 2. Build a catalogue with search and filters. 3. Keep the cart in the database for logged-in users. 4. Integrate a payment provider's hosted checkout in test mode. 5. Confirm payments through a signed webhook, never from the browser alone. 6. Update stock and order status inside a transaction. 7. Show order history and send a confirmation email.",
+      "theory": {
+        "plan": "Build a reliable test-mode e-commerce flow emphasizing payment security rule #1: NEVER mark an order paid from a client redirect URL alone. Model catalog, cart, order, and idempotent payment webhook events; create hosted test checkout sessions; verify cryptographic webhook signatures; atomically finalize stock + order status inside a transaction; and display customer order history.",
+        "techStack": [
+          { "name": "Payments (Stripe/Razorpay Test Mode) & API Design", "why": "Hosted checkout keeps raw card numbers off your servers while signed webhooks guarantee truthful fulfillment." },
+          { "name": "React & Authentication", "why": "Persists authenticated users' carts and private order history across devices." },
+          { "name": "Node.js & SQL Transactions", "why": "Ensures webhook retries are idempotent and stock updates + payment status commit together." }
+        ],
+        "architecture": "React Storefront (authenticated Cart + Search Catalog) -> POST /checkout creates pending Order + hosted Checkout Session -> Customer completes test payment -> Payment provider sends signed webhook POST /webhooks/payments -> Server verifies signature & event ID idempotency -> Transaction marks Order PAID & decrements stock cleanly -> Customer views Order History.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Model products, persistent cart, orders, and webhook event log",
+            "whatToBuild": "Design schema for Product, CartItem, Order (with `status: PENDING | PAID | FAILED`), OrderItem, and PaymentWebhookEvent (`eventId UNIQUE`).",
+            "commonMistakes": [
+              "Trusting product prices sent from the browser cart payload instead of reading DB prices on the server.",
+              "Not tracking processed webhook event IDs, causing double fulfillment on webhook retries."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build searchable product catalog and DB-persisted user cart",
+            "whatToBuild": "Implement authenticated catalog search/filter views and cart add/quantity/remove endpoints persisted in SQL.",
+            "commonMistakes": [
+              "Storing cart only in browser memory so logging in on another tab loses items.",
+              "Allowing negative quantities (-5 items) in cart update payloads."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Integrate test-mode hosted checkout session creation",
+            "whatToBuild": "Call Stripe/Razorpay server SDK in test mode from POST /checkout, computing line-item totals strictly from DB prices and passing orderId in metadata.",
+            "commonMistakes": [
+              "Putting secret payment keys (`sk_test_...`) in `NEXT_PUBLIC_` or `VITE_` browser env variables.",
+              "Creating PAID orders directly when returning to `/checkout/success` page."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Verify signed webhooks, update stock transactionally, and test",
+            "whatToBuild": "Parse raw request body to verify HMAC/provider webhook signature, check idempotency, decrement stock + mark order PAID inside SQL transaction, and test webhook signature rejection + fulfillment.",
+            "commonMistakes": [
+              "Parsing webhook JSON before checking raw-body cryptographic signature (breaking verification!).",
+              "Returning HTTP 500 when stock was already decremented on duplicate webhook retry."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Add order history UI, confirmation notice, and README",
+            "whatToBuild": "Render authenticated user's past orders with line items and status, trigger test confirmation notice/email, and document CLI webhook forwarding steps in README.",
+            "commonMistakes": [
+              "Letting any logged-in user view `/orders/:id` belonging to another buyer.",
+              "Forgetting to document `stripe listen` / webhook test setup in README."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 40,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "payments",
+        "react",
+        "nodejs",
+        "sql",
+        "authentication",
+        "api-design"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Model store tables, DB carts, and webhook event log",
+          "commitMessage": "feat: add catalog, DB cart, orders, and payment event schema",
+          "description": "Schema stores server-authoritative prices, carts, orders, and processed event IDs.",
+          "expectedOutcome": "Migration creates store tables with unique webhook event tracking.",
+          "detectionHint": "path:prisma/schema.prisma OR path:**/migrations/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Build searchable catalog and authenticated DB cart",
+          "commitMessage": "feat: build searchable storefront catalog and persistent cart API",
+          "description": "Catalog filters/searches cleanly; authenticated cart CRUD validates quantities.",
+          "expectedOutcome": "Cart persists across sessions and rejects negative or zero quantities.",
+          "detectionHint": "path:**/products* OR path:**/cart*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Create test-mode hosted checkout session flow",
+          "commitMessage": "feat: integrate test-mode checkout using server-computed totals",
+          "description": "Checkout computes totals server-side and redirects to provider hosted UI.",
+          "expectedOutcome": "Pending order created and redirects cleanly to provider test checkout.",
+          "detectionHint": "dependency:stripe OR dependency:razorpay OR dependency:@paypal/checkout-server-sdk"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Verify signed webhook and finalize stock transactionally",
+          "commitMessage": "test: verify payment webhook signatures and atomic order fulfillment",
+          "description": "Webhook validates raw signature, deduplicates event IDs, and commits PAID + stock.",
+          "expectedOutcome": "Forged webhooks fail 400/401; duplicate valid webhooks are idempotent.",
+          "detectionHint": "content:constructEvent OR content:signature OR path:**/webhook*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Build owner-scoped order history and payment README",
+          "commitMessage": "docs: add order history view and webhook testing README",
+          "description": "Past orders list owner-scoped orders; README explains local webhook setup.",
+          "expectedOutcome": "Only order owners read their history and reviewers can run test webhooks.",
+          "detectionHint": "path:**/orders* path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 3,
+      "title": "Job Board with Roles and Search",
+      "summary": "Employers post jobs and candidates search and apply.",
+      "guide": "1. Create two roles, employer and candidate, with different permissions. 2. Model companies, jobs, applications and saved jobs. 3. Build job search with filters (location, type, salary) and pagination. 4. Let candidates apply with a resume upload. 5. Give employers a dashboard to review applicants and change status. 6. Add database indexes for the search queries and show the speed difference. 7. Deploy with seeded demo data.",
+      "theory": {
+        "plan": "Engineer a two-sided marketplace separating Employer vs Candidate permissions rigorously, supporting fast multi-filter job search backed by PostgreSQL indexes, resume upload applications, and an employer applicant tracking dashboard.",
+        "techStack": [
+          { "name": "PostgreSQL & Database Design", "why": "Composite B-tree/GIN indexes turn slow multi-filter job scans into fast queries." },
+          { "name": "Authentication & API Design", "why": "Strict role-and-ownership checks prevent candidates from reviewing applicants or editing other companies' listings." },
+          { "name": "React & REST API", "why": "URL-driven filter chips, employer pipeline status controls, and candidate application forms stay snappy." }
+        ],
+        "architecture": "Authenticated Session (`EMPLOYER` or `CANDIDATE`) -> Role middleware -> Candidate routes (`/jobs` indexed search + `/applications` w/ PDF resume upload) vs Employer routes (`/employer/jobs` + `/employer/applications/:id/status` scoped by `company.ownerId`).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Model roles, companies, jobs, applications, and indexes",
+            "whatToBuild": "Design schema with `UserRole (EMPLOYER | CANDIDATE)`, `Company`, `Job`, `Application` (unique per user+job), `SavedJob`, and targeted search indexes.",
+            "commonMistakes": [
+              "Allowing users to apply twice for the exact same job without a unique constraint.",
+              "Indexing nothing on jobs(location, jobType, isPublished, createdAt)."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Implement role-based auth and company/job management",
+            "whatToBuild": "Enforce server role checks on creating companies/jobs (employer-only, owned by user) and candidate profile access.",
+            "commonMistakes": [
+              "Checking role only in frontend navigation links instead of rejecting candidate calls in API routes with 403.",
+              "Letting Employer A modify jobs belonging to Employer B."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build multi-filter job search and candidate resume application flow",
+            "whatToBuild": "Implement paginated search filtering by keyword, location, employment type, and minimum salary, plus candidate application submission with PDF resume validation.",
+            "commonMistakes": [
+              "Saving untrusted filenames or non-PDF uploads directly without magic-byte/MIME validation.",
+              "Loading all jobs into Node memory before applying salary/type filters."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Build employer applicant dashboard, benchmark indexes, and test",
+            "whatToBuild": "Create employer pipeline view updating application status (Applied -> Reviewing -> Interview -> Offer/Rejected), compare EXPLAIN ANALYZE before vs after indexes, and test role isolation.",
+            "commonMistakes": [
+              "Claiming 'indexes make it faster' without running EXPLAIN ANALYZE on realistic seeded rows.",
+              "Returning applicant emails/resumes to unauthenticated or competing employer requests."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Seed demo marketplace data, deploy, and document in README",
+            "whatToBuild": "Write idempotent seed script populating demo employers/candidates/jobs, deploy live, and publish role creds + EXPLAIN benchmarks in README.",
+            "commonMistakes": [
+              "Deploying an empty job board where search results show 0 listings.",
+              "Omitting instructions on how to test both Candidate and Employer flows."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 38,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "authentication",
+        "database-design",
+        "react",
+        "postgresql",
+        "rest-api",
+        "api-design"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Model roles, marketplace schema, and search indexes",
+          "commitMessage": "feat: add employer/candidate roles, job schema, and search indexes",
+          "description": "Companies, jobs, applications, saved jobs, and composite SQL indexes migrated.",
+          "expectedOutcome": "Schema enforces unique applications and indexes common filter fields.",
+          "detectionHint": "content:@@index OR content:CREATE INDEX"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Enforce server-side role permissions on job mutations",
+          "commitMessage": "feat: enforce employer and candidate role checks on API routes",
+          "description": "Only owning employers manage job listings; candidates get 403 on employer APIs.",
+          "expectedOutcome": "Cross-company edits and wrong-role endpoints return 403.",
+          "detectionHint": "content:role"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Build filtered job search and candidate resume apply flow",
+          "commitMessage": "feat: build paginated job search and PDF resume application flow",
+          "description": "Search supports location, type, salary, and pagination plus validated apply flow.",
+          "expectedOutcome": "Candidates search jobs cleanly and upload valid PDF applications.",
+          "detectionHint": "path:**/jobs* OR path:**/applications*"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Add employer applicant dashboard, EXPLAIN checks, and tests",
+          "commitMessage": "test: build employer applicant dashboard and benchmark search indexes",
+          "description": "Employer pipeline updates applicant status; EXPLAIN confirms index scan; tests pass.",
+          "expectedOutcome": "Tests cover role guards cleanly and query plan uses SQL indexes.",
+          "detectionHint": "path:**/dashboard* OR path:**/employer*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Seed realistic demo data, deploy, and document in README",
+          "commitMessage": "docs: seed demo marketplace data and document index timings in README",
+          "description": "Idempotent seed script, live URL, demo logins, and query benchmarks in README.",
+          "expectedOutcome": "Live deployment shows searchable listings right on first load.",
+          "detectionHint": "path:**/seed* path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 1,
+      "title": "Real-Time Collaboration App",
+      "summary": "Shared documents or boards with live cursors and presence.",
+      "guide": "1. Choose a document, whiteboard or board feature. 2. Add WebSocket communication with authenticated connections. 3. Send small change events instead of whole documents. 4. Handle two people editing at once with a simple conflict strategy and explain it. 5. Use Redis pub/sub so several server instances stay in sync. 6. Show presence and live cursors. 7. Persist snapshots to PostgreSQL. 8. Test with two browsers and write up the limits.",
+      "theory": {
+        "plan": "Architect a multi-user collaborative workspace (shared canvas or document) capable of live edits across multiple server instances. Plan incremental operation deltas & conflict resolution (CRDT/Yjs or explicit Last-Writer-Wins w/ vector version), authenticate WebSocket rooms cleanly, sync state across servers via Redis Pub/Sub, render live presence + cursors throttled smoothly, persist debounced PostgreSQL snapshots, and verify in two browsers.",
+        "techStack": [
+          { "name": "WebSockets & Redis Pub/Sub", "why": "Streams lightweight edit deltas and cursor frames globally across horizontally scaled Node instances." },
+          { "name": "React & TypeScript", "why": "Strongly types operation packets cleanly while batching frequent cursor frames safely." },
+          { "name": "System Design & PostgreSQL", "why": "Combines ephemeral live sync (Redis) with durable debounced snapshots (PostgreSQL)." }
+        ],
+        "architecture": "Authenticated WebSocket client <-> CollaboratorRoom Server (instance A/B) <-> Redis Pub/Sub channel `doc:<id>` (broadcasts small op deltas & throttled cursors) + PostgreSQL Snapshot Store (flushed every N edits / idle window / final disconnect).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan operation event format, conflict rules, and snapshots schema",
+            "whatToBuild": "Choose CRDT (Yjs) or versioned op-delta LWW, design Document + DocumentSnapshot tables in PostgreSQL, and define throttled presence/cursor packets.",
+            "commonMistakes": [
+              "Sending the entire 50KB document payload over WebSockets on every single keystroke.",
+              "Storing unbounded high-frequency cursor positions directly into PostgreSQL."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build authenticated WebSocket server and delta streaming",
+            "whatToBuild": "Authenticate upgrade connections via session/JWT token, verify room access permissions, and exchange compact incremental op events.",
+            "commonMistakes": [
+              "Skipping room authorization checks when user passes an arbitrary `docId`.",
+              "Not echoing server ack/sequence revisions back to senders."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement conflict resolution, live cursors, and Redis Pub/Sub",
+            "whatToBuild": "Merge concurrent edits cleanly without lost updates, sync multi-instance rooms via Redis Pub/Sub, and broadcast throttled user cursors/avatars.",
+            "commonMistakes": [
+              "Updating React DOM synchronously at 120Hz cursor events without throttling (50ms) or requestAnimationFrame.",
+              "Failing to clean up disconnected cursor ghosts on socket close."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Persist PostgreSQL snapshots and test concurrent browsers",
+            "whatToBuild": "Flush debounced snapshots safely to PostgreSQL (and cleanly when the last collaborator disconnects) and verify simultaneous edits via tests/dual-browser runs.",
+            "commonMistakes": [
+              "Losing recent edits when server restarts before timer ticks because final-user disconnect flush is missing.",
+              "Testing only sequential single-browser edits instead of true concurrent editing."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document conflict strategy and scaling limits in README",
+            "whatToBuild": "Explain chosen conflict algorithm, snapshot cadence, known edge limits (offline divergence, large docs), and two-browser setup in README.",
+            "commonMistakes": [
+              "Pretending a naive LWW strategy handles offline multi-character text merges without explaining its trade-offs.",
+              "Missing Redis startup instructions in README."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 50,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "websockets",
+        "redis",
+        "react",
+        "typescript",
+        "system-design",
+        "postgresql"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Add authenticated WebSocket server and incremental deltas",
+          "commitMessage": "feat: add authenticated WebSockets streaming incremental edit deltas",
+          "description": "Token-verified sockets send compact delta packets rather than whole documents.",
+          "expectedOutcome": "Unauthorized sockets rejected; compact op messages update state live.",
+          "detectionHint": "dependency:ws OR dependency:socket.io content:emit"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement concurrent edit conflict strategy",
+          "commitMessage": "feat: handle concurrent edits with CRDT/versioned conflict resolution",
+          "description": "Simultaneous edits converge cleanly across clients without silent overwrite.",
+          "expectedOutcome": "Concurrent edits on same document converge to identical state.",
+          "detectionHint": "content:conflict OR dependency:yjs OR dependency:automerge"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Add Redis Pub/Sub sync, presence, and live cursors",
+          "commitMessage": "feat: sync rooms across instances via Redis and show live cursors",
+          "description": "Separate server instances stay synchronized alongside live user cursors.",
+          "expectedOutcome": "Throttled cursors & presence clear cleanly on disconnect.",
+          "detectionHint": "content:subscribe OR content:presence OR content:cursor"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Persist PostgreSQL snapshots and test concurrent flows",
+          "commitMessage": "test: persist debounced Postgres snapshots and test concurrent edits",
+          "description": "Snapshots persist on intervals + final leave; concurrency tests pass.",
+          "expectedOutcome": "Reloading document after all clients leave restores latest state from DB.",
+          "detectionHint": "content:snapshot"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document conflict trade-offs and dual-browser demo in README",
+          "commitMessage": "docs: document conflict algorithm, limits, and setup in README",
+          "description": "README explains architecture, conflict trade-offs, and two-instance run steps.",
+          "expectedOutcome": "Clear explanation of system strengths and scaling limits published.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 2,
+      "title": "Multi-Tenant SaaS with Subscriptions",
+      "summary": "Organisations, team roles, billing plans and usage limits.",
+      "guide": "1. Model organisations, memberships and roles (owner, admin, member). 2. Isolate each organisation's data so one tenant can never read another's, enforced in queries and with row-level security. 3. Add invitations by email. 4. Add subscription plans through a payment provider with webhooks for upgrades, failures and cancellations. 5. Enforce plan limits on the server. 6. Add an audit log. 7. Write tests that try to cross tenant boundaries.",
+      "theory": {
+        "plan": "Build a secure B2B multi-tenant SaaS core where tenant isolation and server-enforced billing quotas are treated as security invariants. Model orgs/memberships/invitations/audit logs, enforce tenant isolation both in application queries AND PostgreSQL Row-Level Security (RLS), wire email invitations, integrate subscription webhooks + usage quotas cleanly, and write adversarial cross-tenant isolation tests.",
+        "techStack": [
+          { "name": "PostgreSQL RLS & Database Design", "why": "Defense-in-depth combines explicit `where: { organizationId }` scoping with PostgreSQL RLS policies." },
+          { "name": "Authentication & Security", "why": "Verified membership role (OWNER/ADMIN/MEMBER) and cryptographically signed invitation tokens prevent privilege escalation." },
+          { "name": "Payments & Testing", "why": "Subscription webhooks drive plan tier limits while adversarial tests try reading Org B from Org A." }
+        ],
+        "architecture": "Authenticated Session -> Resolve verified OrganizationMembership (`orgId`, `role`) -> Every tenant query filters strictly by `orgId` (+ RLS session check) -> Quota guard checks `usage < planLimit` -> Subscription webhooks update Plan & append immutable AuditLog entry.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Model organizations, memberships, invites, plans, and audit logs",
+            "whatToBuild": "Create schema for Organization, Membership (OWNER/ADMIN/MEMBER), Invitation (tokenHash, expiresAt), Subscription, and AuditLog tables.",
+            "commonMistakes": [
+              "Attaching subscriptions directly to User instead of Organization.",
+              "Storing invitation tokens in plaintext without expiry."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Enforce multi-tenant isolation in queries AND Postgres RLS",
+            "whatToBuild": "Require membership check before touching any `/orgs/:orgId/*` route, scope every DB query strictly by verified `orgId`, and enable PostgreSQL RLS policies.",
+            "commonMistakes": [
+              "Reading `orgId` from URL/body without checking current user is an active member of that orgId (IDOR vulnerability).",
+              "Forgetting admin/owner role check when removing members or updating billing."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build email invitations and subscription webhook sync",
+            "whatToBuild": "Implement invite creation/acceptance flow (owner/admin only) and signed billing webhooks handling upgrades, failed renewals, and cancellations.",
+            "commonMistakes": [
+              "Letting any authenticated user accept an invite sent to someone else's email address.",
+              "Revoking access abruptly without handling past_due / grace states cleanly."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Enforce server-side plan limits, audit log, and cross-tenant tests",
+            "whatToBuild": "Block seat/project creation on server when plan quota reached, log critical actions into AuditLog, and write automated tests trying cross-tenant reads/writes.",
+            "commonMistakes": [
+              "Disabling 'Create Project' button only in React UI without checking server quota on POST.",
+              "Testing only Org A happy flows without proving Org A cannot access Org B records."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document tenant security model, billing setup, and README",
+            "whatToBuild": "Document role permissions table, Postgres RLS setup, webhook test steps, and architecture diagram in README.",
+            "commonMistakes": [
+              "Committing test Stripe secrets or unconfigured env hints.",
+              "Missing clear test commands proving tenant isolation."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 55,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "authentication",
+        "security",
+        "payments",
+        "database-design",
+        "postgresql",
+        "testing"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Model organizations, roles, invites, plans, and audit log",
+          "commitMessage": "feat: add multi-tenant orgs, roles, plans, and audit schema",
+          "description": "Tables model owner/admin/member roles, hashed invites, subscriptions, and audit log.",
+          "expectedOutcome": "Schema cleanly ties data and subscriptions to Organization.",
+          "detectionHint": "content:organization OR content:tenant"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Enforce strict orgId scoping and PostgreSQL RLS policies",
+          "commitMessage": "feat: enforce tenant query scoping and PostgreSQL RLS isolation",
+          "description": "Verified membership guards every route alongside Postgres RLS policies.",
+          "expectedOutcome": "Requests for non-member orgs rejected cleanly at app + DB layers.",
+          "detectionHint": "content:organizationId OR content:tenantId OR content:ROW LEVEL SECURITY"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Add team invitations and subscription webhook lifecycle",
+          "commitMessage": "feat: build email invitations and billing webhook sync",
+          "description": "Token-verified team invites and signed upgrade/failure/cancel webhooks wired.",
+          "expectedOutcome": "Webhooks update plan status cleanly and emit AuditLog records.",
+          "detectionHint": "path:**/invite* OR dependency:stripe OR content:subscription"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Enforce server plan limits and write cross-tenant security tests",
+          "commitMessage": "test: enforce server plan quotas and verify cross-tenant isolation",
+          "description": "Server rejects quota overages and cross-tenant boundary tests pass.",
+          "expectedOutcome": "Tests prove Org A cannot read Org B data or exceed plan limits.",
+          "detectionHint": "content:limit OR content:quota path:**/*.test.*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document SaaS security architecture and README",
+          "commitMessage": "docs: document SaaS role matrix, RLS, and billing setup in README",
+          "description": "README details RBAC matrix, RLS SQL, and webhook test commands.",
+          "expectedOutcome": "Auditable B2B multi-tenant reference documentation published.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 3,
+      "title": "Production Deployment with Monitoring",
+      "summary": "Take one of your apps live with containers, CI/CD, monitoring and load tests.",
+      "guide": "1. Containerise the front end and back end with Dockerfiles and a Compose file. 2. Create a CI/CD pipeline that tests, builds and deploys on merge. 3. Use separate environments (staging and production) with their own secrets. 4. Add health checks, structured logs and error tracking. 5. Run a load test, find the first bottleneck and fix it. 6. Set up database backups and test a restore. 7. Write a runbook for common failures.",
+      "theory": {
+        "plan": "Take a full-stack system across the final mile into observable, resilient production deployment. Package frontend and backend containers cleanly, separate staging vs production secrets, automate CI/CD builds/tests/deploys, instrument /health + structured logs + error monitoring, profile real load to fix your first measured bottleneck, verify a backup restore drill, and publish an actionable incident runbook.",
+        "techStack": [
+          { "name": "Docker & Linux Containers", "why": "Builds reproducible lean runtime images across development, staging, and production hosts." },
+          { "name": "CI/CD & Cloud Deployment", "why": "Promotes verified commits cleanly through staging into production with isolated secrets." },
+          { "name": "Web Performance & System Design", "why": "Load tests (k6/autocannon) expose real DB pool/query bottlenecks that unit tests never find." }
+        ],
+        "architecture": "GitHub Main Push -> CI/CD Pipeline (lint, test, container build) -> Deploy Staging (`STAGING` secrets + health verify) -> Deploy Production -> App Containers emit structured JSON logs, `/health` metrics, error alerts + automated scheduled pg_dump backups.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Containerize full-stack app with multi-stage Dockerfiles & Compose",
+            "whatToBuild": "Write lean production Dockerfiles for web and API plus `docker-compose.yml` running the stack cleanly with isolated env files.",
+            "commonMistakes": [
+              "Using `next dev` / `ts-node` inside production containers instead of compiled production builds.",
+              "Baking `.env` secrets directly into Docker layers via `COPY . .` without `.dockerignore`."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Automate staging/production CI/CD and separate environment config",
+            "whatToBuild": "Configure GitHub Actions testing, building, and deploying staging & production cleanly using environment-scoped secrets.",
+            "commonMistakes": [
+              "Sharing one production database across local dev, staging tests, and live traffic.",
+              "Deploying automatically even when unit/build checks fail."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Instrument health checks, structured logging, and error tracking",
+            "whatToBuild": "Add DB/cache-checking `/health` endpoints, structured JSON logs with latency + requestId, and error monitoring integration.",
+            "commonMistakes": [
+              "Logging sensitive Authorization headers, passwords, or PII in structured logs.",
+              "Returning 200 OK from `/health` even when DB connections are exhausted."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Run load test, identify bottleneck, fix it, and verify backups",
+            "whatToBuild": "Benchmark critical API routes using k6 or autocannon, identify the top slow bottleneck (index, pool size, N+1), apply the fix with before/after numbers, and test restoring a database backup.",
+            "commonMistakes": [
+              "Having daily backups configured without ever testing a real `pg_restore` drill.",
+              "Tuning premature micro-optimizations before measuring p95 latency under load."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Write production incident runbook in README",
+            "whatToBuild": "Publish incident runbook covering deployment rollback, high-error alerts, DB restore procedure, and load benchmark results.",
+            "commonMistakes": [
+              "Leaving emergency recovery steps only in personal memory instead of the repo.",
+              "Missing exact health URL and monitoring links."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 45,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "docker",
+        "ci-cd",
+        "cloud-deployment",
+        "linux",
+        "web-performance",
+        "system-design"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Containerize full-stack app with multi-stage Docker & Compose",
+          "commitMessage": "chore: add multi-stage Dockerfiles and production Compose stack",
+          "description": "Lean Dockerfiles, .dockerignore, and Compose run web, API, and Postgres cleanly.",
+          "expectedOutcome": "Compiled production images boot cleanly without baked secrets.",
+          "detectionHint": "path:**/Dockerfile path:docker-compose.yml OR path:compose.yaml"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Configure staging/prod environments and CI/CD pipeline",
+          "commitMessage": "ci: automate testing, container builds, and staging/prod deploys",
+          "description": "CI workflow runs checks and isolates staging vs production env configs.",
+          "expectedOutcome": "CI enforces checks on merge with clean environment separation.",
+          "detectionHint": "path:.github/workflows/** content:staging"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Add health probes, structured logs, and error tracking",
+          "commitMessage": "feat: instrument dependency health checks and structured JSON logs",
+          "description": "PII-safe JSON logs, /health readiness probe, and error reporter integrated.",
+          "expectedOutcome": "Logs correlate request latency/errors cleanly without secret leaks.",
+          "detectionHint": "content:/health OR dependency:pino OR dependency:winston"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Run load benchmark, fix bottleneck, and test backup restore",
+          "commitMessage": "perf: run load test benchmark, fix bottleneck, and verify restore",
+          "description": "Load test identifies/fixes top latency bottleneck and DB restore drill verified.",
+          "expectedOutcome": "Before/after p95 latency improved; backup restore script passes.",
+          "detectionHint": "path:**/loadtest* OR dependency:k6 OR dependency:autocannon"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish production incident runbook in README",
+          "commitMessage": "docs: add incident runbook, load benchmarks, and backup docs in README",
+          "description": "Runbook documents rollback, DB restore, monitoring, and p95 benchmark table.",
+          "expectedOutcome": "Clear production operations manual accompanies live deploy.",
+          "detectionHint": "path:README.md OR path:**/runbook*"
+        }
+      ]
+    }
+  ]
+}

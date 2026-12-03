@@ -1,0 +1,726 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), Inter, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+/* ─────────────────────────────────────────────────
+   DARK THEME (default)
+   All colour tokens live here as CSS custom props.
+   Components reference var(--token) so they flip
+   automatically when [data-theme="light"] is applied
+   to the <html> element by ThemeProvider.
+───────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  background-color: var(--background);
+
+  /* Fixed brand indigo accent */
+  --color-primary: #6366f1;
+  --color-primary-rgb: 99, 102, 241;
+
+  /* Core surface colours */
+  --background: #050505;
+  --foreground: #f8fafc;
+  --surface-primary: #0a0a0a;
+  --surface-secondary: #141414;
+  --surface-card: #0f0f0f;
+  --surface-overlay: rgba(5, 5, 5, 0.85);
+
+  /* Border & divider colours */
+  --border-subtle: #1f1f1f;
+  --border-medium: #2a2a2a;
+  --border-glow: 0 0 12px rgba(99, 102, 241, 0.15);
+  --card-border: #1f1f1f;
+
+  /* Text hierarchy (WCAG AA compliant on #050505/#0f0f0f/#141414/#0c0c0c) */
+  --text-primary: #f8fafc;
+  --text-secondary: #a3a3a3;
+  --text-muted: #8c8c96;
+  --text-placeholder: #82828c;
+
+  /* Interactive element tokens */
+  --input-bg: #0c0c0c;
+  --input-border: #2a2a2a;
+  --input-focus: rgba(99, 102, 241, 0.55);
+  --hover-bg: rgba(255, 255, 255, 0.04);
+  --hover-bg-strong: rgba(255, 255, 255, 0.08);
+
+  /* Glassmorphism & effects */
+  --card-glass: #0f0f0f;
+  --glass-blur: blur(16px);
+  --primary-glow: radial-gradient(rgba(99, 102, 241, 0.08), rgba(0, 0, 0, 0));
+  --secondary-glow: linear-gradient(to bottom right, rgba(99, 102, 241, 0.12), rgba(0, 0, 0, 0));
+
+  /* Scrollbar */
+  --scrollbar-track: #050505;
+  --scrollbar-thumb: #2a2a2a;
+  --scrollbar-thumb-hover: #3f3f46;
+  --scrollbar-border: #050505;
+
+  /* Body background decoration (clean black without purple/navy wash) */
+  --body-gradient-1: transparent;
+  --body-gradient-2: transparent;
+  --body-gradient-3: transparent;
+
+  /* Code block */
+  --code-bg: #0c0c0c;
+  --code-border: #1f1f1f;
+
+  /* Notification / Glass panel / Raised surfaces */
+  --panel-bg: #141414;
+  --panel-border: #2a2a2a;
+
+  /* Grid / dot background patterns */
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --dot-color: rgba(255, 255, 255, 0.05);
+
+  /* Semantic status & badge text colours */
+  --badge-success-text: #10b981;
+  --badge-warning-text: #f59e0b;
+  --badge-danger-text: #f43f5e;
+  --badge-accent-text: var(--color-primary);
+
+  /* Radar Chart / font */
+  --radar-font-size: 11px;
+  --radar-radius: 70%;
+  --radar-legend-size: 10px;
+}
+
+/* ─────────────────────────────────────────────────
+   LIGHT THEME
+   Applied by ThemeProvider when the user picks Light.
+   High-contrast WCAG AA compliant token set.
+   Background: clean white-slate, text: deep navy.
+───────────────────────────────────────────────── */
+[data-theme="light"] {
+  /* Core surface colours — white canvas with warm depth */
+  --background: #f3f2ff;
+  --foreground: #141136;
+  --surface-primary: #ffffff;
+  --surface-secondary: #ebe9fe;
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --surface-overlay: rgba(243, 242, 255, 0.98);
+
+  /* Borders — clearly visible indigo tint */
+  --border-subtle: rgba(79, 70, 229, 0.16);
+  --border-medium: rgba(79, 70, 229, 0.28);
+  --border-glow: 0 0 12px rgba(79, 70, 229, 0.15);
+  --card-border: rgba(79, 70, 229, 0.2);
+
+  /* Text — deep navy hierarchy with WCAG AA contrast (>= 4.5:1) */
+  --text-primary: #141136;
+  --text-secondary: #37345a;
+  --text-muted: #4e4b7a;
+  --text-placeholder: #6b6894;
+
+  /* Inputs — crisp light surfaces */
+  --input-bg: #ffffff;
+  --input-border: rgba(79, 70, 229, 0.3);
+  --input-focus: rgba(79, 70, 229, 0.65);
+  --hover-bg: rgba(79, 70, 229, 0.06);
+  --hover-bg-strong: rgba(79, 70, 229, 0.12);
+
+  /* Glassmorphism — solid opaque so content is never washed out */
+  --card-glass: rgba(255, 255, 255, 0.94);
+  --glass-blur: blur(16px);
+  --primary-glow: radial-gradient(rgba(79, 70, 229, 0.1), rgba(255, 255, 255, 0));
+  --secondary-glow: linear-gradient(to bottom right, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.03));
+
+  /* Scrollbar */
+  --scrollbar-track: #ebe9fe;
+  --scrollbar-thumb: rgba(79, 70, 229, 0.3);
+  --scrollbar-thumb-hover: rgba(79, 70, 229, 0.5);
+  --scrollbar-border: #ebe9fe;
+
+  /* Body background gradients */
+  --body-gradient-1: rgba(99, 102, 241, 0.1);
+  --body-gradient-2: rgba(139, 92, 246, 0.05);
+  --body-gradient-3: rgba(236, 72, 153, 0.03);
+
+  /* Code block */
+  --code-bg: #ebe9fe;
+  --code-border: rgba(79, 70, 229, 0.22);
+
+  /* Notification / Glass panel */
+  --panel-bg: #ffffff;
+  --panel-border: rgba(79, 70, 229, 0.22);
+
+  /* Grid / dot background patterns */
+  --grid-line: rgba(79, 70, 229, 0.06);
+  --dot-color: rgba(79, 70, 229, 0.08);
+
+  /* Accessible semantic badge colours on light surfaces */
+  --badge-success-text: #047857;
+  --badge-warning-text: #b45309;
+  --badge-danger-text: #be123c;
+  --badge-accent-text: #4338ca;
+}
+
+/* ─────────────────────────────────────────────────
+   BASE RESETS & LAYOUT
+───────────────────────────────────────────────── */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 80% at 50% -20%, var(--body-gradient-1), rgba(255, 255, 255, 0)),
+    radial-gradient(circle at 10% 20%, var(--body-gradient-2), transparent),
+    radial-gradient(circle at 90% 80%, var(--body-gradient-3), transparent);
+  background-attachment: fixed;
+  /* Smooth transition when theme changes */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background-color: rgba(99, 102, 241, 0.35);
+  color: #f8fafc;
+}
+
+/* ─────────────────────────────────────────────────
+   CUSTOM PREMIUM SCROLLBAR
+───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--scrollbar-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ─────────────────────────────────────────────────
+   GLASSMORPHIC CONTAINER STYLES
+───────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--card-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.15),
+    0 0 15px rgba(99, 102, 241, 0.1);
+  background: var(--surface-card);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────────
+   ANIMATED GLOW BACKGROUND GRIDS
+───────────────────────────────────────────────── */
+.grid-bg {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+.dot-bg {
+  background-size: 24px 24px;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+}
+
+/* ─────────────────────────────────────────────────
+   TEXT GRADIENT UTILITIES
+───────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #c084fc 0%, #818cf8 50%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .text-gradient-purple {
+  background: linear-gradient(135deg, #581c87 0%, #6d28d9 50%, #4338ca 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────────
+   BUTTON GLOW EFFECTS
+───────────────────────────────────────────────── */
+.btn-glowing {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glowing::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-glowing:hover::after {
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────────────
+   ANIMATION KEYFRAMES
+───────────────────────────────────────────────── */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes gridScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+.grid-animated {
+  animation: gridScroll 10s linear infinite;
+}
+
+/* ─────────────────────────────────────────────────
+   CODE BLOCK STYLING
+───────────────────────────────────────────────── */
+pre {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+/* ─────────────────────────────────────────────────
+   MARKDOWN BODY — AI Mentor Responses (issue #40)
+   Theme-aware styling for rendered AI markdown.
+───────────────────────────────────────────────── */
+.markdown-body {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.markdown-body > *:first-child { margin-top: 0; }
+.markdown-body > *:last-child { margin-bottom: 0; }
+
+.markdown-body code:not(pre code) {
+  background-color: var(--hover-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.375rem;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.markdown-body pre {
+  margin: 0.75rem 0;
+  border-radius: 0.75rem;
+}
+
+.markdown-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.markdown-body a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.markdown-body a:hover { filter: brightness(1.15); }
+
+.markdown-body blockquote {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--border-medium);
+  margin: 1rem 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.markdown-body li { margin: 0.25rem 0; }
+.markdown-body li > p { margin: 0; }
+
+.markdown-body h1 { font-size: 1.15rem; margin: 1rem 0 0.5rem; }
+.markdown-body h2 { font-size: 1.05rem; margin: 1rem 0 0.5rem; }
+.markdown-body h3 { font-size: 1rem;    margin: 0.75rem 0 0.4rem; }
+.markdown-body h4 { font-size: 0.95rem; margin: 0.6rem 0 0.35rem; }
+.markdown-body h5 { font-size: 0.85rem; margin: 0.5rem 0 0.3rem; }
+.markdown-body h6 { font-size: 0.8rem;  margin: 0.5rem 0 0.3rem; }
+
+.markdown-body p { margin: 0.5rem 0; }
+
+/* ─────────────────────────────────────────────────
+   INPUT PLACEHOLDER COLOUR
+   Placeholder colour cannot be set via inline styles,
+   so we handle it here using the CSS token.
+───────────────────────────────────────────────── */
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+/* Input focus ring — uses token so it respects theme */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--input-focus) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* ─────────────────────────────────────────────────
+   THEME TRANSITION — applied to all key surfaces
+   so the switch feels polished and smooth.
+───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+/* ─────────────────────────────────────────────────
+   LIGHT THEME — GLOBAL UTILITY OVERRIDES
+   These selectors override the most common dark-only
+   Tailwind utilities used across dashboard pages so
+   individual pages don't need manual colour fixes.
+───────────────────────────────────────────────── */
+
+/* ── Text colours ───────────────────────────── */
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-slate-200 {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .text-slate-300,
+[data-theme="light"] .text-slate-400 {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .text-slate-500,
+[data-theme="light"] .text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="light"] .text-indigo-100,
+[data-theme="light"] .text-indigo-200,
+[data-theme="light"] .text-indigo-300,
+[data-theme="light"] .text-indigo-400 {
+  color: #4338ca !important;
+}
+
+[data-theme="light"] .text-purple-100,
+[data-theme="light"] .text-purple-200,
+[data-theme="light"] .text-purple-300,
+[data-theme="light"] .text-purple-400 {
+  color: #6d28d9 !important;
+}
+
+[data-theme="light"] .text-emerald-100,
+[data-theme="light"] .text-emerald-200,
+[data-theme="light"] .text-emerald-300,
+[data-theme="light"] .text-emerald-400 {
+  color: #047857 !important;
+}
+
+[data-theme="light"] .text-amber-100,
+[data-theme="light"] .text-amber-200,
+[data-theme="light"] .text-amber-300,
+[data-theme="light"] .text-amber-400 {
+  color: #b45309 !important;
+}
+
+[data-theme="light"] .text-rose-100,
+[data-theme="light"] .text-rose-200,
+[data-theme="light"] .text-rose-300,
+[data-theme="light"] .text-rose-400 {
+  color: #be123c !important;
+}
+
+/* Keep crisp white text inside solid filled accent buttons */
+[data-theme="light"] .bg-indigo-600,
+[data-theme="light"] .bg-indigo-600 .text-white,
+[data-theme="light"] .bg-emerald-600,
+[data-theme="light"] .bg-emerald-600 .text-white,
+[data-theme="light"] .bg-rose-600,
+[data-theme="light"] .bg-rose-600 .text-white {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .placeholder-slate-500::placeholder {
+  color: var(--text-placeholder) !important;
+}
+
+/* ── Background colours — white-fraction & dark hex utilities ─ */
+[data-theme="light"] .bg-\[\#02010a\]\/80,
+[data-theme="light"] .bg-\[\#030014\],
+[data-theme="light"] .bg-\[\#030014\]\/80,
+[data-theme="light"] .bg-\[\#040212\]\/50,
+[data-theme="light"] .bg-\[\#050214\],
+[data-theme="light"] .bg-\[\#050214\]\/60,
+[data-theme="light"] .bg-\[\#050315\],
+[data-theme="light"] .bg-\[\#060417\],
+[data-theme="light"] .bg-\[\#060417\]\/50,
+[data-theme="light"] .bg-\[\#070517\],
+[data-theme="light"] .bg-\[\#07041a\],
+[data-theme="light"] .bg-\[\#070519\]\/95,
+[data-theme="light"] .bg-\[\#08051e\],
+[data-theme="light"] .bg-\[\#08051e\]\/20,
+[data-theme="light"] .bg-\[\#08051e\]\/30,
+[data-theme="light"] .bg-\[\#08051e\]\/40,
+[data-theme="light"] .bg-\[\#08051e\]\/50,
+[data-theme="light"] .bg-\[\#08051e\]\/60,
+[data-theme="light"] .bg-\[\#08051e\]\/70,
+[data-theme="light"] .bg-\[\#090620\],
+[data-theme="light"] .bg-\[\#0a071a\],
+[data-theme="light"] .bg-\[\#0a071a\]\/50,
+[data-theme="light"] .bg-\[\#0a071a\]\/60,
+[data-theme="light"] .bg-\[\#0a0728\]\/10,
+[data-theme="light"] .bg-\[\#080521\],
+[data-theme="light"] .bg-\[\#0b0820\],
+[data-theme="light"] .bg-\[\#0B0A1F\]\/90,
+[data-theme="light"] .bg-\[\#0c091d\],
+[data-theme="light"] .bg-\[\#0d0a1f\] {
+  background-color: var(--surface-card) !important;
+}
+
+[data-theme="light"] .bg-slate-800,
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-900\/80 {
+  background-color: var(--surface-secondary) !important;
+}
+
+/* Generic white-fraction backgrounds */
+[data-theme="light"] [class*="bg-white/"] {
+  background-color: var(--hover-bg) !important;
+}
+
+/* ── Border colours ─────────────────────────── */
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .divide-white\/5 > :not(:last-child) {
+  border-color: var(--border-subtle) !important;
+}
+
+/* Generic white-fraction borders */
+[data-theme="light"] [class*="border-white/"] {
+  border-color: var(--border-subtle) !important;
+}
+
+/* ── Timeline vertical line (before pseudo-element) ─ */
+[data-theme="light"] .before\:bg-white\/5::before {
+  background-color: var(--border-medium) !important;
+}
+
+/* ── Chat / Mentor input area ───────────────── */
+[data-theme="light"] .bg-\[\#030014\]\/40 {
+  background-color: var(--surface-secondary) !important;
+}
+
+/* ── Recharts tooltip ───────────────────────── */
+[data-theme="light"] .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: var(--surface-primary) !important;
+  border-color: var(--border-medium) !important;
+}
+
+/* ── Code block header background ───────────── */
+[data-theme="light"] .bg-\[\#050214\] {
+  background-color: var(--surface-secondary) !important;
+}
+
+/* ── Spinning gradient card border animation ── */
+@keyframes rotate-slow {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: rotate-slow 8s linear infinite;
+}
+
+/* ── Remove Recharts SVG focus borders / outlines ──── */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-responsive-container,
+.recharts-layer,
+.recharts-sector,
+.recharts-pie,
+.recharts-radar,
+.recharts-bar {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.recharts-wrapper *:focus,
+.recharts-surface *:focus,
+.recharts-responsive-container *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ── Recharts & SVG Text Light Theme High-Contrast Rules ── */
+[data-theme="light"] .recharts-cartesian-axis-tick-value,
+[data-theme="light"] .recharts-polar-angle-axis-tick text,
+[data-theme="light"] .recharts-polar-angle-axis-tick tspan {
+  fill: #1a1740 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .recharts-polar-grid-angle line,
+[data-theme="light"] .recharts-polar-grid-concentric circle,
+[data-theme="light"] .recharts-polar-grid-concentric path {
+  stroke: rgba(99, 102, 241, 0.25) !important;
+}
+
+/* =====================================================
+   ACCENT UTILITIES*/
+
+.accent-text {
+  color: var(--color-primary) !important;
+}
+
+.accent-bg {
+  background-color: var(--color-primary) !important;
+}
+
+.accent-border {
+  border-color: var(--color-primary) !important;
+}
+
+.accent-shadow {
+  box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.35);
+}
+
+.accent-glow {
+  box-shadow:
+    0 0 8px rgba(var(--color-primary-rgb), .35),
+    0 0 20px rgba(var(--color-primary-rgb), .20);
+}
+
+.accent-hover:hover {
+  color: var(--color-primary) !important;
+}
+
+.accent-bg-hover:hover {
+  background: rgba(var(--color-primary-rgb), 0.12) !important;
+}
+
+.accent-border-hover:hover {
+  border-color: var(--color-primary) !important;
+}
+
+/* Print-specific Optimizations for Public Portfolios */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  header, .no-print, button {
+    display: none !important;
+  }
+  body, .min-h-screen {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+  }
+  section {
+    break-inside: avoid;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    color: #1e293b !important;
+    margin-bottom: 1rem;
+    padding: 1rem !important;
+  }
+  h1, h2, h3, p, span {
+    color: #0f172a !important;
+  }
+  .text-slate-300, .text-slate-400, .text-slate-500 {
+    color: #475569 !important;
+  }
+  .bg-white\/5, .bg-indigo-950\/40 {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "backend",
+  "name": "Backend Developer",
+  "description": "Builds server-side applications, APIs, databases and the infrastructure that runs them.",
+  "skills": [
+    {
+      "skillSlug": "javascript",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "typescript",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "nodejs",
+      "weight": 10,
+      "isCore": true
+    },
+    {
+      "skillSlug": "express",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "rest-api",
+      "weight": 10,
+      "isCore": true
+    },
+    {
+      "skillSlug": "http",
+      "weight": 6,
+      "isCore": true
+    },
+    {
+      "skillSlug": "api-design",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "sql",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "postgresql",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "mongodb",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "orm",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "redis",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "caching",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "authentication",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "security",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "testing",
+      "weight": 7,
+      "isCore": true
+    },
+    {
+      "skillSlug": "git",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "docker",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "ci-cd",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "linux",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "websockets",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "message-queues",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "system-design",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "graphql",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "python",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "java",
+      "weight": 3,
+      "isCore": false
+    }
+  ]
+}

@@ -1,0 +1,1453 @@
+[
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:easy:1",
+    "roleSlug": "backend",
+    "level": "EASY",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=-MTSQjw5DrM",
+    "title": "RESTful APIs in 100 Seconds // Build an API from Scratch with Node.js Express",
+    "channel": "Fireship",
+    "qualityScore": 17.784
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:easy:2",
+    "roleSlug": "backend",
+    "level": "EASY",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=4WvX9dBjiJo",
+    "title": "Create a Custom URL Shortener using Node.JS and MongoDB",
+    "channel": "Piyush Garg",
+    "qualityScore": 11.729
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:easy:3",
+    "roleSlug": "backend",
+    "level": "EASY",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=NzEYYemQ3_8",
+    "title": "Frontend, API, Backend and Database explained",
+    "channel": "Tamara Jost",
+    "qualityScore": 10.551
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:hard:1",
+    "roleSlug": "backend",
+    "level": "HARD",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=1BfCnjr_Vjg",
+    "title": "WebSockets in 100 Seconds & Beyond with Socket.io",
+    "channel": "Fireship",
+    "qualityScore": 12.75
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:hard:2",
+    "roleSlug": "backend",
+    "level": "HARD",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=yXPKB7fHxfo",
+    "title": "What are Message Queues? | BullMQ Queues NodeJS",
+    "channel": "Piyush Garg",
+    "qualityScore": 15.5
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:hard:3",
+    "roleSlug": "backend",
+    "level": "HARD",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=yjbzWq7bvNc",
+    "title": "How To Deploy Your Application To Azure Container Apps Using GitHub Actions | CI/CD Pipeline",
+    "channel": "Milan Jovanović",
+    "qualityScore": 13.532
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:medium:1",
+    "roleSlug": "backend",
+    "level": "MEDIUM",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=YLKlWiby-es",
+    "title": "Django REST Framework JWT Authentication and Authorization | Build a Secure Blog API",
+    "channel": "DevNook",
+    "qualityScore": 13.319
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "backend:medium:3",
+    "roleSlug": "backend",
+    "level": "MEDIUM",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=2883HqL5Pbw",
+    "title": "Caching in Node.js: Boost Your App Performance",
+    "channel": "Study Automation Academy",
+    "qualityScore": 8.288
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:easy:1",
+    "roleSlug": "data-analyst",
+    "level": "EASY",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=WV6X0rol5To",
+    "title": "How to create a Simple Dashboard Report in Microsoft Excel",
+    "channel": "Ajay Anand",
+    "qualityScore": 10.691
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:easy:2",
+    "roleSlug": "data-analyst",
+    "level": "EASY",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=oZRAaWAI4r0",
+    "title": "Complete Olist Store E-Commerce Analysis Project  in SQL | Mysql Database",
+    "channel": "All about data",
+    "qualityScore": 10.856
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:easy:3",
+    "roleSlug": "data-analyst",
+    "level": "EASY",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=xi0vhXFPegw",
+    "title": "Exploratory Data Analysis with Pandas Python",
+    "channel": "Rob Mulla",
+    "qualityScore": 16.308
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:hard:1",
+    "roleSlug": "data-analyst",
+    "level": "HARD",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=dfouoh9QdUw",
+    "title": "How to build an ETL pipeline with Python | Data pipeline | Export from SQL Server to PostgreSQL",
+    "channel": "BI Insights Inc",
+    "qualityScore": 17.324
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:hard:2",
+    "roleSlug": "data-analyst",
+    "level": "HARD",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=4F-4Rme29d8",
+    "title": "Store Sales Prediction in Python - Time Series Machine Learning Project",
+    "channel": "NeuralNine",
+    "qualityScore": 15.857
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:hard:3",
+    "roleSlug": "data-analyst",
+    "level": "HARD",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=5PrZvPeUw60",
+    "title": "COMPLETE Data Analytics Portfolio Project in 6 EASY Steps | Python + SQL + Power BI",
+    "channel": "Amlan Mohanty",
+    "qualityScore": 15.217
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:medium:1",
+    "roleSlug": "data-analyst",
+    "level": "MEDIUM",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=i2EN4AdrzLw",
+    "title": "Create a Interactive Power BI Dashboard in Just 20 Minutes! | Sales Dashboard in Power BI",
+    "channel": "Vedakarna",
+    "qualityScore": 12.345
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:medium:2",
+    "roleSlug": "data-analyst",
+    "level": "MEDIUM",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=OwCATJh4lNg",
+    "title": "Customer Retention & Cohort Analysis | How VCs Calculate Customer Retention",
+    "channel": "Eric Andrews",
+    "qualityScore": 14.308
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "data-analyst:medium:3",
+    "roleSlug": "data-analyst",
+    "level": "MEDIUM",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=qke0VHoz8a8",
+    "title": "A/B testing and Statistical Analysis | Full Data Analytics Project",
+    "channel": "Rishabh Mishra",
+    "qualityScore": 14.854
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:easy:1",
+    "roleSlug": "frontend",
+    "level": "EASY",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=jefp7vkPnuE",
+    "title": "How to Build Your Own Portfolio Website in Minutes with AI ! 🤯",
+    "channel": "Website Learners",
+    "qualityScore": 10.541
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:easy:2",
+    "roleSlug": "frontend",
+    "level": "EASY",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=D32vxIMRn-Q",
+    "title": "Todo List App || JavaScript || Day 5 || Vanilla Coding ‪@Vanillacoding-l5l‬",
+    "channel": "Vanilla Coding",
+    "qualityScore": 29.062
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:easy:3",
+    "roleSlug": "frontend",
+    "level": "EASY",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=7M8MHa6W9w0",
+    "title": "Grafana Weather Dashboard on a Raspberry Pi using InfluxDB and an ESP32 - In-Depth Tutorial",
+    "channel": "Michael Klements",
+    "qualityScore": 11.029
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:hard:1",
+    "roleSlug": "frontend",
+    "level": "HARD",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=N1sziVLIzwU",
+    "title": "Next.js Blog Application with Tailwind CSS - For Beginners [#20] - Display All Fetch Data",
+    "channel": "Daily Tuition",
+    "qualityScore": 13.378
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:hard:2",
+    "roleSlug": "frontend",
+    "level": "HARD",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=GZa9vo9I2WM",
+    "title": "Full-Stack AI Kanban Board App Tutorial | React, Node.js, Postgres & Real-Time Team Collaboration",
+    "channel": "Time To Program",
+    "qualityScore": 13.2
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:hard:3",
+    "roleSlug": "frontend",
+    "level": "HARD",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=YLtlz88zrLg",
+    "title": "CI/CD Tutorial using GitHub Actions - Automated Testing & Automated Deployments",
+    "channel": "Tom Shaw",
+    "qualityScore": 17.47
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:medium:1",
+    "roleSlug": "frontend",
+    "level": "MEDIUM",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=PE1YkzmP6Ck",
+    "title": "🎬 Movie Search Application Using React.js | useState & useEffect Hooks | Complete React Project .",
+    "channel": "Binary Brain",
+    "qualityScore": 11.263
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "frontend:medium:3",
+    "roleSlug": "frontend",
+    "level": "MEDIUM",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=1P26X_GSHO8",
+    "title": "Sanket Sahu - Building an accessible component library for Mobile & Web | React Day Bangalore 2021",
+    "channel": "GeekyAnts",
+    "qualityScore": 12.66
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:easy:1",
+    "roleSlug": "fullstack",
+    "level": "EASY",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=w4LkyrpfHs0",
+    "title": "Build a Full-Stack Note Taking App with React, Node.js, & MongoDB | Please do one like😊",
+    "channel": "Learn Coding",
+    "qualityScore": 12.351
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:easy:2",
+    "roleSlug": "fullstack",
+    "level": "EASY",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=cCC3PSBCkqk",
+    "title": "The Bookmark manager you didn't know you needed! Karakeep is the best way to hoard your digital life",
+    "channel": "Tailscale",
+    "qualityScore": 10.375
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:hard:1",
+    "roleSlug": "fullstack",
+    "level": "HARD",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=CqWF2fZJ_p0",
+    "title": "Building a Scalable Realtime app (Node.js, Websockets, Live coding, Assignments)",
+    "channel": "Harkirat Singh",
+    "qualityScore": 9.536
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:hard:2",
+    "roleSlug": "fullstack",
+    "level": "HARD",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=EkqTiQgqsfY",
+    "title": "Build a Multi Tenant SaaS App Using Google's Antigravity (No Code)",
+    "channel": "Decoding Digital",
+    "qualityScore": 7.964
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:hard:3",
+    "roleSlug": "fullstack",
+    "level": "HARD",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=YLtlz88zrLg",
+    "title": "CI/CD Tutorial using GitHub Actions - Automated Testing & Automated Deployments",
+    "channel": "Tom Shaw",
+    "qualityScore": 11.47
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:medium:1",
+    "roleSlug": "fullstack",
+    "level": "MEDIUM",
+    "orderIndex": 1,
+    "url": "https://www.youtube.com/watch?v=KZnIfBIvW1k",
+    "title": "Build A Full Stack Advanced Blog App  Next.js, Next Auth, Prisma, MongoDB, Image Upload Etc.",
+    "channel": "Indian Coders",
+    "qualityScore": 11.06
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:medium:2",
+    "roleSlug": "fullstack",
+    "level": "MEDIUM",
+    "orderIndex": 2,
+    "url": "https://www.youtube.com/watch?v=7MlvCDbGzB0",
+    "title": "Razorpay Payment Gateway Integration in Node.js and Next.js | NGROK | Webhook | UPI & Cards",
+    "channel": "The Adiga",
+    "qualityScore": 9.806
+  },
+  {
+    "kind": "PROJECT",
+    "targetSlug": "fullstack:medium:3",
+    "roleSlug": "fullstack",
+    "level": "MEDIUM",
+    "orderIndex": 3,
+    "url": "https://www.youtube.com/watch?v=TfKFjfhf6N4",
+    "title": "Course Orientation & Roadmap: Your Journey from Zero to PostgreSQL DBA | PostgreSQL 17 (Class 00)",
+    "channel": "MoolaVidya Gurukulam",
+    "qualityScore": 15.774
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ab-testing",
+    "url": "https://www.youtube.com/watch?v=jKRiib3Xzoo",
+    "title": "A/B testing on YouTube",
+    "channel": "YouTube Creators",
+    "qualityScore": 8.528
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ab-testing",
+    "url": "https://www.youtube.com/watch?v=DUNk4GPZ9bw",
+    "title": "A/B Testing in Data Science Interviews by a Google Data Scientist | DataInterview",
+    "channel": "DataInterview",
+    "qualityScore": 8.099
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ab-testing",
+    "url": "https://www.youtube.com/watch?v=zFMgpxG-chM",
+    "title": "What is A/B Testing? | Data Science in Minutes",
+    "channel": "Data Science Dojo",
+    "qualityScore": 7.367
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "accessibility",
+    "url": "https://www.youtube.com/watch?v=2oiBKSjOOFE",
+    "title": "The Only Accessibility Video You Will Ever Need",
+    "channel": "Web Dev Simplified",
+    "qualityScore": 8.526
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "accessibility",
+    "url": "https://www.youtube.com/watch?v=e2nkq3h1P68",
+    "title": "Learn Accessibility - Full a11y Tutorial",
+    "channel": "freeCodeCamp.org",
+    "qualityScore": 7.282
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "accessibility",
+    "url": "https://www.youtube.com/watch?v=VyWRmepESoQ",
+    "title": "Web Accessibility Tutorial (A11y) - Keyboard Navigation, Aria Tags, Contrast, Semantics and more!",
+    "channel": "RoadsideCoder",
+    "qualityScore": 6.643
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "advanced-sql",
+    "url": "https://www.youtube.com/watch?v=-u-kCJmJHCk",
+    "title": "Learn 12 Advanced SQL Concepts in 20 Minutes (project files included!)",
+    "channel": "Maven Analytics",
+    "qualityScore": 8.486
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "angular",
+    "url": "https://www.youtube.com/watch?v=oUmVFHlwZsI",
+    "title": "Angular Crash Course for beginners | Learn Angular in 90 Minutes",
+    "channel": "Code with Ahsan",
+    "qualityScore": 7.602
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "api-design",
+    "url": "https://www.youtube.com/watch?v=XvFmUE-36Kc",
+    "title": "API Design and Architecture  - Backend Engineering Intro (1 Hour)",
+    "channel": "Caleb Curry",
+    "qualityScore": 8.794
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "api-design",
+    "url": "https://www.youtube.com/watch?v=7iHl71nt49o",
+    "title": "How to Design APIs Like a Senior Engineer (REST, GraphQL, Auth, Security)",
+    "channel": "Hayk Simonyan",
+    "qualityScore": 8.38
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "api-design",
+    "url": "https://www.youtube.com/watch?v=_YlYuNMTCc8",
+    "title": "What is an API and how do you design it? 🗒️✅",
+    "channel": "Gaurav Sen",
+    "qualityScore": 8.005
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "authentication",
+    "url": "https://www.youtube.com/watch?v=iX8g4LqF8p8",
+    "title": "7 Authentication Concepts Every Developer Should Know",
+    "channel": "Hayk Simonyan",
+    "qualityScore": 8.309
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "authentication",
+    "url": "https://www.youtube.com/watch?v=9JPnN1Z_iSY",
+    "title": "Authentication Explained: When to Use Basic, Bearer, OAuth2, JWT & SSO",
+    "channel": "Hayk Simonyan",
+    "qualityScore": 7.918
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "authentication",
+    "url": "https://www.youtube.com/watch?v=xJA8tP74KD0",
+    "title": "API Authentication: JWT, OAuth2, and More",
+    "channel": "ByteMonk",
+    "qualityScore": 7.741
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "bi-tools",
+    "url": "https://www.youtube.com/watch?v=6cV3OwFrOkk",
+    "title": "Power Bi tutorial for Beginners | Power BI Dashboard Project in Hindi | Power Bi Course 2023",
+    "channel": "Rishabh Mishra",
+    "qualityScore": 8.886
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "bi-tools",
+    "url": "https://www.youtube.com/watch?v=9tF1IrfLflg",
+    "title": "Your first 10 minutes of Power BI - A no-nonsense getting started tutorial for beginners",
+    "channel": "Chandoo",
+    "qualityScore": 7.981
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "bi-tools",
+    "url": "https://www.youtube.com/watch?v=wZATWjV4scg",
+    "title": "Create a POWER BI Dashboard in 7 Minutes with This One Trick | @PavanLalwani",
+    "channel": "Pavan Lalwani",
+    "qualityScore": 7.713
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "build-tools",
+    "url": "https://www.youtube.com/watch?v=bLaf6qNG90E",
+    "title": "Build & Sell AI 3D Websites Using Free AI Tools",
+    "channel": "Ayushman Pandita",
+    "qualityScore": 6.745
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "build-tools",
+    "url": "https://www.youtube.com/watch?v=gsUqW1IookY",
+    "title": "Why so many companies use dbt - data build tool explained",
+    "channel": "NextWork",
+    "qualityScore": 6.654
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "build-tools",
+    "url": "https://www.youtube.com/watch?v=7DtBChRqKbc",
+    "title": "Learn DBT(databuildtool) in 10 Minutes",
+    "channel": "Darshil Parmar",
+    "qualityScore": 6.494
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "business-metrics",
+    "url": "https://www.youtube.com/watch?v=B-YRY-f076I",
+    "title": "3 Key Business Metrics Explained (Every Entrepreneur Must Know)",
+    "channel": "Alux.com",
+    "qualityScore": 9.333
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "business-metrics",
+    "url": "https://www.youtube.com/watch?v=9BwpcO-0LuI",
+    "title": "Understand Business Metrics for Data Analysts (Most Get This Wrong)",
+    "channel": "Christine Jiang",
+    "qualityScore": 9.303
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "business-metrics",
+    "url": "https://www.youtube.com/watch?v=IhozukrlI9w",
+    "title": "10 Business Metrics EVERY Data Analyst Must Know (Get Hired)",
+    "channel": "Christine Jiang",
+    "qualityScore": 9.132
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "caching",
+    "url": "https://www.youtube.com/watch?v=dGAgxozNWFE",
+    "title": "Cache Systems Every Developer Should Know",
+    "channel": "ByteByteGo",
+    "qualityScore": 8.631
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "caching",
+    "url": "https://www.youtube.com/watch?v=1NngTUYPdpI",
+    "title": "Caching in System Design Interviews w/ Meta Staff Engineer",
+    "channel": "Hello Interview",
+    "qualityScore": 7.875
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "caching",
+    "url": "https://www.youtube.com/watch?v=1XJG34mewts",
+    "title": "Caching Complete Tutorial for Beginners | System Design | Software Architectural Design | @SCALER",
+    "channel": "SCALER",
+    "qualityScore": 6.683
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ci-cd",
+    "url": "https://www.youtube.com/watch?v=qP8kir2GUgo",
+    "title": "GitLab CI CD Tutorial for Beginners [Crash Course]",
+    "channel": "TechWorld with Nana",
+    "qualityScore": 8.014
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ci-cd",
+    "url": "https://www.youtube.com/watch?v=CmVxoNkkACQ",
+    "title": "Day-18 | What is CICD ? | Introduction to CICD | How CICD works ? | #devops #abhishekveeramalla",
+    "channel": "Abhishek.Veeramalla",
+    "qualityScore": 6.942
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ci-cd",
+    "url": "https://www.youtube.com/watch?v=B7GM6F3BP6A",
+    "title": "CI/CD Made Simple: Build a Real Pipeline",
+    "channel": "Traversy Media",
+    "qualityScore": 6.94
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "cloud-deployment",
+    "url": "https://www.youtube.com/watch?v=zihPR6TeqjY",
+    "title": "How to deploy a container image to Cloud Run",
+    "channel": "Google Cloud Tech",
+    "qualityScore": 5.527
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "cloud-deployment",
+    "url": "https://www.youtube.com/watch?v=q4QSELGEC5Q",
+    "title": "Exploring Data Cloud Deployment in Detail | SF Ben Deep Dives",
+    "channel": "Salesforce Ben",
+    "qualityScore": 5.271
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "css",
+    "url": "https://www.youtube.com/watch?v=YEmdHbQBCSQ",
+    "title": "Learn CSS Positions in 4 minutes",
+    "channel": "Coding2GO",
+    "qualityScore": 10.556
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "css",
+    "url": "https://www.youtube.com/watch?v=wRNinF7YQqQ",
+    "title": "Learn CSS in 1 hour 🎨",
+    "channel": "Bro Code",
+    "qualityScore": 9.824
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "css",
+    "url": "https://www.youtube.com/watch?v=Z4pCqK-V_Wo",
+    "title": "CSS in 5 minutes",
+    "channel": "Aaron Jack",
+    "qualityScore": 9.25
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-cleaning",
+    "url": "https://www.youtube.com/watch?v=jxq4-KSB_OA",
+    "title": "Master Data Cleaning Essentials on Excel in Just 10 Minutes",
+    "channel": "Kenji Explains",
+    "qualityScore": 8.769
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-fetching",
+    "url": "https://www.youtube.com/watch?v=bKm1rNaCFOo",
+    "title": "This Next.js Data Fetching Pattern Is CRITICAL For Every Developer",
+    "channel": "ByteGrad",
+    "qualityScore": 8.413
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-fetching",
+    "url": "https://www.youtube.com/watch?v=00lxm_doFYw",
+    "title": "Fetching Data in React - Complete Tutorial",
+    "channel": "Cosden Solutions",
+    "qualityScore": 7.955
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-fetching",
+    "url": "https://www.youtube.com/watch?v=qdCHEUaFhBk",
+    "title": "Full React Tutorial #17 - Fetching Data with useEffect",
+    "channel": "Net Ninja",
+    "qualityScore": 7.066
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-storytelling",
+    "url": "https://www.youtube.com/watch?v=YJn7Zicrg_0",
+    "title": "Why Data Storytelling is the #1 Skill Employers Want in 2025 (+ HOW TO MASTER IT)",
+    "channel": "Mo Chen",
+    "qualityScore": 8.424
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-storytelling",
+    "url": "https://www.youtube.com/watch?v=pIHszVPqVRc",
+    "title": "Want to Be a Data Analyst? Master Data Storytelling (in 8 minutes)",
+    "channel": "Matt Mike",
+    "qualityScore": 8.208
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-storytelling",
+    "url": "https://www.youtube.com/watch?v=ry4wu8ZRvUM",
+    "title": "The ONLY Data Storytelling Framework You Need (Real Demo)",
+    "channel": "Christine Jiang",
+    "qualityScore": 6.781
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-visualization",
+    "url": "https://www.youtube.com/watch?v=xXibS9832FM",
+    "title": "Matplotlib Python Full Course 2025| Matplotlib in One Hour-Data Visualization Tutorial | Intellipaat",
+    "channel": "Intellipaat",
+    "qualityScore": 6.991
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "data-visualization",
+    "url": "https://www.youtube.com/watch?v=iVuAqdxRHm0",
+    "title": "#31 - Data Visualization MasterClass - 01 | Data Science Course in Tamil",
+    "channel": "AI Coach John (Tamil)",
+    "qualityScore": 6.87
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "database-design",
+    "url": "https://www.youtube.com/watch?v=lWX5mk2adrg",
+    "title": "From Idea to Production-Ready Database Design (No More Mistakes!)",
+    "channel": "Jan Marshal",
+    "qualityScore": 8.304
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "database-design",
+    "url": "https://www.youtube.com/watch?v=KusGrz5nLQQ",
+    "title": "Database Design Full Course - How to Design a Relational Database (1.5 Hours!)",
+    "channel": "Caleb Curry",
+    "qualityScore": 6.849
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "docker",
+    "url": "https://www.youtube.com/watch?v=DQdB7wFEygo",
+    "title": "The Only Docker Tutorial You Need To Get Started",
+    "channel": "The Coding Sloth",
+    "qualityScore": 10.103
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "docker",
+    "url": "https://www.youtube.com/watch?v=pTFZFxd4hOI",
+    "title": "Docker Tutorial for Beginners",
+    "channel": "Programming with Mosh",
+    "qualityScore": 8.111
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "dom",
+    "url": "https://www.youtube.com/watch?v=y17RuWkWdn8",
+    "title": "Learn DOM Manipulation In 18 Minutes",
+    "channel": "Web Dev Simplified",
+    "qualityScore": 9.046
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "dom",
+    "url": "https://www.youtube.com/watch?v=IWRS_AM2fiE",
+    "title": "Learn JavaScript DOM Manipulation – Tutorial for Beginners",
+    "channel": "Beau Carnes",
+    "qualityScore": 7.514
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "etl",
+    "url": "https://www.youtube.com/watch?v=VtzvF17ysbc",
+    "title": "What is Data Pipeline | How to design Data Pipeline ? - ETL vs Data pipeline (2025)",
+    "channel": "IT k Funde",
+    "qualityScore": 9.347
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "etl",
+    "url": "https://www.youtube.com/watch?v=Tq8oCFjP6kQ",
+    "title": "Lec - 3: ETL (Extract, Transform, Load) | Data 📊Aggregation | Data Warehouse🏭 & Mining ⛏️",
+    "channel": "Gate Smashers",
+    "qualityScore": 7.175
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "etl",
+    "url": "https://www.youtube.com/watch?v=Vht4hoRHEek",
+    "title": "Learn ETL Pipelines in Databricks in Under 1 Hour | Data Engineering in Databricks",
+    "channel": "Alex The Analyst",
+    "qualityScore": 6.479
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "excel",
+    "url": "https://www.youtube.com/watch?v=wbJcJCkBcMg",
+    "title": "Excel for Beginners - The Complete Course",
+    "channel": "Technology for Teachers and Students",
+    "qualityScore": 9.11
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "excel",
+    "url": "https://www.youtube.com/watch?v=LgXzzu68j7M",
+    "title": "Excel Tutorial for Beginners",
+    "channel": "Kevin Stratvert",
+    "qualityScore": 8.604
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "excel",
+    "url": "https://www.youtube.com/watch?v=Ai0MV7twEBE",
+    "title": "How to Use Excel for Beginners in 10 Minutes",
+    "channel": "Kevin Stratvert",
+    "qualityScore": 7.465
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "express",
+    "url": "https://www.youtube.com/watch?v=pKJ4GGyDgJo",
+    "title": "🚀 Express.js - Learn What Matters: Mastering the Framework |  Backend (Node JS) Series",
+    "channel": "Sheryians Coding School",
+    "qualityScore": 8.827
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "express",
+    "url": "https://www.youtube.com/watch?v=SccSCuHhOw0",
+    "title": "Learn Express JS In 35 Minutes",
+    "channel": "Web Dev Simplified",
+    "qualityScore": 8.481
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "frontend-testing",
+    "url": "https://www.youtube.com/watch?v=YaXJeUkBe4Y",
+    "title": "5 Types of Testing Software Every Developer Needs to Know!",
+    "channel": "Alex Hyett",
+    "qualityScore": 8.396
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "frontend-testing",
+    "url": "https://www.youtube.com/watch?v=8Xwq35cPwYg",
+    "title": "React Testing for Beginners: Start Here!",
+    "channel": "Programming with Mosh",
+    "qualityScore": 7.119
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "frontend-testing",
+    "url": "https://www.youtube.com/watch?v=6dOpQIwyV6g",
+    "title": "React Testing Full Course 2026 | Vitest and React Testing Library Tutorial",
+    "channel": "RoadsideCoder",
+    "qualityScore": 6.555
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "git",
+    "url": "https://www.youtube.com/watch?v=mJ-qvsxPHpY",
+    "title": "Git Tutorial For Dummies",
+    "channel": "Nick White",
+    "qualityScore": 11.58
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "git",
+    "url": "https://www.youtube.com/watch?v=Ez8F0nW6S-w",
+    "title": "Complete Git and GitHub Tutorial for Beginners",
+    "channel": "Apna College",
+    "qualityScore": 8.721
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "git",
+    "url": "https://www.youtube.com/watch?v=apGV9Kg7ics",
+    "title": "Complete Git and GitHub Tutorial",
+    "channel": "Kunal Kushwaha",
+    "qualityScore": 8.376
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "graphql",
+    "url": "https://www.youtube.com/watch?v=Zg4XIpnLWQg",
+    "title": "Learn GraphQL in 7 Minutes For Beginners",
+    "channel": "PedroTech",
+    "qualityScore": 7.456
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "graphql",
+    "url": "https://www.youtube.com/watch?v=WtkKwO1viI8",
+    "title": "GraphQL Crash Course - GraphQL NodeJS",
+    "channel": "Piyush Garg",
+    "qualityScore": 7.399
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "graphql",
+    "url": "https://www.youtube.com/watch?v=Dr2dDWzThK8",
+    "title": "GraphQL Tutorial Beginner - Learn GraphQL in NodeJS / ExpressJS",
+    "channel": "PedroTech",
+    "qualityScore": 7.257
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "html",
+    "url": "https://www.youtube.com/watch?v=qz0aGYrrlhU",
+    "title": "HTML Tutorial for Beginners: HTML Crash Course",
+    "channel": "Programming with Mosh",
+    "qualityScore": 9.179
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "html",
+    "url": "https://www.youtube.com/watch?v=FQdaUv95mR8",
+    "title": "HTML Tutorial for Beginners",
+    "channel": "Kevin Stratvert",
+    "qualityScore": 8.282
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "http",
+    "url": "https://www.youtube.com/watch?v=iYM2zFP3Zn0",
+    "title": "HTTP Crash Course & Exploration",
+    "channel": "Traversy Media",
+    "qualityScore": 8.481
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "http",
+    "url": "https://www.youtube.com/watch?v=wW2A5SZ3GkI",
+    "title": "What is HTTP? How the Internet Works! #1",
+    "channel": "FollowAndrew",
+    "qualityScore": 8.415
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "http",
+    "url": "https://www.youtube.com/watch?v=a3C1DMswClQ",
+    "title": "5. Understanding HTTP for backend engineers, where it all starts",
+    "channel": "Sriniously",
+    "qualityScore": 7.38
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "java",
+    "url": "https://www.youtube.com/watch?v=RRubcjpTkks",
+    "title": "Learn Java in 14 Minutes (seriously)",
+    "channel": "Alex Lee",
+    "qualityScore": 10.805
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "javascript",
+    "url": "https://www.youtube.com/watch?v=W6NZfCO5SIk",
+    "title": "JavaScript Course for Beginners – Your First Step to Web Development",
+    "channel": "Programming with Mosh",
+    "qualityScore": 8.867
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "javascript",
+    "url": "https://www.youtube.com/watch?v=TioxU0wdMQg",
+    "title": "JavaScript Tutorial for Beginners - Learn in 15 Minutes ( Crash Course 2026 )",
+    "channel": "ITower",
+    "qualityScore": 8.127
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "linux",
+    "url": "https://www.youtube.com/watch?v=zIdv2NDRExI",
+    "title": "The Best Way to Learn Linux",
+    "channel": "CyberFlow",
+    "qualityScore": 11.529
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "linux",
+    "url": "https://www.youtube.com/watch?v=iwolPf6kN-k",
+    "title": "Introduction to Linux & Terminal Commands - Full Course for Beginners",
+    "channel": "Kunal Kushwaha",
+    "qualityScore": 7.535
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "linux",
+    "url": "https://www.youtube.com/watch?v=tS_zLaH-tew",
+    "title": "Linux Essentials for DevOps and Cloud | One-Shot Linux Tutorial",
+    "channel": "Telusko",
+    "qualityScore": 6.818
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "machine-learning",
+    "url": "https://www.youtube.com/watch?v=ukzFI9rgwfU",
+    "title": "Machine Learning | What Is Machine Learning? | Introduction To Machine Learning | 2026 | Simplilearn",
+    "channel": "Simplilearn",
+    "qualityScore": 7.974
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "machine-learning",
+    "url": "https://www.youtube.com/watch?v=Pj0neYUp9Tc",
+    "title": "What is Machine Learning? | Machine Learning Basics | Machine Learning Tutorial | Edureka",
+    "channel": "edureka!",
+    "qualityScore": 6.875
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "machine-learning",
+    "url": "https://www.youtube.com/watch?v=G7fPB4OHkys",
+    "title": "Machine Learning Tutorial | Machine Learning Basics | Machine Learning Algorithms | Simplilearn",
+    "channel": "Simplilearn",
+    "qualityScore": 6.762
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "message-queues",
+    "url": "https://www.youtube.com/watch?v=oUJbuFMyBDk",
+    "title": "What is a MESSAGE QUEUE and Where is it used?",
+    "channel": "Gaurav Sen",
+    "qualityScore": 8.153
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "message-queues",
+    "url": "https://www.youtube.com/watch?v=yXPKB7fHxfo",
+    "title": "What are Message Queues? | BullMQ Queues NodeJS",
+    "channel": "Piyush Garg",
+    "qualityScore": 8.003
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "mongodb",
+    "url": "https://www.youtube.com/watch?v=c2M-rlkkT5o",
+    "title": "Learn MongoDB in 1 hour 🍃",
+    "channel": "Bro Code",
+    "qualityScore": 8.822
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "nextjs",
+    "url": "https://www.youtube.com/watch?v=ZVnjOPwW4ZA",
+    "title": "Next js Tutorial for Beginners | Nextjs 13 (App Router) with TypeScript",
+    "channel": "Programming with Mosh",
+    "qualityScore": 8.024
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "nextjs",
+    "url": "https://www.youtube.com/watch?v=jZInNd6djz4",
+    "title": "Next.js Tutorial 2026 (UPDATED) - Full Course - Start Your Next.js Journey Here",
+    "channel": "ByteGrad",
+    "qualityScore": 7.01
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "nodejs",
+    "url": "https://www.youtube.com/watch?v=ENrzD9HAZK4",
+    "title": "Node.js Ultimate Beginner’s Guide in 7 Easy Steps",
+    "channel": "Fireship",
+    "qualityScore": 9.173
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "nodejs",
+    "url": "https://www.youtube.com/watch?v=TlB_eWDSMt4",
+    "title": "Node.js Tutorial for Beginners: Learn Node in 1 Hour",
+    "channel": "Programming with Mosh",
+    "qualityScore": 8.362
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "nodejs",
+    "url": "https://www.youtube.com/watch?v=bqy1Sa6Ha7o",
+    "title": "Learn Node JS in 40 Minutes (Crash Course) - Express, CRUD APIs, etc",
+    "channel": "RoadsideCoder",
+    "qualityScore": 6.354
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "orm",
+    "url": "https://www.youtube.com/watch?v=529LYDgRTgQ",
+    "title": "SQLAlchemy Crash Course - Master Databases in Python",
+    "channel": "NeuralNine",
+    "qualityScore": 7.569
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "orm",
+    "url": "https://www.youtube.com/watch?v=7E1M1W9o7PA",
+    "title": "#15 Django tutorials | ORM | Object Relational Mapper | Theory",
+    "channel": "Telusko",
+    "qualityScore": 7.28
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "orm",
+    "url": "https://www.youtube.com/watch?v=EwpT466EyP4",
+    "title": "What is an ORM and what does it do?",
+    "channel": "Code With Bubb",
+    "qualityScore": 6.391
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "pandas",
+    "url": "https://www.youtube.com/watch?v=KHoEbRH46Zk",
+    "title": "NumPy vs Pandas",
+    "channel": "IBM Technology",
+    "qualityScore": 8.019
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "pandas",
+    "url": "https://www.youtube.com/watch?v=vtgDGrUiUKk",
+    "title": "Pandas Full Course (2025) | Python Pandas Tutorial For Beginners | Python Pandas Course |Intellipaat",
+    "channel": "Intellipaat",
+    "qualityScore": 7.182
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "payments",
+    "url": "https://www.youtube.com/watch?v=-Ke6JYqTM_s",
+    "title": "Complete 🔥Payment Integration🔥 in our website/Web Application step by step guide in Hindi",
+    "channel": "Learn Code With Durgesh",
+    "qualityScore": 7.707
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "postgresql",
+    "url": "https://www.youtube.com/watch?v=gySEbKmkvEU",
+    "title": "PostgreSQL Crash Course - Beginner Tutorial",
+    "channel": "NeuralNine",
+    "qualityScore": 7.041
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "postgresql",
+    "url": "https://www.youtube.com/watch?v=chz_g0VfP4U",
+    "title": "Learn PostgreSQL in 40 Minutes (Full Course)",
+    "channel": "RoadsideCoder",
+    "qualityScore": 6.196
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "postgresql",
+    "url": "https://www.youtube.com/watch?v=dF9BS6vnrZQ",
+    "title": "PostgreSQL Basics | Tutorial | Brototype Tutorials Malayalam",
+    "channel": "Brototype Tutorials Malayalam",
+    "qualityScore": 5.934
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "python",
+    "url": "https://www.youtube.com/watch?v=Ro_MScTDfU4",
+    "title": "Learn Python in Only 30 Minutes (Beginner Tutorial)",
+    "channel": "Indently",
+    "qualityScore": 8.613
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "react",
+    "url": "https://www.youtube.com/watch?v=SqcY0GlETPk",
+    "title": "React Tutorial for Beginners",
+    "channel": "Programming with Mosh",
+    "qualityScore": 8.41
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "react",
+    "url": "https://www.youtube.com/watch?v=mOfWjc3SP6A",
+    "title": "Every React Concept Explained in 12 Minutes",
+    "channel": "Coding2GO",
+    "qualityScore": 7.12
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "redis",
+    "url": "https://www.youtube.com/watch?v=jgpVdJB2sKQ",
+    "title": "Redis Crash Course",
+    "channel": "Web Dev Simplified",
+    "qualityScore": 8.713
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "redis",
+    "url": "https://www.youtube.com/watch?v=OqCK95AS-YE",
+    "title": "Redis Crash Course - the What, Why and How to use Redis as your primary database",
+    "channel": "TechWorld with Nana",
+    "qualityScore": 8.163
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "redis",
+    "url": "https://www.youtube.com/watch?v=Vx2zPMPvmug",
+    "title": "Redis Crash Course",
+    "channel": "Piyush Garg",
+    "qualityScore": 7.966
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "responsive-design",
+    "url": "https://www.youtube.com/watch?v=x4u1yp3Msao",
+    "title": "A practical guide to responsive web design",
+    "channel": "Kevin Powell",
+    "qualityScore": 8.572
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "responsive-design",
+    "url": "https://www.youtube.com/watch?v=Lp2cgMZaXKU",
+    "title": "Responsive Design Beginner's Tutorial for Figma",
+    "channel": "The Cutting Edge School",
+    "qualityScore": 8.194
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "responsive-design",
+    "url": "https://www.youtube.com/watch?v=gwiX0oASlEw",
+    "title": "Make Your Web Design Responsive in 10 Minutes | Figma Tutorial",
+    "channel": "DesignWithArash",
+    "qualityScore": 8.185
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "rest-api",
+    "url": "https://www.youtube.com/watch?v=-mN3VyJuCjM",
+    "title": "What Is REST API? Examples And How To Use It: Crash Course System Design #3",
+    "channel": "ByteByteGo",
+    "qualityScore": 8.662
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "rest-api",
+    "url": "https://www.youtube.com/watch?v=qbLc5a9jdXo",
+    "title": "REST API Crash Course - Introduction + Full Python API Tutorial",
+    "channel": "Caleb Curry",
+    "qualityScore": 8.36
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "security",
+    "url": "https://www.youtube.com/watch?v=FsB_nRGdeLs",
+    "title": "API Security Explained: Rate Limiting, CORS, SQL Injection, CSRF, XSS & More",
+    "channel": "Hayk Simonyan",
+    "qualityScore": 8.71
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "security",
+    "url": "https://www.youtube.com/watch?v=dZ2CkvxuWIo",
+    "title": "How to ACTUALLY Secure Your API (5 Steps)",
+    "channel": "Josh tried coding",
+    "qualityScore": 8.452
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "security",
+    "url": "https://www.youtube.com/watch?v=6WZ6S-qmtqY",
+    "title": "Top 12 Tips For API Security",
+    "channel": "ByteByteGo",
+    "qualityScore": 8.407
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "sql",
+    "url": "https://www.youtube.com/watch?v=h0nxCDiD-zg",
+    "title": "SQL Tutorial for Beginners",
+    "channel": "Kevin Stratvert",
+    "qualityScore": 8.244
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "state-management",
+    "url": "https://www.youtube.com/watch?v=3tm-R7ymwhc",
+    "title": "Flutter State Management - The Grand Tour",
+    "channel": "Fireship",
+    "qualityScore": 8.002
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "state-management",
+    "url": "https://www.youtube.com/watch?v=h2QN8cBsy-A",
+    "title": "Zustand Tutorial – Simple State Management in React",
+    "channel": "Austin Davis",
+    "qualityScore": 7.936
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "state-management",
+    "url": "https://www.youtube.com/watch?v=ABfwe8nUi-s",
+    "title": "🥵 Flutter Provider State Management! | Make a simple Project | Flutter | Provider | App Developer",
+    "channel": "The Silicon Guy",
+    "qualityScore": 7.47
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "statistics",
+    "url": "https://www.youtube.com/watch?v=Gi4GxE4obAc",
+    "title": "What is Statistics? A Beginner's Guide to Statistics (Data Analytics)!",
+    "channel": "numiqo",
+    "qualityScore": 7.392
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "system-design",
+    "url": "https://www.youtube.com/watch?v=SE2KF-vxvS0",
+    "title": "System Design for Beginners (2026)",
+    "channel": "KodeKloud",
+    "qualityScore": 8.471
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "system-design",
+    "url": "https://www.youtube.com/watch?v=BTjxUS_PylA",
+    "title": "8 Most Important System Design Concepts You Should Know",
+    "channel": "ByteByteGo",
+    "qualityScore": 8.007
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "tailwind",
+    "url": "https://www.youtube.com/watch?v=_9mTJ84uL1Q",
+    "title": "Tailwind CSS in One Shot | Hindi Tutorial for Beginners by Hitesh Choudhary",
+    "channel": "College Wallah",
+    "qualityScore": 8.069
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "tailwind",
+    "url": "https://www.youtube.com/watch?v=6biMWgD6_JY",
+    "title": "Tailwind CSS v4 Full Course 2026 | Master Tailwind in One Hour",
+    "channel": "JavaScript Mastery",
+    "qualityScore": 7.849
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "testing",
+    "url": "https://www.youtube.com/watch?v=T3q6QcCQZQg",
+    "title": "Software Testing Tutorial For Beginners | Manual & Automation Testing | Selenium Training | Edureka",
+    "channel": "edureka!",
+    "qualityScore": 7.493
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "testing",
+    "url": "https://www.youtube.com/watch?v=E2t5XbWwj7I",
+    "title": "Software Testing Tutorial Introduction and Course Topics - Software Testing Bootcamp",
+    "channel": "Software Testing Mentor",
+    "qualityScore": 7.089
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "testing",
+    "url": "https://www.youtube.com/watch?v=qQfFp_GORpY",
+    "title": "Software Testing Tutorial #1 - What is Software Testing | With Examples",
+    "channel": "Software Testing Mentor",
+    "qualityScore": 7.065
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "typescript",
+    "url": "https://www.youtube.com/watch?v=d56mG7DezGs",
+    "title": "TypeScript Tutorial for Beginners",
+    "channel": "Programming with Mosh",
+    "qualityScore": 8.051
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "typescript",
+    "url": "https://www.youtube.com/watch?v=NNS4a9_nY44",
+    "title": "TypeScript Crash Course 2027: Everything You Need To Know",
+    "channel": "Traversy Media",
+    "qualityScore": 7.244
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "typescript",
+    "url": "https://www.youtube.com/watch?v=DTR2p7D6tjk",
+    "title": "Learn TypeScript in 40 Minutes (Full Course)",
+    "channel": "RoadsideCoder",
+    "qualityScore": 7.129
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ui-design",
+    "url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+    "title": "UI / UX Design Tutorial – Wireframe, Mockup & Design in Figma",
+    "channel": "freeCodeCamp.org",
+    "qualityScore": 9.215
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ui-design",
+    "url": "https://www.youtube.com/watch?v=uQsyobT2Rv8",
+    "title": "Master Figma UI Design in 15 Minutes | This Tutorial Is For You!",
+    "channel": "Website Learners",
+    "qualityScore": 8.595
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "ui-design",
+    "url": "https://www.youtube.com/watch?v=GGg61sdEjeI",
+    "title": "This UI/UX Redesign Will Teach You More Than 100 Tutorials Combined",
+    "channel": "uxpeak",
+    "qualityScore": 8.47
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "vue",
+    "url": "https://www.youtube.com/watch?v=Kt2E8nblvXU",
+    "title": "Learn Vue.js – Tutorial for Beginners",
+    "channel": "freeCodeCamp.org",
+    "qualityScore": 7.086
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "vue",
+    "url": "https://www.youtube.com/watch?v=538E22zoOVQ",
+    "title": "VUE JS IN TELUGU | Vue js in telugu 2023 | vue js complete course",
+    "channel": "BA Mastery Academy",
+    "qualityScore": 5.103
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "web-performance",
+    "url": "https://www.youtube.com/watch?v=0fONene3OIA",
+    "title": "The ultimate guide to web performance",
+    "channel": "Beyond Fireship",
+    "qualityScore": 11.051
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "web-performance",
+    "url": "https://www.youtube.com/watch?v=PkOBnYxqj3k",
+    "title": "Critical rendering path - Crash course on web performance (Fluent 2013)",
+    "channel": "Ilya Grigorik",
+    "qualityScore": 7.183
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "websockets",
+    "url": "https://www.youtube.com/watch?v=1BfCnjr_Vjg",
+    "title": "WebSockets in 100 Seconds & Beyond with Socket.io",
+    "channel": "Fireship",
+    "qualityScore": 9.75
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "websockets",
+    "url": "https://www.youtube.com/watch?v=favi7avxIag",
+    "title": "What is WebSocket? Why is it used & how is it different from HTTP?",
+    "channel": "Apna College",
+    "qualityScore": 8.209
+  },
+  {
+    "kind": "SKILL",
+    "targetSlug": "websockets",
+    "url": "https://www.youtube.com/watch?v=pnj3Jbho5Ck",
+    "title": "How Web Sockets work | System Design Interview Basics",
+    "channel": "ByteMonk",
+    "qualityScore": 8.012
+  }
+]

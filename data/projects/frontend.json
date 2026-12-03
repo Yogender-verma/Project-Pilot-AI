@@ -1,0 +1,1039 @@
+{
+  "roleSlug": "frontend",
+  "templates": [
+    {
+      "level": "EASY",
+      "orderIndex": 1,
+      "title": "Responsive Portfolio Page",
+      "summary": "A personal portfolio that looks good on phones and desktops.",
+      "guide": "1. Sketch sections: intro, projects, skills, contact. 2. Write semantic HTML (header, main, section, footer). 3. Style with CSS using Flexbox and Grid, with a consistent colour and spacing system. 4. Make it mobile-first and add breakpoints with media queries. 5. Add alt text, labels and visible focus states. 6. Deploy it free on GitHub Pages or Netlify and put the link in the README.",
+      "theory": {
+        "plan": "Craft a fast, semantic, responsive portfolio website using pure HTML5 and modern CSS without framework bloat. Plan section hierarchy and breakpoints first, build accessible semantic landmarks, layer Flexbox/Grid layout + CSS variables, polish mobile-first responsiveness and keyboard/contrast accessibility, and ship live via GitHub Pages or Netlify.",
+        "techStack": [
+          { "name": "Semantic HTML5", "why": "Landmarks (header, nav, main, section, footer) give screen readers and search engines clear structure." },
+          { "name": "Modern CSS (Flexbox, Grid & Variables)", "why": "Clean two-dimensional project grids paired with custom properties maintain consistent spacing/colors." },
+          { "name": "Responsive Design & Accessibility", "why": "Mobile-first media queries, alt attributes, and visible focus rings ensure everyone can browse comfortably." },
+          { "name": "Git", "why": "Clean commit history deploys automatically to GitHub Pages or Netlify." }
+        ],
+        "architecture": "Single-page semantic document (header + skip-link -> nav -> main [hero, projects Grid, skills, contact] -> footer) styled mobile-first with base tokens (:root CSS custom properties) and progressive @media (min-width: 768px / 1024px) layout overrides.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan section hierarchy and write semantic HTML skeleton",
+            "whatToBuild": "Sketch mobile/desktop wireframes and write semantic HTML landmarks (header, nav, main, section, article, footer) with clean heading levels h1 -> h2 -> h3.",
+            "commonMistakes": [
+              "Using nested <div> tags everywhere instead of <header>, <main>, <nav>, and <footer>.",
+              "Skipping heading levels (e.g., jumping from <h1> directly to <h4> for font size)."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build design tokens, Flexbox header, and CSS Grid project cards",
+            "whatToBuild": "Define CSS custom properties for color, typography scale, and spacing, then lay out the navbar with Flexbox and project cards with CSS Grid.",
+            "commonMistakes": [
+              "Fixed pixel widths on cards that overflow narrow 320px mobile viewports.",
+              "Hardcoding repeated hex colors across rules instead of CSS custom properties."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Apply mobile-first responsive media queries",
+            "whatToBuild": "Design the mobile layout cleanly by default, then add tablet/desktop @media breakpoints to expand multi-column grids cleanly without horizontal scrolling.",
+            "commonMistakes": [
+              "Writing desktop-first styles with max-width hacks that break intermediate tablet widths.",
+              "Forgetting <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Audit keyboard accessibility, alt text, and contrast",
+            "whatToBuild": "Verify logical Tab navigation with crisp :focus-visible outlines, meaningful alt text, contrast >= 4.5:1, and form labels.",
+            "commonMistakes": [
+              "Setting outline: none without replacing a visible focus indicator.",
+              "Using generic clickable <div> elements instead of native <a> or <button>."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Deploy live and document link and Lighthouse notes in README",
+            "whatToBuild": "Deploy to GitHub Pages/Netlify/Vercel, verify mobile viewport rendering, and add live URL + screenshots to README.",
+            "commonMistakes": [
+              "Broken relative asset paths (e.g., /images/pic.png failing on a GitHub Pages subpath).",
+              "Deploying unoptimized 5MB raw PNG hero photos."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 10,
+      "readinessImpact": 2,
+      "skillSlugs": [
+        "html",
+        "css",
+        "responsive-design",
+        "accessibility",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan wireframe and semantic HTML landmarks",
+          "commitMessage": "feat: build semantic HTML structure for portfolio sections",
+          "description": "Semantic header, nav, main, section, and footer elements in place.",
+          "expectedOutcome": "Document outline uses clean headings and landmark tags.",
+          "detectionHint": "path:index.html content:<main"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Add CSS tokens, Flexbox, and Grid card layouts",
+          "commitMessage": "feat: style layout with CSS variables, Flexbox, and Grid",
+          "description": "Consistent design tokens plus Flexbox navigation and Grid project gallery.",
+          "expectedOutcome": "Portfolio cards align evenly with reusable CSS tokens.",
+          "detectionHint": "content:display: flex OR content:display: grid OR content:display:flex"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement mobile-first responsive breakpoints",
+          "commitMessage": "feat: add mobile-first responsive media query breakpoints",
+          "description": "Mobile viewport renders cleanly with breakpoints expanding on tablet/desktop.",
+          "expectedOutcome": "Zero horizontal overflow at 320px, 768px, and 1280px widths.",
+          "detectionHint": "content:@media"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Add keyboard focus states, alt text, and contrast fixes",
+          "commitMessage": "fix: improve keyboard focus states, alt attributes, and ARIA labels",
+          "description": "Every interactive element keyboard-accessible with alt text and high contrast.",
+          "expectedOutcome": "Keyboard tabbing works cleanly across every link/form control.",
+          "detectionHint": "content:alt= OR content:aria-"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Deploy portfolio and document live URL in README",
+          "commitMessage": "docs: publish live portfolio URL and audit notes in README",
+          "description": "Site hosted publicly with live link and screenshots in README.",
+          "expectedOutcome": "Live site loads cleanly and README shows preview/link.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 2,
+      "title": "Interactive To-do App (Vanilla JS)",
+      "summary": "Add, complete, delete and filter tasks without any framework.",
+      "guide": "1. Build the HTML form and list. 2. Use JavaScript to read input, create elements and attach event listeners. 3. Keep tasks in an array and re-render the list from it. 4. Save tasks in localStorage so they survive a refresh. 5. Add filters (all, active, done) and a task counter. 6. Handle empty input and duplicate clicks.",
+      "theory": {
+        "plan": "Master DOM manipulation, event delegation, and browser state synchronization without any library abstraction. Plan the single source of truth array (`tasks`), wire form submission cleanly, implement immutable toggle/delete + filter state, persist state to localStorage safely, validate edge cases, and document keyboard/UX behavior.",
+        "techStack": [
+          { "name": "Vanilla JavaScript (ES6+)", "why": "Reveals exactly how state -> render cycles work under the hood before learning React." },
+          { "name": "DOM APIs & Event Delegation", "why": "One listener on <ul> efficiently handles dynamic items without leaking memory." },
+          { "name": "HTML5 & CSS", "why": "Semantic checkboxes, form submit events, and completed visual strikethroughs cleanly." }
+        ],
+        "architecture": "Single `state = { tasks: [...], filter: 'all' }` array -> persisted via localStorage wrapper -> `render()` builds DOM nodes from `state` cleanly using `textContent` (preventing XSS) -> user events update state and call `saveAndRender()`.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan state model and build form/list HTML + CSS",
+            "whatToBuild": "Design task object `{ id, text, completed, createdAt }`, create the accessible form + filter bar + task list HTML, and style states with CSS.",
+            "commonMistakes": [
+              "Using raw task text strings without unique IDs, causing index bugs when filtered.",
+              "Forgetting a <label> or accessible name on the task input box."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Implement add, toggle, and delete via state array",
+            "whatToBuild": "Listen to form submit, render task items from the tasks array via DOM nodes (not unsafe innerHTML), and handle complete toggle & delete cleanly.",
+            "commonMistakes": [
+              "Using element.innerHTML = userInput, opening HTML injection/XSS vulnerabilities.",
+              "Mutating DOM nodes directly without updating the backing JavaScript array."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Add All/Active/Completed filters and live counter",
+            "whatToBuild": "Add filter buttons (All, Active, Completed) using array.filter() plus an active remaining counter without mutating the source array.",
+            "commonMistakes": [
+              "Deleting inactive items from the master array instead of computing a filtered view.",
+              "Not reflecting active filter button state cleanly with aria-pressed."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Persist tasks in localStorage and validate edge inputs",
+            "whatToBuild": "Load/save state safely to localStorage with try/catch JSON guards, trim inputs, reject empty tasks, and prevent accidental double submits.",
+            "commonMistakes": [
+              "Crashing page load if localStorage contains corrupted JSON.",
+              "Accepting whitespace-only '   ' tasks when submitting empty input."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Clean up code and document features in README",
+            "whatToBuild": "Organize modular JS functions, test keyboard/refresh flows, deploy live if desired, and write clear usage notes in README.",
+            "commonMistakes": [
+              "Leaving dead commented-out debug console logs in production script.",
+              "Omitting mention of browser storage behavior in README."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 12,
+      "readinessImpact": 2,
+      "skillSlugs": [
+        "javascript",
+        "dom",
+        "html",
+        "css"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan state and build form/list layout",
+          "commitMessage": "feat: build todo HTML form structure and clean CSS layout",
+          "description": "Accessible form, filter controls, and responsive CSS styling ready.",
+          "expectedOutcome": "Static layout renders cleanly with accessible form labels.",
+          "detectionHint": "path:index.html OR content:<form"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Add, toggle, and delete tasks from JS state array",
+          "commitMessage": "feat: implement task creation, completion toggle, and deletion",
+          "description": "Tasks render safely from state array via event listeners and textContent.",
+          "expectedOutcome": "Tasks add, check off, and delete without full page reloads.",
+          "detectionHint": "path:**/*.js content:addEventListener"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement All/Active/Done filters and counter",
+          "commitMessage": "feat: add All, Active, Done filters and remaining task counter",
+          "description": "Filter views derive cleanly via array.filter without mutating master list.",
+          "expectedOutcome": "Switching filters preserves all tasks and shows accurate counter.",
+          "detectionHint": "content:filter("
+        },
+        {
+          "orderIndex": 4,
+          "title": "Add safe localStorage persistence and input checks",
+          "commitMessage": "feat: persist tasks in localStorage and reject empty inputs",
+          "description": "Corrupt-safe localStorage load/save and trimmed empty-input guards.",
+          "expectedOutcome": "Tasks persist across browser reloads; whitespace-only input is blocked.",
+          "detectionHint": "content:localStorage content:trim()"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document state flow and live preview in README",
+          "commitMessage": "docs: document vanilla JS todo architecture and features",
+          "description": "README explains state/render pattern, storage, and local run steps.",
+          "expectedOutcome": "Clean repository with modular JS and clear README.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 3,
+      "title": "Weather Dashboard",
+      "summary": "Search a city and show current weather and a forecast from a public API.",
+      "guide": "1. Pick a free weather API and read its docs. 2. Call it with fetch and async/await. 3. Show loading, error and empty states. 4. Render current conditions and a multi-day forecast. 5. Keep the API key out of the repo with an environment variable or a proxy. 6. Save recent searches in localStorage.",
+      "theory": {
+        "plan": "Practice asynchronous API data fetching, HTTP error handling, secret hygiene, and multi-state UI rendering using a public weather API. Plan your API contract & state machine (idle, loading, success, error, empty), implement async fetch with AbortController/response status verification, display current weather + 5-day forecast + recent searches, secure API keys outside code, and document setup cleanly.",
+        "techStack": [
+          { "name": "JavaScript & async/await Data Fetching", "why": "Teaches inspecting response.ok (HTTP 404/429 vs network error) cleanly with try/catch/finally." },
+          { "name": "DOM & REST APIs", "why": "Maps nested JSON forecasts cleanly into responsive metric cards and icons." },
+          { "name": "HTTP & Secret Safety", "why": "Using env vars or key-free Open-Meteo API / small proxy keeps API keys out of Git history." }
+        ],
+        "architecture": "Search input (or recent chip click) -> Check non-empty city -> Set UI loading state -> Fetch geocoding + weather REST API (checking `res.ok`) -> Render current weather + multi-day forecast cards -> Push unique city to localStorage recent list -> Show friendly banner on 404 city not found.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Inspect API docs and plan UI state transitions",
+            "whatToBuild": "Read chosen weather API docs (e.g. OpenWeather or Open-Meteo), map exact JSON fields needed, and design idle/loading/error/data states.",
+            "commonMistakes": [
+              "Assuming fetch() rejects on HTTP 404/500 (fetch only rejects on network failures unless you check res.ok).",
+              "Reading response fields blindly without guarding missing arrays."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build async fetch layer with API key env hygiene",
+            "whatToBuild": "Write async/await fetch service checking res.ok, guarding empty results, and reading keys safely via env variables/.env.example (or key-less endpoint).",
+            "commonMistakes": [
+              "Committing live OpenWeatherMap API keys into client JS source.",
+              "Letting rapid back-to-back searches overwrite newer responses cleanly (race conditions without AbortController)."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Render current weather, multi-day forecast, and loading/error states",
+            "whatToBuild": "Build clean weather cards displaying temperature, wind, humidity, multi-day cards, spinner during fetch, and retryable error feedback.",
+            "commonMistakes": [
+              "Leaving loading spinner spinning forever if an exception occurs before finally block.",
+              "Showing 'undefined°C' instead of empty-state messaging before first search."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add recent city history in localStorage and edge-case checks",
+            "whatToBuild": "Persist up to 5-6 unique recent searches in localStorage as one-click chips and verify unknown city / offline errors cleanly.",
+            "commonMistakes": [
+              "Adding duplicate lowercase/uppercase entries ('London' and 'london') to recent history.",
+              "Not normalizing units (°C vs °F toggle or clear unit labels)."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document API setup and env instructions in README",
+            "whatToBuild": "Add .env.example and clear README describing chosen API, rate limits, and local run steps.",
+            "commonMistakes": [
+              "Forgetting .env.example so evaluators don't know which key variable name to supply.",
+              "Broken CORS or mixed http:// requests on deployed HTTPS URLs."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 14,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "data-fetching",
+        "javascript",
+        "dom",
+        "rest-api",
+        "http"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Plan API contract and scaffold search UI",
+          "commitMessage": "feat: scaffold weather dashboard UI and env config template",
+          "description": "Search UI layout plus .env.example ready with API key excluded from code.",
+          "expectedOutcome": "Repo never hardcodes secrets and renders clean initial empty prompt.",
+          "detectionHint": "path:.env.example OR content:import.meta.env OR content:process.env"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement async weather fetch with status checks",
+          "commitMessage": "feat: add async weather API client checking HTTP status codes",
+          "description": "City lookup parses JSON cleanly and distinguishes 404 city vs network error.",
+          "expectedOutcome": "Valid cities return current and forecast JSON; bad queries throw clear errors.",
+          "detectionHint": "content:fetch( OR dependency:axios"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Render forecast cards, loading, and error states",
+          "commitMessage": "feat: render current conditions, forecast cards, and loading states",
+          "description": "Multi-day forecast displays cleanly alongside loading indicator and error UI.",
+          "expectedOutcome": "UI updates cleanly across loading, unknown city, and success states.",
+          "detectionHint": "content:forecast content:catch"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Save recent searches in localStorage and handle edge cases",
+          "commitMessage": "feat: persist recent city searches in localStorage with deduplication",
+          "description": "Clickable recent-city chips deduplicate case-insensitively across reloads.",
+          "expectedOutcome": "Last searched cities reload cleanly from storage and re-fetch on click.",
+          "detectionHint": "content:localStorage"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document API attribution and setup in README",
+          "commitMessage": "docs: document weather API setup and run guide in README",
+          "description": "README documents env configuration, API limits, and live demo link.",
+          "expectedOutcome": "Repo setup runs smoothly for any reviewer.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 1,
+      "title": "React Movie Search App",
+      "summary": "Search movies, view details and keep a watchlist in React.",
+      "guide": "1. Create a React app with Vite. 2. Split the UI into components: search bar, results grid, movie card, detail view. 3. Fetch from a movie API using a data-fetching library or custom hook, with debounce on typing. 4. Add routing for detail pages. 5. Store the watchlist with context or a small state library. 6. Style with Tailwind and make it responsive. 7. Handle loading, error and no-result states.",
+      "theory": {
+        "plan": "Build a multi-route React application powered by Vite and Tailwind that handles real-world async UX: debounced live search, stale-response prevention, client-side routing to detail views, and shared Watchlist state. Plan component boundaries, scaffold React + Router + Tailwind, implement debounced fetching, add watchlist persistence, polish edge states & tests, and document.",
+        "techStack": [
+          { "name": "React & State Management", "why": "Component composition + Context/Zustand shares Watchlist toggles instantly across search & detail pages." },
+          { "name": "Data Fetching & Debounce", "why": "Debouncing input plus AbortController or React Query stops hammering APIs on every keystroke." },
+          { "name": "Tailwind & Responsive Design", "why": "Utility classes create responsive card grids quickly without stylesheet sprawl." }
+        ],
+        "architecture": "App Router (`/`, `/movie/:id`, `/watchlist`) wrapped in WatchlistProvider (synced to localStorage). SearchBar updates controlled query -> `useDebounce` / React Query hook fetches movie list with loading/error/empty UI -> clicking card navigates to `/movie/:id`.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan component hierarchy and initialize Vite React + Tailwind",
+            "whatToBuild": "Sketch SearchPage, MovieDetailPage, and WatchlistPage routes; initialize React + Tailwind + React Router.",
+            "commonMistakes": [
+              "Putting all fetch, filter, and modal logic inside one giant App.tsx component.",
+              "Not setting up fallback poster placeholders when API image URLs return null/'N/A'."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build reusable components and client-side detail routing",
+            "whatToBuild": "Create SearchBar, MovieGrid, MovieCard, and DetailView components wired cleanly with React Router dynamic `/movies/:id` routes.",
+            "commonMistakes": [
+              "Using modal-only views so refreshing or sharing a movie URL loses the movie.",
+              "Missing index key warnings or unstable array-index keys on animated lists."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement debounced API fetching and Watchlist state",
+            "whatToBuild": "Add debounced movie search (300–400ms) using a custom hook or TanStack Query plus global Watchlist Context/Zustand store synced with localStorage.",
+            "commonMistakes": [
+              "Firing a network call on every single keypress causing out-of-order response races.",
+              "Storing derived watchlist count separately instead of reading watchlist.length."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Handle loading, empty, error states, and responsive polish",
+            "whatToBuild": "Add skeleton cards during loading, friendly retry banner on fetch error, empty search illustrations, responsive Tailwind grid, and unit tests.",
+            "commonMistakes": [
+              "Showing 'No movies found' while the initial default screen hasn't searched yet.",
+              "Testing only happy JSON arrays without verifying failed requests or empty searches."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document env key setup and deploy app",
+            "whatToBuild": "Add .env.example for the movie API key, configure SPA fallback routing on Vercel/Netlify, and publish screenshots in README.",
+            "commonMistakes": [
+              "Refreshing /movies/tt123 on static hosting returns 404 because SPA rewrite rule is missing.",
+              "Committing live movie API key in Vite source."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 24,
+      "readinessImpact": 4,
+      "skillSlugs": [
+        "react",
+        "data-fetching",
+        "state-management",
+        "tailwind",
+        "responsive-design",
+        "javascript"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Scaffold Vite React app, Tailwind, and component structure",
+          "commitMessage": "feat: scaffold React app with Tailwind and movie component layout",
+          "description": "Reusable SearchBar, MovieCard, Grid, and Detail components structured cleanly.",
+          "expectedOutcome": "App renders component hierarchy cleanly across mobile and desktop.",
+          "detectionHint": "dependency:react dependency:tailwindcss path:src/components/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Configure React Router detail pages",
+          "commitMessage": "feat: add dynamic React Router detail and watchlist routes",
+          "description": "Each movie opens on its own shareable URL alongside Watchlist route.",
+          "expectedOutcome": "Clicking any card navigates to /movie/:id and loads full details.",
+          "detectionHint": "dependency:react-router-dom OR dependency:react-router"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Build debounced search fetching and shared Watchlist store",
+          "commitMessage": "feat: add debounced movie search hook and global watchlist state",
+          "description": "Typing debounces cleanly and Watchlist syncs globally across views.",
+          "expectedOutcome": "Adding/removing movies updates badge/UI immediately and survives reload.",
+          "detectionHint": "content:debounce OR dependency:zustand OR content:createContext"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Polish loading skeletons, error/empty states, and tests",
+          "commitMessage": "test: handle loading/error/empty states and test search interactions",
+          "description": "All async edge states rendered clearly and key behaviors covered by tests.",
+          "expectedOutcome": "Network errors show Retry button; zero-match query shows empty prompt.",
+          "detectionHint": "content:isLoading OR content:error"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Deploy app and document env setup in README",
+          "commitMessage": "docs: document movie API key setup and deploy config in README",
+          "description": "Live URL, .env.example, and SPA routing docs added to README.",
+          "expectedOutcome": "Clean deployment and straightforward local setup instructions.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 2,
+      "title": "Authenticated Admin Dashboard",
+      "summary": "Login, protected routes, tables and charts using a backend API.",
+      "guide": "1. Build login and logout screens that call an auth API. 2. Keep the token safely and add it to requests with an interceptor. 3. Protect routes and redirect when logged out. 4. Build a data table with sorting, filtering and pagination. 5. Add charts for key numbers. 6. Show different menus for different roles. 7. Use TypeScript types for every API response.",
+      "theory": {
+        "plan": "Architect a strictly typed TypeScript admin portal talking to an authenticated API. Plan strict TS contracts and role navigation rules first, configure authenticated client session + route guards + request/response error interceptors, build reusable sorted/filtered/paginated data tables alongside analytics charts, test role menus and auth redirects, and document.",
+        "techStack": [
+          { "name": "React & TypeScript", "why": "Strict response interfaces catch API contract mismatches at compile time instead of runtime crashes." },
+          { "name": "Authentication & Protected Routing", "why": "Clean auth guards redirect unauthenticated visitors and intercept 401 expiry gracefully." },
+          { "name": "State Management & Data Fetching", "why": "Separates server query caches (table filters, charts) cleanly from session/UI state." },
+          { "name": "UI Design", "why": "Scannable tables, loading skeletons, and clear role badges keep dense admin data calm." }
+        ],
+        "architecture": "Typed API Client (attaches auth session/token, handles 401 refresh/logout) -> AuthContext + ProtectedRoute/RoleGuard -> AdminShell (role-filtered sidebar) -> Overview Charts + Interactive Server/Client DataTable (sort, filter, page).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define TypeScript API contracts and role-based route plan",
+            "whatToBuild": "Create typed interfaces for AuthSession, UserRole ('admin' | 'viewer'), TableQuery, and MetricSummary, and wire strict tsconfig settings.",
+            "commonMistakes": [
+              "Using `any` on API response handlers, hiding null/shape bugs until crash in production.",
+              "Relying only on hiding sidebar links without guarding the route component itself."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Implement login flow, auth interceptor, and protected routes",
+            "whatToBuild": "Build login/logout forms connected to the auth API, attach credentials/interceptor automatically, and redirect logged-out or 401 sessions to /login.",
+            "commonMistakes": [
+              "Infinite redirect loops between /login and /dashboard while auth state is still hydrating.",
+              "Not clearing cached sensitive user queries on logout."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build typed Data Table with sorting, search, and pagination",
+            "whatToBuild": "Create a clean table supporting column sort direction toggles, debounced/query filtering, status filter dropdown, and explicit page controls.",
+            "commonMistakes": [
+              "Keeping current page = 5 when changing filter query so user sees blank page instead of resetting to page 1.",
+              "Sorting numbers alphabetically ('10' < '2')."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add analytical charts, role-based menus, and unit tests",
+            "whatToBuild": "Add 2+ responsive charts (Recharts/Chart.js), filter sidebar & action buttons by user role, and test auth redirect + role visibility + table sorting.",
+            "commonMistakes": [
+              "Rendering unresponsive fixed-pixel SVGs instead of ResponsiveContainer charts.",
+              "Not handling empty table/chart data states cleanly."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document role matrix, mock/API setup, and deploy",
+            "whatToBuild": "Document test credentials/role permissions, environment URLs, and admin walkthrough screenshots in README.",
+            "commonMistakes": [
+              "Shipping hardcoded internal API URLs instead of NEXT_PUBLIC_/VITE_ API base env vars.",
+              "Forgetting instructions for how reviewers log in as admin vs viewer."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 30,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "react",
+        "typescript",
+        "authentication",
+        "state-management",
+        "data-fetching",
+        "ui-design"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Define TypeScript API contracts and auth session client",
+          "commitMessage": "feat: add typed API layer and authentication flow",
+          "description": "TypeScript interfaces and authenticated login/interceptor client ready.",
+          "expectedOutcome": "Strict tsc build passes and login stores authenticated session.",
+          "detectionHint": "path:tsconfig.json path:**/login* OR path:**/auth*"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Protect admin routes and enforce role menus",
+          "commitMessage": "feat: implement protected routes and role-based sidebar access",
+          "description": "Unauthenticated users redirect cleanly; menus adapt to admin vs viewer roles.",
+          "expectedOutcome": "Logged-out visits redirect to /login; restricted options stay hidden cleanly.",
+          "detectionHint": "content:Navigate OR content:redirect OR content:role"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Build sorted, filtered, paginated data table",
+          "commitMessage": "feat: build sortable, filterable, and paginated admin table",
+          "description": "Reusable table handles multi-column sort, search filters, and page reset.",
+          "expectedOutcome": "Changing filter resets page to 1 and sorting works on strings/numbers.",
+          "detectionHint": "content:sort OR content:pagination"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Add analytical charts and frontend tests",
+          "commitMessage": "test: add Recharts metrics panels and admin route/table tests",
+          "description": "At least two responsive charts integrated alongside route/role/table tests.",
+          "expectedOutcome": "Charts render data safely and tests verify redirects and sorting.",
+          "detectionHint": "dependency:recharts OR dependency:chart.js OR dependency:d3"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document admin roles and demo walkthrough in README",
+          "commitMessage": "docs: document admin role matrix and API setup in README",
+          "description": "README describes auth API contract, demo roles, and setup instructions.",
+          "expectedOutcome": "Complete onboarding guide published alongside admin dashboard.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 3,
+      "title": "Accessible Component Library",
+      "summary": "Build 6 reusable components with tests, docs and keyboard support.",
+      "guide": "1. Pick components: Button, Modal, Dropdown, Tabs, Tooltip, Form Input. 2. Write them in React with TypeScript props. 3. Support keyboard use and correct ARIA roles. 4. Trap focus inside the modal and return it on close. 5. Test each with Testing Library, including keyboard cases. 6. Document usage in Storybook or a README. 7. Check contrast and run an accessibility audit.",
+      "theory": {
+        "plan": "Build a production-grade UI primitive library implementing WAI-ARIA Authoring Practices for 6 essential components: Button, Modal, Dropdown, Tabs, Tooltip, and Form Input. Design consistent TypeScript prop APIs and keyboard contracts first, implement semantic components with focus trapping & ARIA states, test mouse + keyboard interactions with Testing Library & jest-axe, bundle cleanly, and document usage in Storybook/README.",
+        "techStack": [
+          { "name": "Accessibility (WAI-ARIA)", "why": "Focus trapping, Escape closing, arrow-key tab navigation, and aria-describedby make UIs usable for everyone." },
+          { "name": "React, TypeScript & CSS", "why": "Discriminated/forwarded props with semantic CSS tokens keep consumer APIs safe and themeable." },
+          { "name": "Frontend Testing (Vitest/Jest + Testing Library + axe)", "why": "Automated keyboard event and axe-core assertions catch focus/role regressions early." },
+          { "name": "Build Tools", "why": "Vite/tsup bundles tree-shakable ESM/CJS exports with generated .d.ts types cleanly." }
+        ],
+        "architecture": "Shared design tokens CSS -> 6 typed React primitives exporting polymorphic/ref-forwarded components (`Button`, `Modal`, `Dropdown`, `Tabs`, `Tooltip`, `Input`) -> Keyboard & focus-trap helpers -> Testing Library + jest-axe test suite -> Storybook / interactive docs.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan TypeScript APIs, WAI-ARIA patterns, and build config",
+            "whatToBuild": "Design clean prop interfaces for Button, Modal, Dropdown, Tabs, Tooltip, FormInput and set up Vite/tsup + TypeScript build.",
+            "commonMistakes": [
+              "Not forwarding `ref` or spreading standard HTML attributes (`aria-*`, `data-*`) cleanly.",
+              "Inventing custom keyboard shortcuts instead of standard WAI-ARIA patterns (e.g., Left/Right arrows on Tabs)."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build Button, FormInput, Tabs, and Tooltip primitives",
+            "whatToBuild": "Implement semantic Button (loading/disabled aria-busy), Input (linked htmlFor label, error aria-describedby), Tabs (roving tabindex), and Tooltip.",
+            "commonMistakes": [
+              "Hiding tooltips cleanly on mouse hover while ignoring keyboard :focus and Escape dismissal.",
+              "Only using placeholder instead of a linked visible <label> for FormInput."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build Modal and Dropdown with focus trapping and Escape handling",
+            "whatToBuild": "Implement Modal (`role=\"dialog\"`, `aria-modal=\"true\"`, Tab cycle trap, focus restore on unmount/close) and Dropdown with arrow navigation.",
+            "commonMistakes": [
+              "Letting Tab escape out of an open modal into background page elements.",
+              "Closing a modal without restoring focus back to the trigger button that opened it."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Write Testing Library keyboard tests and axe audit checks",
+            "whatToBuild": "Test every component using `@testing-library/user-event` keyboard presses (Tab, Enter, Space, Escape, ArrowLeft/ArrowRight) plus `jest-axe` automated rules.",
+            "commonMistakes": [
+              "Testing only click handlers while leaving keyboard Tab/Escape paths untested.",
+              "Disabling contrast/label axe rules instead of fixing the underlying HTML."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Publish Storybook/usage docs and contrast audit notes",
+            "whatToBuild": "Document prop tables, keyboard interactions, and clean Storybook/README examples alongside zero-violation axe audit results.",
+            "commonMistakes": [
+              "Shipping undocumented required props or broken build types.",
+              "Forgetting to include compiled CSS token stylesheet in exports."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 28,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "accessibility",
+        "react",
+        "typescript",
+        "frontend-testing",
+        "css",
+        "build-tools"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Setup typed library build and core input/button/tabs primitives",
+          "commitMessage": "feat: scaffold component library with Button, Input, Tabs, and Tooltip",
+          "description": "Typed React primitives created with design tokens and bundle config.",
+          "expectedOutcome": "Library builds cleanly with .d.ts types and core ARIA roles.",
+          "detectionHint": "path:src/components/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement Modal & Dropdown focus trap and keyboard navigation",
+          "commitMessage": "feat: add accessible Modal focus trap and Dropdown keyboard navigation",
+          "description": "Modal traps/restores focus and Dropdown supports arrow keys + Escape.",
+          "expectedOutcome": "Keyboard users never get lost behind open overlays or menus.",
+          "detectionHint": "content:aria- content:focus"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Write Testing Library interaction and keyboard tests",
+          "commitMessage": "test: cover all six components with keyboard and user-event tests",
+          "description": "Automated tests assert Tab, Escape, Enter, and Arrow navigation per component.",
+          "expectedOutcome": "Full keyboard test suite passes reliably across all 6 components.",
+          "detectionHint": "dependency:@testing-library/react"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Run axe accessibility and color-contrast audit checks",
+          "commitMessage": "test: verify zero critical axe accessibility audit violations",
+          "description": "jest-axe / axe-core assertions validate roles, labels, and contrast.",
+          "expectedOutcome": "Zero automated accessibility audit violations reported.",
+          "detectionHint": "content:axe OR dependency:jest-axe OR dependency:@axe-core/react"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish Storybook stories and component README",
+          "commitMessage": "docs: document component props and keyboard guide in README",
+          "description": "Storybook stories or README document installation, props, and a11y table.",
+          "expectedOutcome": "Consumers can inspect examples and integrate any component cleanly.",
+          "detectionHint": "dependency:storybook OR path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 1,
+      "title": "Server-Rendered Blog or Shop with Next.js",
+      "summary": "A content site with SSR, dynamic routes, SEO and a database or CMS.",
+      "guide": "1. Create a Next.js app with the App Router and TypeScript. 2. Build dynamic routes for posts or products. 3. Choose between static generation, server rendering and revalidation for each page, and explain why. 4. Add metadata, Open Graph tags, a sitemap and robots.txt. 5. Optimise images and fonts. 6. Add a search or filter with server actions or API routes. 7. Measure Lighthouse before and after and record it.",
+      "theory": {
+        "plan": "Engineer a fast, SEO-optimized content or storefront web application using the Next.js App Router. Plan rendering modes intentionally per route (SSG vs ISR vs dynamic SSR), implement typed App Router dynamic `[slug]` routes + search filters, optimize Core Web Vitals (`next/image`, `next/font`), configure dynamic SEO metadata + `sitemap.xml` + `robots.txt`, and record Lighthouse before/after benchmarks.",
+        "techStack": [
+          { "name": "Next.js App Router & React", "why": "Per-route Server Components let you mix fast static/ISR catalogs with dynamic filtered views cleanly." },
+          { "name": "TypeScript & Data Fetching", "why": "Type-safe route params, metadata builders, and Server Actions eliminate runtime contract drift." },
+          { "name": "Web Performance & CSS", "why": "`next/image`, `next/font`, and CSS layout sizing eliminate Cumulative Layout Shift (CLS) and boost LCP." }
+        ],
+        "architecture": "App Router layouts & pages -> Server Components fetch CMS/DB records directly -> Static catalog uses ISR (`revalidate`), live search/cart uses dynamic SSR / Server Actions -> Dynamic `generateMetadata` + `sitemap.ts` + `robots.ts` -> Edge/Vercel CDN.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Design Next.js App Router layout and per-route caching strategy",
+            "whatToBuild": "Initialize Next.js App Router + TypeScript, define CMS/DB schema, and document SSG/ISR/SSR choices per route.",
+            "commonMistakes": [
+              "Making the entire app `'use client'` and losing SSR + small bundle benefits.",
+              "Forgetting `notFound()` on invalid `[slug]` params."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build Server Component catalog and dynamic [slug] pages",
+            "whatToBuild": "Implement home/listing views, dynamic `/items/[slug]` routes with `generateStaticParams` + clean `revalidate`, and `not-found.tsx`.",
+            "commonMistakes": [
+              "Fetching whole multi-MB descriptions inside list queries instead of selecting summary fields.",
+              "Mixing blocking sequential awaits instead of `Promise.all` / Suspense."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Add SEO metadata, Open Graph tags, sitemap, and search filter",
+            "whatToBuild": "Implement `generateMetadata` per slug (title, description, Open Graph image), `app/sitemap.ts`, `app/robots.ts`, and URL-driven server search/category filter.",
+            "commonMistakes": [
+              "Hardcoding static `<title>` across all product/post pages.",
+              "Putting search query state only in client React state instead of URL searchParams so links cannot be shared."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Optimize images, fonts, and test build/route behavior",
+            "whatToBuild": "Configure `next/font` zero-layout-shift fonts, `next/image` responsive sizes/priority on hero media, and test dynamic routes + 404 handling.",
+            "commonMistakes": [
+              "Using raw `<img>` without dimensions causing bad CLS scores.",
+              "Marking every below-the-fold image `priority` and delaying hero LCP."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Record Lighthouse metrics before and after in README",
+            "whatToBuild": "Run Lighthouse on the production `next start` build, capture before/after Performance & SEO scores, and document rendering trade-offs in README.",
+            "commonMistakes": [
+              "Benchmarking `next dev` mode instead of production `next build && next start`.",
+              "Omitting `metadataBase` causing relative Open Graph image warnings."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 40,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "nextjs",
+        "react",
+        "typescript",
+        "web-performance",
+        "data-fetching",
+        "css"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Initialize typed Next.js App Router and data layer",
+          "commitMessage": "feat: initialize Next.js App Router site with typed data layer",
+          "description": "TypeScript App Router skeleton with layout, styles, and CMS/DB adapter.",
+          "expectedOutcome": "Root app builds cleanly with clean Server Component boundaries.",
+          "detectionHint": "dependency:next path:app/** OR path:src/app/**"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Implement dynamic [slug] routes with ISR/SSR strategy",
+          "commitMessage": "feat: add dynamic slug routes with static params and revalidation",
+          "description": "Detail pages render on server cleanly with notFound and caching rules.",
+          "expectedOutcome": "Valid slugs render fast; invalid slugs serve proper 404 page.",
+          "detectionHint": "path:**/[slug]/** OR content:generateStaticParams"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Add dynamic SEO metadata, sitemap, robots, and search",
+          "commitMessage": "feat: add generateMetadata, sitemap, robots, and URL search filters",
+          "description": "Every page sets Open Graph metadata; sitemap.ts & search filters work.",
+          "expectedOutcome": "Inspecting page HTML shows rich OG tags; sitemap.xml enumerates slugs.",
+          "detectionHint": "content:generateMetadata OR path:**/sitemap*"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Optimize next/image, next/font, and Core Web Vitals",
+          "commitMessage": "perf: optimize next/image, next/font, and responsive CWV metrics",
+          "description": "Hero images sized properly, zero font CLS, and tests pass cleanly.",
+          "expectedOutcome": "Zero unoptimized layout shifts during page loads.",
+          "detectionHint": "content:next/image OR content:next/font"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Record production Lighthouse benchmarks in README",
+          "commitMessage": "docs: document SSR/ISR strategy and Lighthouse scores in README",
+          "description": "README compares before/after Lighthouse scores and explains caching choices.",
+          "expectedOutcome": "Production build and clear rendering architecture docs complete.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 2,
+      "title": "Collaborative Kanban Board",
+      "summary": "Drag-and-drop boards with optimistic updates and live sync.",
+      "guide": "1. Model boards, columns and cards in typed state. 2. Add drag-and-drop with keyboard support. 3. Use optimistic updates and roll back if the server fails. 4. Add undo and redo. 5. Sync changes between browser tabs or users with WebSockets or a realtime service. 6. Keep large boards fast with memoisation and list virtualisation. 7. Test drag, undo and conflict cases.",
+      "theory": {
+        "plan": "Build a high-responsiveness collaborative Kanban app demonstrating advanced React state patterns: accessible keyboard + pointer drag-and-drop, optimistic UI with atomic error rollback, undo/redo command history, multi-tab/user live sync, and render optimization for large boards.",
+        "techStack": [
+          { "name": "React & TypeScript State Management", "why": "Normalized maps (`boards`, `columns`, `cardsById`) keep card reorders clean without deep cloning stalls." },
+          { "name": "Accessibility & Drag-and-Drop", "why": "@dnd-kit supports keyboard drag/move cleanly for screen-reader and keyboard users." },
+          { "name": "Web Performance & Frontend Testing", "why": "React.memo + virtualization prevent dragging stutter on 500-card boards; tests prove rollback/undo correctness." }
+        ],
+        "architecture": "Normalized Kanban Store (columns + ordered cardIds + undo/redo snapshots) -> UI updates immediately on drop (`optimistic snapshot`) -> syncs command via BroadcastChannel/WebSocket & API -> rolls back snapshot + notifies toast if persistence rejects.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Design normalized TypeScript board state and undo stack",
+            "whatToBuild": "Model normalized Board, Column, Card, and OrderIndex types alongside past/present/future undo-redo state transitions.",
+            "commonMistakes": [
+              "Duplicating card objects across columns causing stale titles after editing.",
+              "Storing dense multi-hundred step histories mutating shared nested card arrays."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Implement accessible drag-and-drop with keyboard reordering",
+            "whatToBuild": "Wire pointer and KeyboardSensor drag-and-drop across columns (`@dnd-kit/core` + sortable) with clear drag focus announcements.",
+            "commonMistakes": [
+              "Using HTML5 native `draggable` only, which breaks keyboard users and touch devices.",
+              "Using array index gaps blindly so dragging back and forth corrupts sort order."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Add optimistic server updates with rollback and live sync",
+            "whatToBuild": "Apply moves immediately in UI, snapshot prior state for rollback on simulated/API failure, and sync events across tabs/users via BroadcastChannel or WebSocket.",
+            "commonMistakes": [
+              "Deleting optimistic rollback snapshots prematurely before server confirmation returns.",
+              "Re-broadcasting incoming WebSocket sync messages back out in an infinite echo loop."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Optimize large boards and write drag/rollback/undo tests",
+            "whatToBuild": "Memoize individual Card/Column components (or virtualize long columns) and write unit/integration tests verifying undo, redo, failure rollback, and multi-tab sync.",
+            "commonMistakes": [
+              "Passing new inline arrow functions into 200 memoized Card rows every render.",
+              "Skipping automated tests for failed-mutation rollback."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document state architecture and benchmark notes in README",
+            "whatToBuild": "Document normalized store schema, keyboard controls, conflict strategy, and flamegraph render optimizations in README.",
+            "commonMistakes": [
+              "Omitting keyboard accessibility shortcuts from user guide.",
+              "Shipping without a seeded 500-card demo toggle to prove large-board smoothness."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 45,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "state-management",
+        "react",
+        "typescript",
+        "web-performance",
+        "frontend-testing",
+        "accessibility"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Model normalized board state and undo/redo history",
+          "commitMessage": "feat: add normalized TypeScript board state with undo/redo",
+          "description": "Typed columns/cards store with immutable past/future undo-redo actions.",
+          "expectedOutcome": "Ctrl+Z / Undo cleanly reverts moves without mutating unrelated columns.",
+          "detectionHint": "path:src/types/** OR path:src/store/** content:undo"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Add pointer and keyboard drag-and-drop",
+          "commitMessage": "feat: implement pointer and keyboard drag-and-drop reordering",
+          "description": "Cards move smoothly between columns via mouse, touch, or keyboard.",
+          "expectedOutcome": "Keyboard arrows/space drag and mouse drop reorder cards accurately.",
+          "detectionHint": "dependency:@dnd-kit/core OR dependency:react-beautiful-dnd"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement optimistic rollback and live cross-tab sync",
+          "commitMessage": "feat: add optimistic rollback on errors and live board sync",
+          "description": "Failed writes roll back UI state cleanly; BroadcastChannel/WS syncs tabs.",
+          "expectedOutcome": "Two open tabs reflect moves immediately; simulated failure restores prior spot.",
+          "detectionHint": "content:rollback OR content:BroadcastChannel OR content:WebSocket"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Memoize large boards and write state/undo/rollback tests",
+          "commitMessage": "test: optimize card rendering and test undo, drag, and rollback",
+          "description": "Memoization/virtualization keeps 500-card boards smooth; core tests pass.",
+          "expectedOutcome": "Unit tests prove undo, redo, and failed-save rollback behave cleanly.",
+          "detectionHint": "content:memo( OR content:useMemo OR dependency:react-window"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document architecture, shortcuts, and perf notes in README",
+          "commitMessage": "docs: document Kanban conflict handling and performance in README",
+          "description": "README explains optimistic rollback, conflict rules, and keyboard controls.",
+          "expectedOutcome": "Reviewers can test large boards, shortcuts, and multi-tab sync easily.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 3,
+      "title": "Production-Ready Web App with Tests and CI",
+      "summary": "Take an app to production quality: tests, performance budget and automated checks.",
+      "guide": "1. Choose one of your earlier apps. 2. Add unit and component tests with a coverage target. 3. Add end-to-end tests for the main user flow with Playwright or Cypress. 4. Set a performance budget and fix the biggest Lighthouse issues with code splitting and lazy loading. 5. Add ESLint, Prettier and type checks. 6. Create a CI pipeline that runs lint, tests and build on every push. 7. Add error tracking and a short runbook in the README.",
+      "theory": {
+        "plan": "Harden a frontend application to genuine production standards: enforce code quality gates (strict ESLint/Prettier/TypeScript), build high-confidence unit + Playwright end-to-end suites, eliminate main-thread/bundle bottlenecks against an explicit bundle budget, automate every check in CI, and publish an incident runbook.",
+        "techStack": [
+          { "name": "Frontend Testing (Vitest + Playwright)", "why": "Unit tests isolate logic fast while Playwright catches real CSS/routing/hydration regressions in Chromium." },
+          { "name": "Web Performance & Build Tools", "why": "Dynamic code splitting and bundle-size budgets catch accidental heavyweight imports." },
+          { "name": "CI/CD (GitHub Actions) & Accessibility", "why": "Automated CI pipelines guarantee no unlinted, untyped, or broken build ever lands on main." }
+        ],
+        "architecture": "Application codebase + ESLint/tsc gates -> Vitest unit/component tests (coverage threshold) -> Production Build (bundle budget & dynamic imports) -> Playwright Chromium E2E flow -> GitHub Actions CI workflow running every push.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Configure strict ESLint, Prettier, TypeScript, and error boundaries",
+            "whatToBuild": "Turn on strict TypeScript, ESLint, Prettier formatting, and React error boundaries / error reporting hooks.",
+            "commonMistakes": [
+              "Silencing strict TS errors with `@ts-ignore` or `any`.",
+              "Formatting whole repo mid-feature without checking Prettier + ESLint conflict rules."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Add unit/component test suite with coverage threshold",
+            "whatToBuild": "Write Vitest/Jest + Testing Library tests covering pure state/validation helpers and interactive UI components with an explicit coverage floor.",
+            "commonMistakes": [
+              "Chasing 100% coverage via fragile snapshot tests that assert markup text instead of behavior.",
+              "Mocking away the actual logic under test."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build Playwright or Cypress end-to-end tests",
+            "whatToBuild": "Automate the primary critical user journey (navigation, interactive actions, edge/error states) against the production build.",
+            "commonMistakes": [
+              "Writing flaky `waitForTimeout(3000)` sleeps instead of deterministic locator assertions.",
+              "Running E2E tests only against mock data instead of production `next start` / preview builds."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Audit bundle budget with dynamic lazy code-splitting",
+            "whatToBuild": "Measure main JS bundle size, lazy-load heavy secondary charts/modals (`React.lazy` / `dynamic`), and assert bundle size budget cleanly.",
+            "commonMistakes": [
+              "Importing full chart or icon barrels eagerly inside initial layout chunks.",
+              "Shipping source maps or unminified debug flags accidentally."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Wire full CI pipeline and write production runbook",
+            "whatToBuild": "Configure GitHub Actions running lint, typecheck, unit tests, production build, and E2E tests on every push, plus an operational runbook in README.",
+            "commonMistakes": [
+              "Forgetting Playwright browser install flags in CI (`npx playwright install --with-deps`).",
+              "Leaving rollback and common alert troubleshooting steps undocumented."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 40,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "frontend-testing",
+        "web-performance",
+        "ci-cd",
+        "build-tools",
+        "accessibility",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Enforce ESLint, Prettier, strict TypeScript, and error boundaries",
+          "commitMessage": "chore: configure strict tsc, ESLint, Prettier, and error UI",
+          "description": "Strict static checks and top-level React error boundary configured.",
+          "expectedOutcome": "npm run lint and tsc pass cleanly with zero errors.",
+          "detectionHint": "path:.eslintrc* OR path:eslint.config.* OR dependency:prettier"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Write unit and component tests meeting coverage floor",
+          "commitMessage": "test: add unit and component tests with coverage target",
+          "description": "Vitest/Jest + Testing Library tests cover core logic and UI components.",
+          "expectedOutcome": "Test suite meets configured line/branch coverage target.",
+          "detectionHint": "dependency:vitest OR dependency:jest"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Add Playwright end-to-end suite and bundle lazy splitting",
+          "commitMessage": "feat: add Playwright E2E tests and lazy-loaded bundle splitting",
+          "description": "Critical flows verified end-to-end; heavy widgets split via dynamic imports.",
+          "expectedOutcome": "E2E passes in headless Chromium and initial JS bundle fits budget.",
+          "detectionHint": "dependency:@playwright/test OR dependency:cypress content:lazy("
+        },
+        {
+          "orderIndex": 4,
+          "title": "Automate checks in GitHub Actions CI pipeline",
+          "commitMessage": "ci: run lint, typecheck, unit, build, and E2E checks on push",
+          "description": "Automated CI workflow blocks failing PRs and pushes.",
+          "expectedOutcome": "CI checks run end-to-end cleanly on GitHub Actions.",
+          "detectionHint": "path:.github/workflows/**"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Write production runbook and telemetry docs in README",
+          "commitMessage": "docs: add production runbook, perf budget, and CI badges in README",
+          "description": "README covers deploy verification, rollback steps, and performance budget.",
+          "expectedOutcome": "Clear operational runbook ready for team handoff.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1031 @@
+{
+  "roleSlug": "data-analyst",
+  "templates": [
+    {
+      "level": "EASY",
+      "orderIndex": 1,
+      "title": "Excel Sales Dashboard",
+      "summary": "Clean a sales dataset and build a one-page dashboard in Excel or Google Sheets.",
+      "guide": "1. Download a public sales dataset (orders, products, regions). 2. Remove duplicates, fix data types and handle blank cells. 3. Create pivot tables for revenue by month, region and product. 4. Add formulas such as lookups and conditional sums. 5. Build charts and slicers on one dashboard sheet. 6. Write three insights and one recommendation at the top. 7. Export a PDF and save the workbook in a repository.",
+      "theory": {
+        "plan": "Turn messy order rows into a single executive-ready one-page sales dashboard. You will inspect & clean raw data first on a dedicated Cleaning tab, create analytical pivot tables + lookup/SUMIFS KPIs, wire interactive slicers and uncluttered charts onto one Dashboard sheet, write data-backed business insights, and publish the workbook/PDF cleanly.",
+        "techStack": [
+          { "name": "Excel / Google Sheets", "why": "Fastest ubiquitous spreadsheet workspace for pivot tables, XLOOKUP/SUMIFS, and executive KPI sheets." },
+          { "name": "Data Cleaning", "why": "Unchecked duplicates, mixed date formats, or trailing spaces silently corrupt pivot totals." },
+          { "name": "Data Visualization & Storytelling", "why": "Executive readers need the answer first via clear labels, zero clutter, and concrete recommendations." }
+        ],
+        "architecture": "Raw_Data (read-only original CSV) -> Cleaned_Orders (standardized dates, currencies, trimmed SKUs, duplicate flags) -> Calculations (PivotTables + dynamic SUMIFS/XLOOKUP summary block) -> Dashboard (KPI cards, trend/category/region charts linked to Slicers, and top takeaway box).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Inspect dataset and plan KPI layout",
+            "whatToBuild": "Import raw CSV into Raw_Data tab, inspect column types/nulls/duplicates, and list target business KPIs (Total Revenue, Order Count, Avg Order Value, YoY growth).",
+            "commonMistakes": [
+              "Editing the raw imported sheet directly so cleaning steps cannot be audited or reproduced.",
+              "Not keeping a quick changelog documenting every deleted or imputed row."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Clean duplicates, dates, and blank values",
+            "whatToBuild": "Copy into Cleaned_Orders tab, standardize ISO/spreadsheet dates, trim whitespace, remove exact duplicate order IDs, and handle blanks cleanly.",
+            "commonMistakes": [
+              "Treating text-formatted dates or '$1,200' currency strings as numeric without converting.",
+              "Dropping missing values blindly instead of verifying whether $0 or Unknown category is valid."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build pivot tables and lookup/SUMIFS metrics",
+            "whatToBuild": "Add an Analysis tab with PivotTables (revenue by month, region, category) and XLOOKUP/INDEX-MATCH + SUMIFS formulas.",
+            "commonMistakes": [
+              "Using hardcoded cell coordinates instead of structured Excel Tables / dynamic ranges.",
+              "Mixing subtotal rows into formula sum ranges and double-counting totals."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Assemble one-page dashboard with slicers and charts",
+            "whatToBuild": "Design one clean Dashboard tab featuring KPI summary cards, 3 chart views (trend, top products, region split), and connected Region/Year slicers.",
+            "commonMistakes": [
+              "Using 3D pie charts or rainbow palettes that obscure comparisons.",
+              "Forgetting to connect one slicer to ALL relevant PivotTables."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Write insights, export PDF, and document README",
+            "whatToBuild": "Add 3 quantified insights + 1 concrete recommendation at the top of the dashboard, export PDF, and push workbook + README screenshots.",
+            "commonMistakes": [
+              "Describing what a chart shows ('sales went up') without recommending an action.",
+              "Uploading giant binary snapshots without any README context or data source citation."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 12,
+      "readinessImpact": 2,
+      "skillSlugs": [
+        "excel",
+        "data-cleaning",
+        "data-visualization",
+        "data-storytelling"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Data audit and KPI scope planned",
+          "commitMessage": "docs: define sales dashboard KPIs and raw data quality audit",
+          "description": "Raw dataset audited for nulls/types and target KPI metrics documented.",
+          "expectedOutcome": "Data audit notes and target dashboard KPIs recorded cleanly.",
+          "detectionHint": "path:**/*.xlsx OR path:**/*.csv"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Clean dataset in dedicated tab",
+          "commitMessage": "feat: clean duplicates, blanks, and date types in sales dataset",
+          "description": "Duplicates, blanks, and inconsistent types fixed and logged.",
+          "expectedOutcome": "Cleaned_Orders sheet has consistent types and zero duplicate order lines.",
+          "detectionHint": "path:**/*.xlsx OR path:**/clean*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Pivot tables and SUMIFS/lookup analysis",
+          "commitMessage": "feat: build revenue pivot tables and SUMIFS lookup formulas",
+          "description": "Pivot tables breakdown revenue by month, region, and product using formulas.",
+          "expectedOutcome": "Monthly, regional, and SKU revenue tables recalculate dynamically.",
+          "detectionHint": "path:**/*.xlsx"
+        },
+        {
+          "orderIndex": 4,
+          "title": "One-page dashboard with charts and slicers",
+          "commitMessage": "feat: create interactive sales dashboard sheet with charts and slicers",
+          "description": "Uncluttered single-page dashboard wired to interactive filters and charts.",
+          "expectedOutcome": "Selecting any slicer updates KPI cards and all charts together.",
+          "detectionHint": "path:**/*.xlsx OR path:**/*.pdf"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Insights memo, PDF export, and README",
+          "commitMessage": "docs: write executive insights, export PDF, and update sales README",
+          "description": "Three quantified insights, recommendation, exported PDF, and repo README.",
+          "expectedOutcome": "PDF export, workbook, and screenshot-backed README published.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 2,
+      "title": "Retail Database Analysis with SQL",
+      "summary": "Answer 15 business questions using only SQL on a sample retail database.",
+      "guide": "1. Load a sample retail database into PostgreSQL. 2. Draw the table relationships. 3. Write queries with SELECT, WHERE, ORDER BY and LIMIT. 4. Use JOINs across customers, orders and products. 5. Use GROUP BY and HAVING for totals and averages. 6. Answer 15 questions such as top customers, best products and monthly revenue. 7. Save every query with the question it answers in a .sql file and explain the results in the README.",
+      "theory": {
+        "plan": "Sharpen SQL fluency on a multi-table retail dataset by taking 15 concrete stakeholder questions from raw SQL tables to clear business answers. Start by mapping table keys/cardinality, loading PostgreSQL cleanly, writing single-table filters, advancing to multi-table JOINs + GROUP BY/HAVING aggregations, verifying counts, and summarizing takeaways in README.",
+        "techStack": [
+          { "name": "PostgreSQL & SQL", "why": "Strict SQL types, date_trunc, JOIN semantics, and GROUP BY/HAVING provide industry-standard query rigor." },
+          { "name": "Business Metrics", "why": "Translates questions like AOV, repeat buyers, and revenue retention directly into deterministic SQL." },
+          { "name": "Git", "why": "Organizes annotated .sql files and results cleanly for technical review." }
+        ],
+        "architecture": "Raw retail CSV/dump -> schema.sql (customers, products, orders, order_items with PK/FK types) -> 01_exploration.sql (row counts, null checks) -> 02_business_questions.sql (15 numbered analytical queries using JOIN, COALESCE, DATE_TRUNC, GROUP BY, HAVING) -> README findings summary.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Explore schema relations and map questions",
+            "whatToBuild": "Sketch entity-relationship keys (customers -> orders -> order_items -> products) and list all 15 stakeholder questions grouped by difficulty.",
+            "commonMistakes": [
+              "Joining orders to order_items without realizing fan-out duplicates order-level totals.",
+              "Ignoring NULL prices, cancelled statuses, or test accounts before computing totals."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Load PostgreSQL schema and validate row counts",
+            "whatToBuild": "Create schema & load script in PostgreSQL and verify expected row counts, date ranges, and orphan foreign-key checks.",
+            "commonMistakes": [
+              "Forgetting integer/numeric column types so sums silently fail or truncate decimals.",
+              "Not checking distinct count vs total row count after loading CSVs."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Write core multi-table JOIN and aggregation queries",
+            "whatToBuild": "Solve questions 1-10 using INNER/LEFT JOIN across customers, orders, products, GROUP BY, and HAVING thresholds.",
+            "commonMistakes": [
+              "Using INNER JOIN when finding customers with ZERO orders (LEFT JOIN ... WHERE o.id IS NULL is needed).",
+              "Filtering post-aggregation metrics in WHERE instead of HAVING."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Complete all 15 business metric queries and sanity checks",
+            "whatToBuild": "Solve remaining monthly revenue/category/cohort questions and cross-check totals against grand revenue sanity queries.",
+            "commonMistakes": [
+              "Not rounding ratios cleanly or dividing integers causing 0 results in SQL.",
+              "Leaving undocumented magic filter constants inside queries."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Pair answers with business commentary in README",
+            "whatToBuild": "Format clean SQL files with question comments and write plain-language answers + key business takeaways in README.",
+            "commonMistakes": [
+              "Sharing raw SQL queries without summarizing the actual findings.",
+              "Pasting screenshots only instead of reproducible .sql files."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 14,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "sql",
+        "postgresql",
+        "business-metrics",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Schema loaded and ER keys verified",
+          "commitMessage": "feat: load retail database schema and verify table relationships",
+          "description": "Retail schema loaded in PostgreSQL with verified row counts and PK/FK links.",
+          "expectedOutcome": "Schema script loads cleanly and baseline integrity checks pass.",
+          "detectionHint": "path:**/*.sql OR path:**/schema*"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Write multi-table customer and order JOIN queries",
+          "commitMessage": "feat: write multi-table JOIN queries for customer and product metrics",
+          "description": "Queries combine customers, orders, order_items, and products accurately.",
+          "expectedOutcome": "JOIN queries handle LEFT JOIN edge cases without double-counting totals.",
+          "detectionHint": "content:JOIN"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Add GROUP BY, HAVING, and monthly revenue aggregations",
+          "commitMessage": "feat: add grouped revenue and HAVING filter queries",
+          "description": "Aggregations compute AOV, monthly revenue, and top-N segments with HAVING.",
+          "expectedOutcome": "Grouped totals reconcile cleanly against total net sales.",
+          "detectionHint": "content:GROUP BY"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Complete and sanity-check all 15 business questions",
+          "commitMessage": "test: finalize and cross-check all 15 retail SQL queries",
+          "description": "Every question 1-15 paired with its verified SQL query and output checks.",
+          "expectedOutcome": "All 15 queries execute error-free and reconcile with totals.",
+          "detectionHint": "path:**/queries*.sql OR path:**/*.sql"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Document insights and query index in README",
+          "commitMessage": "docs: summarize retail SQL findings and schema in README",
+          "description": "README pairs each question with metrics and strategic findings.",
+          "expectedOutcome": "Stakeholder-friendly summary paired with reproducible SQL repository.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "EASY",
+      "orderIndex": 3,
+      "title": "Exploratory Data Analysis with Pandas",
+      "summary": "Explore a public dataset in a notebook and chart what you find.",
+      "guide": "1. Choose a dataset on a topic you care about. 2. Load it with pandas and inspect shape, types and missing values. 3. Clean it and record each decision. 4. Compute summary statistics and group comparisons. 5. Draw at least five charts with clear titles and labels. 6. Write the questions you asked and what the data answered. 7. Publish the notebook with a README.",
+      "theory": {
+        "plan": "Conduct structured Exploratory Data Analysis (EDA) in Python from initial hypothesis framing through reproducible cleaning and statistical visuals. Load raw data carefully with pandas, audit distributions and missingness, clean and document every choice, test hypotheses via grouped summary statistics + 5 readable charts, and summarize limitations in README.",
+        "techStack": [
+          { "name": "Python & Pandas", "why": "Vectorized DataFrames simplify inspecting missing values, dtype conversions, groupby aggregations, and cleaning pipelines." },
+          { "name": "Data Cleaning & Statistics", "why": "Mean vs median choices, outlier handling, and missing-value rules decide whether insights hold up." },
+          { "name": "Data Visualization", "why": "Histograms, box plots, and grouped bars uncover skewed distributions hidden by averages." }
+        ],
+        "architecture": "Raw CSV -> notebook Section 1 (Questions & data load audit: info/isna/describe) -> Section 2 (Reproducible cleaning log & feature engineering) -> Section 3 (Descriptive statistics, correlation, groupby tables) -> Section 4 (5 annotated figures saved cleanly) -> Section 5 (Markdown answers & caveats + README).",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Frame EDA questions and audit dataset profile",
+            "whatToBuild": "Load CSV with pandas, inspect shape, dtypes, duplicate rows, missing counts, and write 5 explicit analytical questions at top of notebook.",
+            "commonMistakes": [
+              "Jumping straight into plots before checking nulls, sentinel values (-999), or duplicate rows.",
+              "Forgetting parse_dates when loading time-series columns."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Clean missing values, outliers, and data types",
+            "whatToBuild": "Apply explicit fillna/dropna/deduplication rules with markdown rationale showing row counts before and after every step.",
+            "commonMistakes": [
+              "Silently dropping 40% of rows without noting how that biases results.",
+              "Chained pandas indexing warnings instead of clean .loc or copy() assignments."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Compute summary statistics and group comparisons",
+            "whatToBuild": "Use groupby, percentiles (median/IQR alongside mean/std), and cross-tabs to compare key cohorts.",
+            "commonMistakes": [
+              "Using mean alone on heavily skewed income/revenue data where median is clearer.",
+              "Confusing small sample groups (<10 rows) with meaningful trends."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Create 5 readable, annotated charts",
+            "whatToBuild": "Generate 5 clear plots (distribution, comparison, time/trend, relationship, breakdown) with titles, units, and legible axes.",
+            "commonMistakes": [
+              "Publishing default unlabeled axes with overlapping tick labels.",
+              "Picking dual-axis charts that distort visual slopes."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Answer EDA questions cleanly and publish README",
+            "whatToBuild": "Write data-backed markdown conclusions, state dataset limitations clearly, add requirements.txt, and publish notebook + README.",
+            "commonMistakes": [
+              "Claiming causation from observational correlation.",
+              "Checking in notebooks with unrun out-of-order cells."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 16,
+      "readinessImpact": 3,
+      "skillSlugs": [
+        "python",
+        "pandas",
+        "data-cleaning",
+        "data-visualization",
+        "statistics"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Load dataset and inspect shape/missingness",
+          "commitMessage": "feat: load public dataset in pandas and log initial profile",
+          "description": "Notebook inspects row counts, column dtypes, duplicates, and nulls.",
+          "expectedOutcome": "Profile summary and 5 exploratory questions recorded in notebook.",
+          "detectionHint": "dependency:pandas path:**/*.ipynb"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Clean dataset and document transformations",
+          "commitMessage": "feat: clean missing values and outliers with logged rationale",
+          "description": "Each cleaning rule justified alongside before/after row counts.",
+          "expectedOutcome": "Reproducible clean DataFrame with documented handling of nulls/outliers.",
+          "detectionHint": "content:dropna OR content:fillna OR content:drop_duplicates"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Compute grouped statistics and cohort metrics",
+          "commitMessage": "feat: compute descriptive statistics and grouped comparisons",
+          "description": "Mean, median, IQR, and groupby summaries answer key questions.",
+          "expectedOutcome": "Grouped metric tables highlight patterns across categories cleanly.",
+          "detectionHint": "content:groupby OR content:describe"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Plot five clearly labelled charts",
+          "commitMessage": "feat: create five labelled matplotlib/seaborn EDA charts",
+          "description": "Five readable charts saved with units, titles, and captions.",
+          "expectedOutcome": "All 5 visualizations export cleanly and support conclusions.",
+          "detectionHint": "dependency:matplotlib OR dependency:seaborn OR dependency:plotly"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Write findings, caveats, and reproducible README",
+          "commitMessage": "docs: publish EDA conclusions, limitations, and setup README",
+          "description": "Cleanly executed notebook, requirements.txt, and findings README published.",
+          "expectedOutcome": "Notebook runs top-to-bottom cleanly and README highlights findings.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 1,
+      "title": "Interactive Business Dashboard",
+      "summary": "A dashboard with filters and KPIs built on a SQL data source.",
+      "guide": "1. Pick a business scenario such as sales or support tickets. 2. Define 5 KPIs and how each is calculated. 3. Prepare a clean model with a fact table and dimension tables. 4. Build the dashboard in Power BI, Tableau or Looker Studio with filters, drill-down and tooltips. 5. Keep it readable: one question per chart, consistent colours and no clutter. 6. Add a data dictionary. 7. Publish a public link or screenshots and a short walkthrough.",
+      "theory": {
+        "plan": "Design an executive BI dashboard backed by a proper star schema (fact + dimension tables) rather than a flat spreadsheet dump. Start by defining 5 precise KPIs with numerator/denominator formulas, model SQL fact/dimension views, build a clean multi-page/drill-down BI report, document a complete data dictionary, and publish screenshots + walkthrough.",
+        "techStack": [
+          { "name": "BI Tools (Power BI / Tableau / Looker Studio)", "why": "Cross-filtering, hierarchy drill-down, and KPI cards empower self-serve stakeholder exploration." },
+          { "name": "SQL Star Schema", "why": "Fact + dimension modeling prevents filter ambiguity and keeps aggregations fast." },
+          { "name": "Business Metrics & Visualization", "why": "Written metric definitions eliminate 'two departments getting two numbers' confusion." }
+        ],
+        "architecture": "Operational SQL tables -> Clean SQL views forming Star Schema (fact_events/orders at grain + dim_date, dim_customer, dim_product) -> BI Semantic Model (DAX/Calculated Fields for 5 KPIs) -> Interactive Report Canvas with date/category filters and drill-down.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Choose business domain and define 5 exact KPI formulas",
+            "whatToBuild": "Document scenario goals, target audience decisions, and exact mathematical definitions (numerator, denominator, exclusions) for 5 core KPIs.",
+            "commonMistakes": [
+              "Defining vague KPIs like 'Customer Happiness' without specifying exact formula/grain.",
+              "Ignoring cancelled/refunded rows inside revenue KPI calculations."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Prepare SQL fact and dimension star-schema tables",
+            "whatToBuild": "Write SQL scripts shaping a clean fact table at atomic grain plus dim_date and entity dimension tables with clean surrogate/natural keys.",
+            "commonMistakes": [
+              "Connecting BI visuals directly to raw many-to-many transactional tables causing inflated totals.",
+              "Using bidirectional cross-filters everywhere instead of single-direction star relationships."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Build interactive BI dashboard with filters and drill-down",
+            "whatToBuild": "Create summary KPI cards, trend + breakdown visuals answering one question per chart, synced filters, custom hover tooltips, and hierarchy drill-down.",
+            "commonMistakes": [
+              "Cramming 12 dense charts onto one screen with competing colors.",
+              "Using raw IDs in charts instead of human-friendly dimension labels."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Create a data dictionary and verify filter edge cases",
+            "whatToBuild": "Write a structured data dictionary explaining every table column and KPI measure, and spot-check filtered totals directly against SQL queries.",
+            "commonMistakes": [
+              "Not cross-checking BI dashboard numbers against direct SQL queries.",
+              "Dividing by zero in custom KPI percentage ratios when filters select empty segments."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Publish live report/screenshots and walkthrough README",
+            "whatToBuild": "Export high-res screenshots/PDF/public dashboard link and write a walkthrough explaining how executives use each filter and chart.",
+            "commonMistakes": [
+              "Publishing a private link reviewers cannot open without screenshots fallback.",
+              "Omitting SQL model scripts from the GitHub repository."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 26,
+      "readinessImpact": 4,
+      "skillSlugs": [
+        "bi-tools",
+        "sql",
+        "business-metrics",
+        "data-storytelling",
+        "data-visualization"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Define scenario and 5 documented KPIs",
+          "commitMessage": "docs: define five business KPIs with exact metric formulas",
+          "description": "Five core KPIs specified with numerators, exclusions, and grain.",
+          "expectedOutcome": "KPI specification file prevents ambiguous metric definitions.",
+          "detectionHint": "path:README.md OR path:**/kpi*"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Model SQL star-schema fact and dimension views",
+          "commitMessage": "feat: create SQL fact and dimension star-schema model",
+          "description": "Clean fact table and dimension tables built via reproducible SQL.",
+          "expectedOutcome": "Star schema relationships avoid many-to-many aggregation fan-out.",
+          "detectionHint": "path:**/*.sql OR path:**/model*"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Build BI dashboard with filters and drill-down",
+          "commitMessage": "feat: build interactive BI dashboard with filters and drill-down",
+          "description": "Report canvas displays KPIs, focused visuals, tooltips, and drill-downs.",
+          "expectedOutcome": "Filters update every chart cleanly; drill-down navigates levels.",
+          "detectionHint": "path:**/*.pbix OR path:**/*.twbx OR path:**/*.png"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Write data dictionary and SQL reconciliation checks",
+          "commitMessage": "test: reconcile BI dashboard metrics with SQL and add data dictionary",
+          "description": "Data dictionary defines all fields and totals match reference SQL queries.",
+          "expectedOutcome": "100% numeric reconciliation confirmed alongside field dictionary.",
+          "detectionHint": "path:**/dictionary* OR path:**/data_dictionary*"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish report walkthrough and screenshots",
+          "commitMessage": "docs: publish dashboard link, screenshots, and walkthrough README",
+          "description": "Public link or screenshots plus stakeholder walkthrough published.",
+          "expectedOutcome": "Anyone viewing repo sees visuals, SQL scripts, and metric guide.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 2,
+      "title": "Customer Retention and Cohort Analysis",
+      "summary": "Measure how well a business keeps customers using SQL and Python.",
+      "guide": "1. Choose an orders or subscriptions dataset. 2. Use SQL window functions to find each customer's first purchase and later purchases. 3. Build monthly cohorts and a retention table. 4. Calculate churn, repeat rate and customer lifetime value. 5. Draw a cohort heatmap and a retention curve. 6. Segment customers by recency, frequency and spend. 7. Recommend two actions and explain how you would measure their effect.",
+      "theory": {
+        "plan": "Evaluate long-term customer stickiness by combining SQL window functions with Python cohort heatmaps and RFM segmentation. Start by defining customer cohort birth month in SQL, compute month-offset retention matrices + churn/LTV metrics, visualize decay heatmaps & retention curves, segment users with RFM, and recommend measurable retention experiments.",
+        "techStack": [
+          { "name": "Advanced SQL Window Functions", "why": "MIN() OVER (PARTITION BY customer_id) and DATE_TRUNC compute clean cohort acquisition dates inside PostgreSQL." },
+          { "name": "Python & Pandas", "why": "Pivots monthly retention matrices and computes RFM quantile buckets concisely." },
+          { "name": "Statistics & Business Metrics", "why": "Turns raw order events into actionable churn rate, repeat purchase rate, and LTV." },
+          { "name": "Data Visualization", "why": "Cohort heatmaps expose immediately whether newer signups retain better or worse than older ones." }
+        ],
+        "architecture": "Raw transactions -> SQL CTEs with window functions computing cohort_month & cohort_index (months since first order) -> Python pandas pivot_table -> Retention heatmap + curve + RFM segmentation -> Executive action memo.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Write SQL window queries for acquisition and cohort offsets",
+            "whatToBuild": "Use SQL window functions (FIRST_VALUE / MIN() OVER PARTITION BY user_id) to assign each customer's cohort_month and compute months_since_signup per order.",
+            "commonMistakes": [
+              "Filtering date range before calculating first_purchase_date, mislabeling returning customers as new cohorts.",
+              "Dividing cohort size blindly without fixing cohort month zero = 100% denominator."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build monthly retention matrix in SQL/Pandas",
+            "whatToBuild": "Aggregate distinct active users per (cohort_month, cohort_index) and pivot into a normalized 0-100% retention table.",
+            "commonMistakes": [
+              "Counting order rows instead of COUNT(DISTINCT customer_id), letting retention exceed 100%.",
+              "Including incomplete current months at the right edge as sharp artificial drops."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Calculate churn rate, repeat rate, and empirical LTV",
+            "whatToBuild": "Compute period churn rates, repeat buyer %, and cumulative historical LTV by cohort.",
+            "commonMistakes": [
+              "Applying simple 1/churn LTV without noting tenure censoring on recent cohorts.",
+              "Mixing gross order amounts with net revenue after refunds."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Plot cohort heatmap, retention curve, and RFM segments",
+            "whatToBuild": "Generate an annotated triangle cohort heatmap, overlaid retention curves, and customer Recency-Frequency-Monetary (RFM) segments.",
+            "commonMistakes": [
+              "Using unreadable tiny decimal colors inside heatmap cells instead of crisp whole-percent annotations.",
+              "Defining arbitrary RFM rules without inspecting empirical quantile edges."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Write retention recommendations and measurement plan",
+            "whatToBuild": "Propose 2 targeted actions (e.g., Month-2 onboarding nudge for at-risk RFM segment) paired with success metrics and README walkthrough.",
+            "commonMistakes": [
+              "Writing generic advice ('improve product quality') untied to the weakest cohort drop-off point.",
+              "Forgetting to specify the holdout measurement metric."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 30,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "advanced-sql",
+        "pandas",
+        "business-metrics",
+        "statistics",
+        "data-visualization"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "SQL window queries for cohort birth and offsets",
+          "commitMessage": "feat: compute customer cohorts using SQL window functions",
+          "description": "CTEs assign cohort_month and period offset per customer.",
+          "expectedOutcome": "SQL cleanly assigns cohort month zero and counts distinct active buyers.",
+          "detectionHint": "content:OVER( OR content:ROW_NUMBER OR content:LAG("
+        },
+        {
+          "orderIndex": 2,
+          "title": "Monthly cohort retention matrix built",
+          "commitMessage": "feat: build monthly cohort retention matrix in pandas",
+          "description": "Normalized retention triangle table spans all cohort months cleanly.",
+          "expectedOutcome": "Month 0 equals 100% across all cohorts with valid distinct-user denominators.",
+          "detectionHint": "content:cohort"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Churn, repeat rate, and LTV calculated",
+          "commitMessage": "feat: calculate cohort churn, repeat rate, and cumulative LTV",
+          "description": "Core retention, churn, and cumulative LTV formulas implemented.",
+          "expectedOutcome": "Metrics expose exact month-over-month drop-off points.",
+          "detectionHint": "content:churn OR content:ltv OR content:lifetime"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Cohort heatmap, curves, and RFM segmentation",
+          "commitMessage": "feat: plot cohort retention heatmap and segment customers via RFM",
+          "description": "Heatmap, retention curves, and RFM buckets rendered cleanly.",
+          "expectedOutcome": "Annotated triangle heatmap and RFM segment summary exported.",
+          "detectionHint": "dependency:seaborn OR dependency:matplotlib OR dependency:plotly"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Two actionable recommendations and README",
+          "commitMessage": "docs: write retention recommendations and measurement plan README",
+          "description": "Memo proposes two targeted interventions with success metrics.",
+          "expectedOutcome": "Stakeholder-ready README ties chart insights to concrete experiments.",
+          "detectionHint": "content:recency OR content:rfm OR path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "MEDIUM",
+      "orderIndex": 3,
+      "title": "A/B Test Analysis Report",
+      "summary": "Decide whether a change really improved conversion, and say how sure you are.",
+      "guide": "1. Use a public or simulated experiment dataset with a control and a variant. 2. State the hypothesis, the metric and the minimum effect worth detecting. 3. Check the groups for balance and data problems. 4. Run a significance test and calculate a confidence interval. 5. Check sample size and power, and look at segments carefully without cherry-picking. 6. Write a one-page decision memo: ship, stop or keep testing, with reasons and risks.",
+      "theory": {
+        "plan": "Evaluate a live or simulated online controlled experiment using statistical rigor instead of naive percentage comparisons. Pre-register hypothesis & Minimum Detectable Effect (MDE), audit randomization balance (SRM check) and duplicates, run hypothesis test + 95% confidence intervals + statistical power analysis, inspect guardrail segments responsibly, and publish a clear Ship/Stop/Iterate decision memo.",
+        "techStack": [
+          { "name": "A/B Testing & Statistics", "why": "SRM checks, p-values, confidence intervals, and statistical power guard teams from shipping random noise." },
+          { "name": "Python (SciPy / Statsmodels)", "why": "Exact two-proportion z-test / chi-square / t-test functions and normal power calculations." },
+          { "name": "Data Cleaning & Storytelling", "why": "Duplicate users or mixed variants corrupt experiment metrics unless cleaned and communicated transparently." }
+        ],
+        "architecture": "Raw assignment/event CSV -> Pre-analysis Spec (H0/H1, OEC metric, alpha=0.05, power=0.80, MDE) -> Integrity Audit (SRM chi-square test, duplicate user exposure filter) -> Statistical Inference (delta, CI, p-value, achieved power) -> Decision Memo.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define hypothesis, primary metric, and MDE",
+            "whatToBuild": "Document H0/H1, the Overall Evaluation Criterion (e.g., checkout conversion rate), guardrail metrics, alpha, and Minimum Detectable Effect.",
+            "commonMistakes": [
+              "Picking the winning metric after peeking at post-test results (p-hacking).",
+              "Running without defining what smallest lift actually pays back engineering cost."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Check randomization balance (SRM) and duplicate exposures",
+            "whatToBuild": "Test traffic split via Sample Ratio Mismatch chi-square check, remove users assigned to both variants, and verify timestamp bounds.",
+            "commonMistakes": [
+              "Ignoring a 52/48 traffic split on a 50/50 test, hiding telemetry logging bugs.",
+              "Analyzing event rows instead of aggregating safely at the randomization unit (user_id)."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Compute statistical test and 95% confidence interval",
+            "whatToBuild": "Run a two-sided z-test / chi-square / Welch t-test using SciPy or Statsmodels and calculate the exact relative lift + 95% confidence interval.",
+            "commonMistakes": [
+              "Reporting only p < 0.05 without magnitude/confidence interval bounds.",
+              "Misinterpreting p-value as the probability that the null hypothesis is true."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Check statistical power, sample size, and segments",
+            "whatToBuild": "Verify required sample size for target MDE at 80% power and inspect pre-defined device/geo segments with multiple-testing awareness.",
+            "commonMistakes": [
+              "Declaring 'no effect' on an underpowered experiment instead of inconclusive.",
+              "Cherry-picking 1 of 20 random sub-segments showing p = 0.03 as a real win."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Write one-page executive decision memo",
+            "whatToBuild": "Write a decisive Ship / Do Not Ship / Extend memo summarizing effect size, CI, risks, and README methodology.",
+            "commonMistakes": [
+              "Burying the final recommendation under dense statistical formulas.",
+              "Omitting data anomalies or SRM findings from executive risks."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 28,
+      "readinessImpact": 5,
+      "skillSlugs": [
+        "ab-testing",
+        "statistics",
+        "python",
+        "data-storytelling",
+        "data-cleaning"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Document hypothesis, metric, and MDE spec",
+          "commitMessage": "docs: define experiment hypothesis, primary metric, and MDE",
+          "description": "Written pre-analysis specification locks primary metric, alpha, and MDE.",
+          "expectedOutcome": "Success criteria and guardrails documented cleanly before testing.",
+          "detectionHint": "path:README.md OR content:hypothesis"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Audit SRM balance and duplicate assignments",
+          "commitMessage": "feat: clean assignment data and verify sample ratio balance",
+          "description": "Chi-square SRM check and user-level deduplication clean experiment data.",
+          "expectedOutcome": "Traffic allocation verified and multi-variant collisions resolved cleanly.",
+          "detectionHint": "content:isna OR content:value_counts"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Run hypothesis test and confidence interval",
+          "commitMessage": "feat: run significance test and compute 95% confidence interval",
+          "description": "Statistical test calculates p-value, absolute lift, and 95% CI.",
+          "expectedOutcome": "Exact p-value and CI bounds printed for primary conversion metric.",
+          "detectionHint": "dependency:scipy OR dependency:statsmodels"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Evaluate statistical power and segment guardrails",
+          "commitMessage": "test: check experiment sample power and segment balance",
+          "description": "Required sample size, achieved power, and pre-registered segments evaluated.",
+          "expectedOutcome": "Report distinguishes true null vs underpowered sample cleanly.",
+          "detectionHint": "content:power OR content:sample_size"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish one-page Ship/Stop decision memo",
+          "commitMessage": "docs: write executive AB test decision memo and README",
+          "description": "One-page decision memo clearly states recommendation, CI, and risks.",
+          "expectedOutcome": "Decision memo and reproducible notebook published in repo.",
+          "detectionHint": "path:**/memo* OR path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 1,
+      "title": "Automated ETL Pipeline and Warehouse",
+      "summary": "Load data from several sources into a clean warehouse on a schedule.",
+      "guide": "1. Pick two sources, such as a public API and a CSV drop folder. 2. Write extraction scripts with retries and logging. 3. Transform: clean, standardise and validate with checks that fail loudly. 4. Load into a PostgreSQL warehouse using staging, dimension and fact tables. 5. Make every step idempotent so reruns do not duplicate rows. 6. Schedule it with cron, Airflow or a workflow tool. 7. Add data quality tests and an alert on failure. 8. Document the architecture.",
+      "theory": {
+        "plan": "Build a reliable, idempotent Extract-Transform-Load (ETL) pipeline ingesting data from an HTTP API and CSV files into a PostgreSQL dimensional warehouse on an automated schedule. Plan source-to-warehouse grain, implement fault-tolerant Python extraction with retries, add validation gates before loading staging->dim/fact tables via idempotent UPSERTs, automate schedule + failure alerting + data tests, and document lineage.",
+        "techStack": [
+          { "name": "Python ETL", "why": "Cleanly handles REST API backoff/retries, file parsing, schema validation, and batch transforms." },
+          { "name": "PostgreSQL & Advanced SQL", "why": "Staging -> dim/fact tables with ON CONFLICT / MERGE ensure safe idempotent reruns." },
+          { "name": "Git & Workflow Scheduling", "why": "GitHub Actions cron or Airflow runs repeatable jobs cleanly and alerts loudly on broken upstream schemas." }
+        ],
+        "architecture": "Extract (HTTP API w/ retries + CSV reader) -> Raw Staging (`stg_*` with batch_id + loaded_at) -> Validate & Transform (row-count, non-null, range checks) -> Idempotent Warehouse Load (UPSERT `dim_*` & `fact_*`) -> Scheduled runner & alerting hook on failed checks.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Plan warehouse star schema and source contracts",
+            "whatToBuild": "Design staging, dimension, and fact SQL tables, document natural keys for idempotency, and map API + CSV source fields.",
+            "commonMistakes": [
+              "Appending directly into fact tables so re-running yesterday's job duplicates revenue.",
+              "Mixing raw uncleaned payloads directly into analytics tables without staging."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Build fault-tolerant extractors with retries and logging",
+            "whatToBuild": "Implement Python extractors pulling from the public API (with exponential backoff retries) and local CSVs with structured run logging.",
+            "commonMistakes": [
+              "Crashing silently or saving partial truncated JSON files on HTTP 429/500.",
+              "Hardcoding local file paths that fail in CI or Linux containers."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Implement transform validation and idempotent warehouse loads",
+            "whatToBuild": "Standardize types/timezones, enforce fail-loud quality assertions (not-null, positive amounts, valid FK keys), and load PostgreSQL via ON CONFLICT UPSERT.",
+            "commonMistakes": [
+              "Swallowing validation warnings instead of failing the batch before polluting dim/fact tables.",
+              "Running row-by-row slow inserts instead of batched upserts inside a transaction."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Add automated data quality tests and failure alerts",
+            "whatToBuild": "Write pytest tests proving reruns produce identical row counts (zero duplicates) and add a scheduled GitHub Actions/Airflow runner that alerts on failure.",
+            "commonMistakes": [
+              "Never testing re-running the same date batch twice back-to-back.",
+              "Ignoring silent zero-row extracts as 'passing'."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Document ETL lineage diagram and runbook",
+            "whatToBuild": "Draw a source->staging->warehouse diagram in README and explain backfill, alerting, and failure recovery steps.",
+            "commonMistakes": [
+              "Omitting instructions for manual single-day backfills.",
+              "Leaving API secrets in scripts instead of .env.example."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 45,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "etl",
+        "advanced-sql",
+        "python",
+        "postgresql",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Design warehouse schema and build extractors",
+          "commitMessage": "feat: add warehouse schema and retry-safe API/CSV extractors",
+          "description": "Staging/dim/fact SQL defined plus Python extractors with retries and logging.",
+          "expectedOutcome": "Both sources extract cleanly even across simulated transient errors.",
+          "detectionHint": "path:**/extract* OR path:**/*.sql"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Transform data with fail-loud validation checks",
+          "commitMessage": "feat: implement data cleaning transforms and fail-loud assertions",
+          "description": "Transforms normalize types and abort immediately on bad schema/nulls.",
+          "expectedOutcome": "Bad rows trigger clear validation error without corrupting warehouse.",
+          "detectionHint": "path:**/transform* OR content:assert"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Implement idempotent PostgreSQL UPSERT loads",
+          "commitMessage": "feat: load staging, dim, and fact tables idempotently",
+          "description": "Batched SQL ON CONFLICT / MERGE loads keep reruns duplicate-free.",
+          "expectedOutcome": "Re-running pipeline over identical batch produces exact same row count.",
+          "detectionHint": "content:ON CONFLICT OR content:MERGE OR content:upsert"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Schedule pipeline and add idempotency/quality tests",
+          "commitMessage": "ci: schedule ETL runs with failure alerts and idempotency tests",
+          "description": "Cron/Airflow/Actions workflow + pytest verifying idempotent loads & quality.",
+          "expectedOutcome": "Automated tests verify idempotency and CI workflow triggers cleanly.",
+          "detectionHint": "dependency:apache-airflow OR path:.github/workflows/**"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish lineage diagram and ETL runbook",
+          "commitMessage": "docs: document warehouse lineage diagram and backfill runbook",
+          "description": "Architecture diagram, backfill command, and alert guide in README.",
+          "expectedOutcome": "Clear visual lineage and run instructions documented in README.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 2,
+      "title": "Predictive Model for Sales or Churn",
+      "summary": "Build, evaluate and explain a simple prediction model.",
+      "guide": "1. Choose a prediction target such as next-month sales or customer churn. 2. Build features and keep a clear split between training and test data, with no leakage from the future. 3. Start with a simple baseline, then try regression or tree models. 4. Evaluate with suitable metrics and cross-validation. 5. Explain which features matter and where the model fails. 6. Compare against the baseline in plain language. 7. Write what decision the model would support and its limits.",
+      "theory": {
+        "plan": "Build an interpretable supervised machine-learning model where data leakage prevention and business decision utility matter more than model hype. Frame a leakage-free prediction target & cutoff date, benchmark a simple dummy baseline, train and cross-validate linear & tree-based pipelines, diagnose errors + feature importance, and communicate real deployment limits.",
+        "techStack": [
+          { "name": "Python, Pandas & Machine Learning", "why": "Scikit-learn Pipelines keep scaling/encoding strictly fit on training folds without test leakage." },
+          { "name": "Statistics", "why": "ROC-AUC, PR-AUC, MAE/RMSE, and calibration measure real decision quality beyond misleading accuracy." },
+          { "name": "Data Visualization", "why": "Confusion matrices, residuals, and SHAP/feature importance plots explain model behavior to stakeholders." }
+        ],
+        "architecture": "Time-aware cutoff snapshot -> Strict Train/Test Split (no future data leakage) -> Scikit-learn ColumnTransformer Pipeline -> Dummy Baseline -> Logistic/Linear & Gradient Boosted/Random Forest CV Comparison -> Error Analysis + Decision Limit Brief.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define prediction target and leakage-free split",
+            "whatToBuild": "Lock prediction window/cutoff date, build customer/time features strictly prior to the target outcome, and split train/test deterministically.",
+            "commonMistakes": [
+              "Using post-churn cancellation timestamps or next-month totals as features (target leakage).",
+              "Randomly splitting time-series sales rows instead of splitting chronologically."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Benchmark naive baseline model",
+            "whatToBuild": "Train DummyClassifier / DummyRegressor (or last-month naive forecast) and record holdout metrics as the floor to beat.",
+            "commonMistakes": [
+              "Celebrating 92% accuracy on an 8% churn dataset where predicting 'never churn' gets 92%.",
+              "Fitting scalers or imputers on the entire dataset before splitting."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Compare candidate models via cross-validation pipelines",
+            "whatToBuild": "Wrap preprocessing + LogisticRegression/Ridge and RandomForest/HistGradientBoosting inside scikit-learn Pipelines and evaluate via k-fold/time-series CV.",
+            "commonMistakes": [
+              "Tuning hyperparameters on the final holdout test set instead of CV validation folds.",
+              "Optimizing accuracy instead of PR-AUC, F1, or business cost-weighted recall."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Run feature importance and slice error analysis",
+            "whatToBuild": "Inspect permutation/SHAP feature importance, plot confusion matrix/residuals, and analyze false positives/negatives across customer tiers.",
+            "commonMistakes": [
+              "Relying on default Gini importance which inflates high-cardinality numerical columns.",
+              "Evaluating overall score without checking error spikes on new customers/small segments."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Write plain-language decision brief and limits",
+            "whatToBuild": "Publish README comparing model vs baseline lift, explaining exact action threshold (e.g. top-decile outreach), and listing failure cases.",
+            "commonMistakes": [
+              "Overstating model precision without showing probability calibration or drift risks.",
+              "Omitting instructions to reproduce training scores from requirements.txt."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 48,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "machine-learning",
+        "pandas",
+        "statistics",
+        "data-visualization",
+        "python"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Target definition and leakage-free split",
+          "commitMessage": "feat: define target cutoff and leakage-free train/test split",
+          "description": "Features computed strictly prior to prediction cutoff with clean split.",
+          "expectedOutcome": "Zero future-leakage features verified before modeling.",
+          "detectionHint": "content:train_test_split OR content:feature"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Evaluate dummy baseline benchmark",
+          "commitMessage": "feat: implement baseline benchmark metrics before model tuning",
+          "description": "Baseline Dummy/naive model scores recorded cleanly as performance floor.",
+          "expectedOutcome": "PR-AUC/MAE baseline numbers set clear target to beat.",
+          "detectionHint": "content:baseline OR content:DummyRegressor OR content:DummyClassifier"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Compare linear and tree pipelines with cross-validation",
+          "commitMessage": "feat: compare candidate models in sklearn CV pipelines",
+          "description": "At least two model families evaluated cleanly inside leak-free CV pipelines.",
+          "expectedOutcome": "Best model meaningfully outperforms baseline on validation folds.",
+          "detectionHint": "dependency:scikit-learn OR content:cross_val"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Feature importance and error slice analysis",
+          "commitMessage": "test: plot permutation importance and analyze model error slices",
+          "description": "Top drivers and worst-performing segments analyzed with clear plots.",
+          "expectedOutcome": "Charts and notes pinpoint top signals and where predictions fail.",
+          "detectionHint": "content:feature_importances_ OR content:shap OR content:confusion_matrix"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Decision recommendation and limitations README",
+          "commitMessage": "docs: document business action threshold and model limits in README",
+          "description": "Plain-language README translates predictions into a measurable workflow.",
+          "expectedOutcome": "Stakeholders understand lift over baseline, action threshold, and caveats.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    },
+    {
+      "level": "HARD",
+      "orderIndex": 3,
+      "title": "End-to-End Analytics Case Study",
+      "summary": "Take one business question from raw data to a presented recommendation.",
+      "guide": "1. Choose a real business question and write what decision it supports. 2. Collect and load data through a repeatable script. 3. Clean and model it in SQL, with documented assumptions. 4. Analyse with statistics and visuals, checking alternative explanations. 5. Build a dashboard for ongoing tracking. 6. Write a short report and a 5-slide presentation for a non-technical audience. 7. Record a 3-minute walkthrough and publish everything in one repository.",
+      "theory": {
+        "plan": "Synthesize every core analytics skill into one portfolio-anchoring case study tying data engineering, SQL modeling, statistical sanity checks, ongoing BI tracking, and executive storytelling together. Frame a crisp executive decision question first, automate repeatable ingestion & SQL modeling, validate alternative explanations statistically, ship a tracking dashboard + concise slide deck, and publish a walkthrough.",
+        "techStack": [
+          { "name": "ETL & Advanced SQL", "why": "Repeatable extraction and documented SQL transformation layers prove production analytical rigor." },
+          { "name": "BI Tools & Business Metrics", "why": "Pairs ad-hoc insights with an ongoing operational scorecard." },
+          { "name": "Data Storytelling & Git", "why": "Cohesive repository with code, visuals, slides, and executive summary stands out to hiring managers." }
+        ],
+        "architecture": "Reproducible load script -> Raw/Staging tables -> Documented SQL analytical model -> Statistical notebook checks + BI scorecard -> 5-slide PDF deck + Written Case Study Report + README index.",
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define business question, decision criteria, and data source",
+            "whatToBuild": "Write the core business problem statement, owner decision it unblocks, target metrics, and initial data dictionary in README/brief.",
+            "commonMistakes": [
+              "Picking an open-ended topic ('explore flights data') with zero concrete business decision.",
+              "Ignoring missing external context like seasonality or pricing changes."
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "title": "Automate repeatable ingestion and SQL cleaning model",
+            "whatToBuild": "Write a repeatable script loading data into PostgreSQL and build modular SQL views documenting cleaning rules and edge-case assumptions.",
+            "commonMistakes": [
+              "Cleaning data manually inside spreadsheet clicks that cannot be reproduced.",
+              "Not logging assumption choices (e.g. refund attribution date)."
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "title": "Run statistical deep-dive and check counter-hypotheses",
+            "whatToBuild": "Test main insight quantitatively, test at least one alternative explanation (confounder check), and build clean supporting charts.",
+            "commonMistakes": [
+              "Stopping at the first supportive correlation without checking Simpson's paradox or segment shift.",
+              "Overstating certainty on small noisy sub-samples."
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "title": "Build ongoing KPI tracking dashboard and executive deck",
+            "whatToBuild": "Create a focused BI dashboard for post-launch tracking alongside a crisp 5-slide executive PDF presentation and written report.",
+            "commonMistakes": [
+              "Filling presentation slides with code snippets instead of headline insights and dollar/metric impact.",
+              "Creating insights without suggesting how to monitor outcomes afterward."
+            ]
+          },
+          {
+            "stepNumber": 5,
+            "title": "Publish full repository and 3-minute walkthrough",
+            "whatToBuild": "Organize all SQL, Python, dashboard screenshots, 5-slide PDF, and 3-minute demo walkthrough link inside a clean portfolio README.",
+            "commonMistakes": [
+              "Shipping broken image links or empty folders.",
+              "Writing a wall of text instead of scannable Executive Summary -> Method -> Action layout."
+            ]
+          }
+        ]
+      },
+      "estimatedHours": 50,
+      "readinessImpact": 6,
+      "skillSlugs": [
+        "data-storytelling",
+        "bi-tools",
+        "etl",
+        "business-metrics",
+        "advanced-sql",
+        "git"
+      ],
+      "milestones": [
+        {
+          "orderIndex": 1,
+          "title": "Frame executive business question and decision scope",
+          "commitMessage": "docs: define business decision question and data assumptions",
+          "description": "Problem statement, stakeholder decision, and source assumptions written.",
+          "expectedOutcome": "Clear hypothesis and metric framework guide entire case study.",
+          "detectionHint": "path:README.md"
+        },
+        {
+          "orderIndex": 2,
+          "title": "Build repeatable ingestion and documented SQL model",
+          "commitMessage": "feat: add repeatable data loader and documented SQL models",
+          "description": "Repeatable Python/SQL scripts build clean analytical views cleanly.",
+          "expectedOutcome": "Dataset rebuilds deterministically from raw files with logged assumptions.",
+          "detectionHint": "path:**/*.py OR path:**/*.sql"
+        },
+        {
+          "orderIndex": 3,
+          "title": "Analyze core trends and test alternative explanations",
+          "commitMessage": "feat: quantify findings and check confounding hypotheses",
+          "description": "Deep-dive quantifies effect size and tests confounding segments.",
+          "expectedOutcome": "Findings rule out obvious confounders with clean charts.",
+          "detectionHint": "path:**/assumptions* OR content:confound"
+        },
+        {
+          "orderIndex": 4,
+          "title": "Create BI tracking dashboard and 5-slide report",
+          "commitMessage": "feat: deliver tracking dashboard, report, and 5-slide deck",
+          "description": "Tracking dashboard paired with written brief and 5-slide PDF deck.",
+          "expectedOutcome": "Non-technical slides and dashboard summarize findings clearly.",
+          "detectionHint": "path:**/*.pbix OR path:**/*.twbx OR path:**/*.pdf"
+        },
+        {
+          "orderIndex": 5,
+          "title": "Publish full case study repo and walkthrough link",
+          "commitMessage": "docs: publish complete case study portfolio README and walkthrough",
+          "description": "Polished README indexes scripts, deck, screenshots, and video link.",
+          "expectedOutcome": "Portfolio repository presents end-to-end story cleanly.",
+          "detectionHint": "path:README.md"
+        }
+      ]
+    }
+  ]
+}

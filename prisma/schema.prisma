@@ -1,0 +1,433 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum ProjectLevel {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum SkillSource {
+  RESUME
+  GITHUB
+  MANUAL
+  LEARNED
+  PORTFOLIO
+}
+
+enum MilestoneSource {
+  MANUAL
+  GITHUB
+}
+
+enum LinkKind {
+  PROJECT
+  SKILL
+}
+
+enum AccountProvider {
+  GITHUB
+}
+
+enum RoadmapStatus {
+  PENDING
+  GENERATING
+  READY
+  FAILED
+}
+
+model User {
+  id                  String              @id @default(cuid())
+  authId              String              @unique
+  fullName            String?
+  username            String?             @unique
+  email               String              @unique
+  imageUrl            String?
+  dreamRole           String?
+  targetRoleId        String?
+  skills              String[]
+  githubUrl           String?
+  linkedinUrl         String?
+  linkedinText        String?             @db.Text
+  resumeUrl           String?
+  resumePath          String?
+  portfolioUrl        String?
+  portfolioPdfPath    String?
+  dailyStudyTime      Int?
+  weeklyHours         Int?
+  timezone            String              @default("UTC")
+  onboardingCompleted Boolean             @default(false)
+  portfolioPublic     Boolean             @default(false)
+  deletedAt           DateTime?
+  notifications       Notification[]
+  aiSessions          AiSession[]
+  aiMessages          AiMessage[]
+  connectedAccounts   ConnectedAccount[]
+  resumeProfile       ResumeProfile?
+  portfolioProfile    PortfolioProfile?
+  userSkills          UserSkill[]
+  userProjects        UserProject[]
+  userRoadmaps        UserRoadmap[]
+  activityDays        ActivityDay[]
+  readinessSnapshots  ReadinessSnapshot[]
+  githubRepoCache     GithubRepoCache[]
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  @@index([targetRoleId])
+  @@index([deletedAt])
+}
+
+model ConnectedAccount {
+  id                String          @id @default(cuid())
+  userId            String
+  provider          AccountProvider
+  providerAccountId String
+  username          String?
+  accessTokenEnc    String // encrypted, server-side only
+  scopes            String?
+  connectedAt       DateTime        @default(now())
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@unique([userId, provider])
+  @@index([userId])
+}
+
+model ResumeProfile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  status     String   @default("PENDING") // PENDING, PROCESSING, READY, FAILED
+  error      String?
+  parsedJson Json // editable parsed resume (skills, education, experience)
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PortfolioProfile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  status     String   @default("PENDING") // PENDING, PROCESSING, READY, FAILED
+  error      String?
+  parsedJson Json // editable parsed portfolio (projects, tech, skills, links)
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AppConfig {
+  key         String   @id
+  value       Json
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Role {
+  id           String            @id @default(cuid())
+  slug         String            @unique // e.g. frontend, backend, fullstack, data-analyst
+  name         String
+  description  String?
+  isActive     Boolean           @default(true)
+  skills       RoleSkill[]
+  templates    ProjectTemplate[]
+  userRoadmaps UserRoadmap[]
+
+  @@index([isActive])
+}
+
+model Skill {
+  id           String                 @id @default(cuid())
+  slug         String                 @unique
+  name         String
+  category     String?
+  aliases      String[]
+  contextHints String[]
+  resources    Json? // curated [{ title, url, type }] docs & learning links
+  isActive     Boolean                @default(true)
+  roles        RoleSkill[]
+  users        UserSkill[]
+  templates    ProjectTemplateSkill[]
+  links        YoutubeLink[]
+
+  @@index([isActive])
+}
+
+model RoleSkill {
+  roleId  String
+  skillId String
+  weight  Int     @default(1)
+  isCore  Boolean @default(false)
+  role    Role    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  skill   Skill   @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, skillId])
+  @@index([skillId])
+}
+
+model ProjectTemplate {
+  id              String                 @id @default(cuid())
+  roleId          String
+  level           ProjectLevel
+  orderIndex      Int
+  title           String
+  summary         String
+  guide           String // text roadmap
+  theory          Json? // structured plain-language build theory (plan, techStack, architecture, steps)
+  estimatedHours  Int?
+  readinessImpact Int                    @default(3) // points toward the readiness score
+  role            Role                   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  milestones      MilestoneTemplate[]
+  skills          ProjectTemplateSkill[]
+  links           YoutubeLink[]
+  userProjects    UserProject[]
+
+  @@unique([roleId, level, orderIndex])
+  @@index([roleId])
+  @@index([roleId, level])
+}
+
+model ProjectTemplateSkill {
+  projectTemplateId String
+  skillId           String
+  project           ProjectTemplate @relation(fields: [projectTemplateId], references: [id], onDelete: Cascade)
+  skill             Skill           @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([projectTemplateId, skillId])
+  @@index([skillId])
+}
+
+model MilestoneTemplate {
+  id                String          @id @default(cuid())
+  projectTemplateId String
+  orderIndex        Int
+  title             String
+  description       String?
+  commitMessage     String? // conventional commit style target for GitHub matching
+  expectedOutcome   String?
+  detectionHint     String? // hint for GitHub-based detection
+  project           ProjectTemplate @relation(fields: [projectTemplateId], references: [id], onDelete: Cascade)
+  userMilestones    UserMilestone[]
+
+  @@unique([projectTemplateId, orderIndex])
+  @@index([projectTemplateId])
+}
+
+model YoutubeLink {
+  id                String           @id @default(cuid())
+  kind              LinkKind
+  url               String
+  title             String
+  channel           String?
+  qualityScore      Float            @default(0)
+  projectTemplateId String?
+  skillId           String?
+  project           ProjectTemplate? @relation(fields: [projectTemplateId], references: [id], onDelete: Cascade)
+  skill             Skill?           @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([projectTemplateId])
+  @@index([skillId])
+  @@index([kind])
+  @@index([skillId, qualityScore])
+  @@index([projectTemplateId, qualityScore])
+}
+
+model UserSkill {
+  userId     String
+  skillId    String
+  source     SkillSource
+  level      Int? // 1 to 5, optional
+  confidence Float       @default(1)
+  evidence   Json? // array of { source, detail, dismissed?, needsConfirmation? }
+  addedAt    DateTime    @default(now())
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill      Skill       @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([userId, skillId])
+  @@index([skillId])
+  @@index([userId, source])
+}
+
+model UserRoadmap {
+  id          String        @id @default(cuid())
+  userId      String
+  roleId      String
+  status      RoadmapStatus @default(PENDING)
+  error       String?
+  skillsHash  String?
+  generatedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role        Role          @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  projects    UserProject[]
+
+  @@unique([userId, roleId])
+  @@index([userId])
+  @@index([roleId])
+  @@index([status])
+  @@index([userId, updatedAt])
+  @@index([userId, status])
+}
+
+model UserProject {
+  id           String          @id @default(cuid())
+  userId       String
+  templateId   String
+  roadmapId    String?
+  rank         Int             @default(0)
+  whyForYou    String?         @db.Text
+  status       ProgressStatus  @default(NOT_STARTED)
+  repoFullName String? // optional linked GitHub repo, "owner/name"
+  progressPct  Int             @default(0)
+  startedAt    DateTime?
+  completedAt  DateTime?
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template     ProjectTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  roadmap      UserRoadmap?    @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+  milestones   UserMilestone[]
+
+  @@unique([userId, templateId])
+  @@index([templateId])
+  @@index([roadmapId])
+  @@index([userId, status])
+  @@index([userId, repoFullName])
+  @@index([userId, rank])
+}
+
+model UserMilestone {
+  id                  String            @id @default(cuid())
+  userProjectId       String
+  milestoneTemplateId String
+  status              ProgressStatus    @default(NOT_STARTED)
+  source              MilestoneSource   @default(MANUAL)
+  confidence          Float?
+  suggested           Boolean           @default(false)
+  evidence            Json?
+  completedAt         DateTime?
+  userProject         UserProject       @relation(fields: [userProjectId], references: [id], onDelete: Cascade)
+  milestoneTemplate   MilestoneTemplate @relation(fields: [milestoneTemplateId], references: [id], onDelete: Cascade)
+
+  @@unique([userProjectId, milestoneTemplateId])
+  @@index([milestoneTemplateId])
+  @@index([userProjectId, status])
+}
+
+model ActivityDay {
+  id         String   @id @default(cuid())
+  userId     String
+  date       DateTime @db.Date
+  commits    Int      @default(0)
+  milestones Int      @default(0)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model ReadinessSnapshot {
+  id               String   @id @default(cuid())
+  userId           String
+  roleId           String
+  total            Int // 0 to 100
+  skillsScore      Int // weight 45
+  projectsScore    Int // weight 35
+  consistencyScore Int // weight 20
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, roleId, createdAt])
+}
+
+model WebhookEvent {
+  id          String    @id @default(cuid())
+  deliveryId  String    @unique // GitHub delivery id, makes processing idempotent
+  event       String
+  receivedAt  DateTime  @default(now())
+  processedAt DateTime?
+
+  @@index([receivedAt])
+  @@index([processedAt, receivedAt])
+}
+
+model RateLimit {
+  key         String
+  windowStart DateTime
+  count       Int
+
+  @@id([key, windowStart])
+  @@index([windowStart])
+}
+
+model GithubRepoCache {
+  userId             String
+  repoFullName       String
+  languages          Json
+  topics             String[]
+  etag               String?
+  commitsEtag        String?
+  lastCommitSha      String?
+  lastCommitPolledAt DateTime?
+  fetchedAt          DateTime  @default(now())
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, repoFullName])
+  @@index([userId, fetchedAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  title     String    @default("Notification")
+  message   String
+  type      String?
+  link      String?
+  dedupeKey String?   @unique
+  isRead    Boolean   @default(false)
+  read      Boolean   @default(false)
+  dueAt     DateTime?
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([userId, isRead])
+  @@index([userId, isRead, createdAt])
+}
+
+model AiSession {
+  id        String      @id @default(cuid())
+  userId    String
+  title     String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  AiMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([userId, createdAt])
+}
+
+model AiMessage {
+  id        String     @id @default(cuid())
+  userId    String
+  sessionId String?
+  role      String // "user" or "assistant"
+  content   String     @db.Text
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session   AiSession? @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+
+  @@index([userId, createdAt])
+  @@index([sessionId, createdAt])
+}

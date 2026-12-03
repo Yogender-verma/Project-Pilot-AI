@@ -1,0 +1,173 @@
+[
+  {
+    "key": "scoreWeights",
+    "description": "Readiness score category weights (must sum to 100) and core skill multiplier.",
+    "value": {
+      "skills": 45,
+      "projects": 35,
+      "consistency": 20,
+      "coreSkillMultiplier": 1.5
+    }
+  },
+  {
+    "key": "extractionThresholds",
+    "description": "Confidence cutoffs for dropping, confirming, and classifying extracted skills.",
+    "value": {
+      "dropBelow": 0.25,
+      "acceptAt": 0.6,
+      "weakBelow": 0.65,
+      "contextMatchBoost": 0.15
+    }
+  },
+  {
+    "key": "sourceWeights",
+    "description": "Per-source reliability weights used in noisy-or skill confidence combination.",
+    "value": {
+      "resume": 0.75,
+      "github": 0.85,
+      "linkedin": 0.7,
+      "portfolio": 0.72,
+      "manual": 1.0,
+      "learned": 0.9
+    }
+  },
+  {
+    "key": "githubLimits",
+    "description": "GitHub API scan pagination, concurrency, recency decay, and manifest inspection settings.",
+    "value": {
+      "maxRepos": 30,
+      "maxConcurrency": 4,
+      "maxFilesScanned": 1000,
+      "recencyHalfLifeDays": 180,
+      "minRepoSizeKb": 1,
+      "manifestFiles": [
+        "package.json",
+        "requirements.txt",
+        "pom.xml",
+        "build.gradle",
+        "go.mod",
+        "Cargo.toml",
+        "composer.json",
+        "Gemfile",
+        "pubspec.yaml"
+      ],
+      "maxManifestBytes": 65536,
+      "maxWebhookBodyBytes": 262144,
+      "activityPollIntervalMinutes": 15,
+      "activityCommitPageSize": 30,
+      "activityLookbackDays": 90,
+      "maxCommitPagesPerRepo": 5,
+      "minRateLimitRemaining": 50,
+      "commitMaxExtraSuffixChars": 24,
+      "manifestSubdirs": ["frontend", "backend", "client", "server", "api"],
+      "syncStatusTtlMs": 180000
+    }
+  },
+  {
+    "key": "consistency",
+    "description": "Consistency scoring window and streak bonus parameters.",
+    "value": {
+      "windowDays": 30,
+      "streakBonusPerDay": 2,
+      "maxStreakBonus": 20
+    }
+  },
+  {
+    "key": "roadmap",
+    "description": "Roadmap project counts per difficulty level and explanation prompt parameters.",
+    "value": {
+      "projectsPerLevel": 3,
+      "topMissingSkillsForWhy": 5,
+      "milestonesPerProject": 5
+    }
+  },
+  {
+    "key": "aiLimits",
+    "description": "Timeouts, prompt budgets, history limits, and resume parsing bounds.",
+    "value": {
+      "jsonTimeoutMs": 15000,
+      "streamTimeoutMs": 25000,
+      "maxPromptTokens": 4000,
+      "maxChatHistoryMessages": 20,
+      "maxChatHistoryTokens": 3000,
+      "maxResumeChars": 25000,
+      "maxPdfPages": 10,
+      "maxPdfBytes": 10485760,
+      "mentorTitleMaxChars": 50,
+      "maxChatSessionsListed": 50
+    }
+  },
+  {
+    "key": "learningPath",
+    "description": "Learning path missing skill count and video ordering limits.",
+    "value": {
+      "topMissingSkills": 6,
+      "videosPerSkill": 3,
+      "videosPerProject": 3
+    }
+  },
+  {
+    "key": "youtube",
+    "description": "YouTube Data API v3 filtering and daily quota tracking limits.",
+    "value": {
+      "maxResultsPerQuery": 5,
+      "minDurationSeconds": 180,
+      "maxDurationSeconds": 7200,
+      "language": "en",
+      "minLikeViewRatio": 0.01,
+      "dailyQuotaUnits": 9000,
+      "searchCostUnits": 100,
+      "videoDetailsCostUnits": 1,
+      "projectMinRelevanceScore": 2,
+      "projectNeedsReviewScore": 6.5,
+      "linkCheckTimeoutMs": 8000,
+      "linkCheckConcurrency": 6
+    }
+  },
+  {
+    "key": "rateLimits",
+    "description": "DB-backed fixed-window rate limits per endpoint.",
+    "value": {
+      "chatMax": 20,
+      "chatWindowMs": 60000,
+      "resumeUploadMax": 10,
+      "resumeUploadWindowMs": 300000,
+      "resumeParseMax": 10,
+      "resumeParseWindowMs": 300000,
+      "portfolioUploadMax": 10,
+      "portfolioUploadWindowMs": 300000,
+      "roadmapGenerateMax": 5,
+      "roadmapGenerateWindowMs": 600000,
+      "githubSyncMax": 10,
+      "githubSyncWindowMs": 300000,
+      "rebuildMax": 15,
+      "rebuildWindowMs": 300000,
+      "roleChangeMax": 5,
+      "roleChangeWindowMs": 600000,
+      "roleChangeDailyMax": 10,
+      "roleChangeDailyWindowMs": 86400000,
+      "authIpMax": 120,
+      "authIpWindowMs": 900000,
+      "authEmailMax": 5,
+      "authEmailWindowMs": 900000
+    }
+  },
+  {
+    "key": "cache",
+    "description": "Cache TTLs, database pool bounds, and cleanup retention windows.",
+    "value": {
+      "configTtlMs": 60000,
+      "skillAliasTtlMs": 60000,
+      "repoCacheTtlHours": 12,
+      "webhookRetentionDays": 30,
+      "rateLimitRetentionDays": 2,
+      "catalogRevalidateSeconds": 300,
+      "userSummarySeconds": 15,
+      "prismaPoolMax": 5,
+      "prismaPoolIdleTimeoutMs": 10000,
+      "prismaPoolConnectTimeoutMs": 15000,
+      "prismaStatementTimeoutMs": 15000,
+      "resumeSignedUrlSeconds": 300
+    }
+  }
+]

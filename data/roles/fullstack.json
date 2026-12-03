@@ -1,0 +1,192 @@
+{
+  "slug": "fullstack",
+  "name": "Full Stack Developer",
+  "description": "Builds complete web applications end to end: user interface, server, database and deployment.",
+  "skills": [
+    {
+      "skillSlug": "javascript",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "typescript",
+      "weight": 7,
+      "isCore": false
+    },
+    {
+      "skillSlug": "html",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "css",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "react",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "nextjs",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "nodejs",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "express",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "rest-api",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "sql",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "postgresql",
+      "weight": 7,
+      "isCore": false
+    },
+    {
+      "skillSlug": "orm",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "authentication",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "git",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "docker",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "ci-cd",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "testing",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "frontend-testing",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "state-management",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "data-fetching",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "api-design",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "security",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "database-design",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "cloud-deployment",
+      "weight": 6,
+      "isCore": true
+    },
+    {
+      "skillSlug": "payments",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "tailwind",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "responsive-design",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "web-performance",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "redis",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "caching",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "websockets",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "accessibility",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "mongodb",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "http",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "build-tools",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "linux",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "system-design",
+      "weight": 3,
+      "isCore": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ALTER TABLE "GithubRepoCache"
+  ADD COLUMN IF NOT EXISTS "commitsEtag" TEXT,
+  ADD COLUMN IF NOT EXISTS "lastCommitSha" TEXT,
+  ADD COLUMN IF NOT EXISTS "lastCommitPolledAt" TIMESTAMP(3);

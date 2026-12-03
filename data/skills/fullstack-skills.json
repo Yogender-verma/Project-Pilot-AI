@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "cloud-deployment",
+    "name": "Cloud Deployment",
+    "category": "devops",
+    "aliases": [
+      "vercel",
+      "netlify",
+      "render",
+      "heroku",
+      "aws",
+      "railway",
+      "deployed app",
+      "hosting",
+      "azure",
+      "gcp"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Vercel Deployments Documentation",
+        "url": "https://vercel.com/docs/deployments",
+        "type": "docs"
+      },
+      {
+        "title": "MDN: Publishing Your Website",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website",
+        "type": "guide"
+      },
+      {
+        "title": "The Twelve-Factor App Methodology",
+        "url": "https://12factor.net/",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "payments",
+    "name": "Payment Integration",
+    "category": "integration",
+    "aliases": [
+      "stripe",
+      "razorpay",
+      "paypal",
+      "checkout session",
+      "payment gateway",
+      "webhooks payments"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Stripe Checkout Quickstart",
+        "url": "https://docs.stripe.com/checkout/quickstart",
+        "type": "docs"
+      },
+      {
+        "title": "Stripe Webhooks Guide",
+        "url": "https://docs.stripe.com/webhooks",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "database-design",
+    "name": "Database Design",
+    "category": "database",
+    "aliases": [
+      "er diagram",
+      "schema design",
+      "normalization",
+      "indexing",
+      "database schema",
+      "data modeling"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "PostgreSQL Data Modeling & Constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+        "type": "docs"
+      },
+      {
+        "title": "PostgreSQL Indexes Guide",
+        "url": "https://www.postgresql.org/docs/current/indexes.html",
+        "type": "guide"
+      },
+      {
+        "title": "Prisma Schema Data Model Reference",
+        "url": "https://www.prisma.io/docs/orm/prisma-schema/data-model/models",
+        "type": "reference"
+      }
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "slug": "frontend",
+  "name": "Frontend Developer",
+  "description": "Builds the user-facing parts of websites and web apps: layouts, interactions, state and performance.",
+  "skills": [
+    {
+      "skillSlug": "html",
+      "weight": 7,
+      "isCore": true
+    },
+    {
+      "skillSlug": "css",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "javascript",
+      "weight": 10,
+      "isCore": true
+    },
+    {
+      "skillSlug": "dom",
+      "weight": 6,
+      "isCore": true
+    },
+    {
+      "skillSlug": "typescript",
+      "weight": 7,
+      "isCore": false
+    },
+    {
+      "skillSlug": "react",
+      "weight": 10,
+      "isCore": true
+    },
+    {
+      "skillSlug": "nextjs",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "tailwind",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "responsive-design",
+      "weight": 7,
+      "isCore": true
+    },
+    {
+      "skillSlug": "accessibility",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "state-management",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "data-fetching",
+      "weight": 7,
+      "isCore": true
+    },
+    {
+      "skillSlug": "web-performance",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "frontend-testing",
+      "weight": 5,
+      "isCore": false
+    },
+    {
+      "skillSlug": "testing",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "build-tools",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "git",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "ui-design",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "vue",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "angular",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "rest-api",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "http",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "authentication",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "ci-cd",
+      "weight": 2,
+      "isCore": false
+    },
+    {
+      "skillSlug": "security",
+      "weight": 2,
+      "isCore": false
+    }
+  ]
+}

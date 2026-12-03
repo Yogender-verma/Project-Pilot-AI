@@ -1,0 +1,326 @@
+[
+  {
+    "slug": "excel",
+    "name": "Excel and Spreadsheets",
+    "category": "tool",
+    "aliases": [
+      "microsoft excel",
+      "google sheets",
+      "spreadsheets",
+      "pivot tables",
+      "vlookup",
+      "xlookup",
+      "excel formulas"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Microsoft Excel Help & Learning",
+        "url": "https://support.microsoft.com/en-us/excel",
+        "type": "docs"
+      },
+      {
+        "title": "Excel Functions Reference",
+        "url": "https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "statistics",
+    "name": "Statistics",
+    "category": "analysis",
+    "aliases": [
+      "descriptive statistics",
+      "hypothesis testing",
+      "p-value",
+      "confidence interval",
+      "correlation",
+      "regression analysis",
+      "probability",
+      "distributions"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "NIST Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/",
+        "type": "reference"
+      },
+      {
+        "title": "SciPy Statistical Functions (scipy.stats)",
+        "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+        "type": "docs"
+      }
+    ]
+  },
+  {
+    "slug": "advanced-sql",
+    "name": "Advanced SQL",
+    "category": "database",
+    "aliases": [
+      "window functions",
+      "cte",
+      "common table expressions",
+      "subqueries",
+      "aggregations",
+      "group by",
+      "sql analytics"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "PostgreSQL Window Functions Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "type": "docs"
+      },
+      {
+        "title": "PostgreSQL WITH Queries (Common Table Expressions)",
+        "url": "https://www.postgresql.org/docs/current/queries-with.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "pandas",
+    "name": "Pandas and NumPy",
+    "category": "library",
+    "aliases": [
+      "numpy",
+      "dataframe",
+      "jupyter",
+      "jupyter notebook",
+      "google colab",
+      "data analysis with python"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "pandas Getting Started Tutorials",
+        "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+        "type": "docs"
+      },
+      {
+        "title": "NumPy Absolute Basics for Beginners",
+        "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "data-cleaning",
+    "name": "Data Cleaning",
+    "category": "analysis",
+    "aliases": [
+      "data wrangling",
+      "data preprocessing",
+      "missing values",
+      "outliers",
+      "data quality",
+      "deduplication"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "pandas Working with Missing Data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+        "type": "docs"
+      },
+      {
+        "title": "scikit-learn Preprocessing Data Guide",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "data-visualization",
+    "name": "Data Visualization",
+    "category": "analysis",
+    "aliases": [
+      "matplotlib",
+      "seaborn",
+      "plotly",
+      "charts",
+      "data visualisation",
+      "visualizations"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Matplotlib Tutorials",
+        "url": "https://matplotlib.org/stable/tutorials/index.html",
+        "type": "docs"
+      },
+      {
+        "title": "Seaborn User Guide & Tutorial",
+        "url": "https://seaborn.pydata.org/tutorial.html",
+        "type": "guide"
+      },
+      {
+        "title": "Plotly Python Graphing Library",
+        "url": "https://plotly.com/python/",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "bi-tools",
+    "name": "BI Tools and Dashboards",
+    "category": "tool",
+    "aliases": [
+      "power bi",
+      "tableau",
+      "looker studio",
+      "metabase",
+      "dashboards",
+      "business intelligence",
+      "dax"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Microsoft Power BI Documentation",
+        "url": "https://learn.microsoft.com/en-us/power-bi/",
+        "type": "docs"
+      },
+      {
+        "title": "Metabase Documentation",
+        "url": "https://www.metabase.com/docs/latest/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "data-storytelling",
+    "name": "Data Storytelling",
+    "category": "communication",
+    "aliases": [
+      "business insights",
+      "storytelling with data",
+      "stakeholder reporting",
+      "insight presentation",
+      "executive summary"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Data-to-Viz: Choosing the Right Chart",
+        "url": "https://www.data-to-viz.com/",
+        "type": "guide"
+      },
+      {
+        "title": "Storytelling with Data Blog & Guides",
+        "url": "https://www.storytellingwithdata.com/blog",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "business-metrics",
+    "name": "Business Metrics",
+    "category": "domain",
+    "aliases": [
+      "kpi",
+      "kpis",
+      "business metrics",
+      "retention",
+      "conversion rate",
+      "churn",
+      "cohort analysis",
+      "funnel analysis"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "PostHog Product Analytics Documentation",
+        "url": "https://posthog.com/docs/product-analytics",
+        "type": "docs"
+      },
+      {
+        "title": "Amplitude North Star Playbook",
+        "url": "https://amplitude.com/north-star",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "ab-testing",
+    "name": "A/B Testing",
+    "category": "analysis",
+    "aliases": [
+      "a/b test",
+      "split testing",
+      "experimentation",
+      "experiment design",
+      "statistical significance"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Evan Miller's A/B Testing Tools & Guides",
+        "url": "https://www.evanmiller.org/ab-testing/",
+        "type": "reference"
+      },
+      {
+        "title": "SciPy Hypothesis Tests Reference",
+        "url": "https://docs.scipy.org/doc/scipy/reference/stats.html#hypothesis-tests",
+        "type": "docs"
+      }
+    ]
+  },
+  {
+    "slug": "etl",
+    "name": "ETL and Data Pipelines",
+    "category": "engineering",
+    "aliases": [
+      "data pipeline",
+      "extract transform load",
+      "airflow",
+      "data warehouse",
+      "elt",
+      "dbt",
+      "scheduled jobs"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "dbt Documentation: Build Data Models",
+        "url": "https://docs.getdbt.com/docs/build/models",
+        "type": "docs"
+      },
+      {
+        "title": "Apache Airflow Documentation",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "machine-learning",
+    "name": "Machine Learning Basics",
+    "category": "analysis",
+    "aliases": [
+      "scikit-learn",
+      "sklearn",
+      "regression model",
+      "classification",
+      "forecasting",
+      "predictive modeling",
+      "feature engineering"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "scikit-learn User Guide",
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "type": "docs"
+      },
+      {
+        "title": "Google Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "type": "course"
+      }
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "slug": "data-analyst",
+  "name": "Data Analyst",
+  "description": "Turns raw data into clear answers using SQL, spreadsheets, Python and dashboards, and explains the findings to decision makers.",
+  "skills": [
+    {
+      "skillSlug": "sql",
+      "weight": 10,
+      "isCore": true
+    },
+    {
+      "skillSlug": "excel",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "statistics",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "python",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "pandas",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "data-cleaning",
+      "weight": 9,
+      "isCore": true
+    },
+    {
+      "skillSlug": "data-visualization",
+      "weight": 8,
+      "isCore": true
+    },
+    {
+      "skillSlug": "bi-tools",
+      "weight": 7,
+      "isCore": true
+    },
+    {
+      "skillSlug": "advanced-sql",
+      "weight": 7,
+      "isCore": false
+    },
+    {
+      "skillSlug": "data-storytelling",
+      "weight": 7,
+      "isCore": true
+    },
+    {
+      "skillSlug": "business-metrics",
+      "weight": 6,
+      "isCore": false
+    },
+    {
+      "skillSlug": "ab-testing",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "etl",
+      "weight": 4,
+      "isCore": false
+    },
+    {
+      "skillSlug": "machine-learning",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "postgresql",
+      "weight": 3,
+      "isCore": false
+    },
+    {
+      "skillSlug": "git",
+      "weight": 4,
+      "isCore": false
+    }
+  ]
+}

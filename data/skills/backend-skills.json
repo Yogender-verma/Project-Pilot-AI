@@ -1,0 +1,635 @@
+[
+  {
+    "slug": "javascript",
+    "name": "JavaScript",
+    "category": "language",
+    "aliases": [
+      "js",
+      "ecmascript",
+      "es6",
+      "es2015"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN JavaScript Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+        "type": "docs"
+      },
+      {
+        "title": "JavaScript.info Modern Tutorial",
+        "url": "https://javascript.info/",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "typescript",
+    "name": "TypeScript",
+    "category": "language",
+    "aliases": [
+      "ts"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "TypeScript Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+        "type": "docs"
+      },
+      {
+        "title": "Total TypeScript Beginners Tutorial",
+        "url": "https://www.totaltypescript.com/tutorials/beginners-typescript",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "nodejs",
+    "name": "Node.js",
+    "category": "runtime",
+    "aliases": [
+      "node",
+      "node.js",
+      "node js"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Node.js Official Introduction",
+        "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+        "type": "docs"
+      },
+      {
+        "title": "Node.js API Reference",
+        "url": "https://nodejs.org/api/",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "express",
+    "name": "Express.js",
+    "category": "framework",
+    "aliases": [
+      "express",
+      "expressjs",
+      "express.js"
+    ],
+    "contextHints": [
+      "node.js",
+      "api",
+      "middleware"
+    ],
+    "resources": [
+      {
+        "title": "Express.js Getting Started & Routing",
+        "url": "https://expressjs.com/en/starter/basic-routing.html",
+        "type": "docs"
+      },
+      {
+        "title": "Express.js Middleware Guide",
+        "url": "https://expressjs.com/en/guide/using-middleware.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "rest-api",
+    "name": "REST APIs",
+    "category": "concept",
+    "aliases": [
+      "rest",
+      "restful",
+      "restful api",
+      "rest api",
+      "web api"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: Overview of HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+        "type": "docs"
+      },
+      {
+        "title": "Microsoft Azure REST API Design Best Practices",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "http",
+    "name": "HTTP",
+    "category": "concept",
+    "aliases": [
+      "http protocol",
+      "status codes",
+      "http methods"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: HTTP Response Status Codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+        "type": "reference"
+      },
+      {
+        "title": "MDN: HTTP Request Methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+        "type": "docs"
+      }
+    ]
+  },
+  {
+    "slug": "api-design",
+    "name": "API Design",
+    "category": "concept",
+    "aliases": [
+      "openapi",
+      "swagger",
+      "api versioning",
+      "pagination"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "OpenAPI Specification Guide",
+        "url": "https://swagger.io/docs/specification/v3_0/about/",
+        "type": "docs"
+      },
+      {
+        "title": "Google API Improvement Proposals (Design Guide)",
+        "url": "https://google.aip.dev/general",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "sql",
+    "name": "SQL",
+    "category": "database",
+    "aliases": [
+      "structured query language",
+      "joins",
+      "queries"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "PostgreSQL SQL Language Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+        "type": "docs"
+      },
+      {
+        "title": "SQLite Query Language Reference",
+        "url": "https://www.sqlite.org/lang.html",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "postgresql",
+    "name": "PostgreSQL",
+    "category": "database",
+    "aliases": [
+      "postgres",
+      "psql",
+      "pg"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "PostgreSQL Official Documentation",
+        "url": "https://www.postgresql.org/docs/current/index.html",
+        "type": "docs"
+      },
+      {
+        "title": "PostgreSQL Concurrency Control & Transactions",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "mongodb",
+    "name": "MongoDB",
+    "category": "database",
+    "aliases": [
+      "mongo",
+      "mongoose",
+      "nosql"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MongoDB CRUD Operations Manual",
+        "url": "https://www.mongodb.com/docs/manual/crud/",
+        "type": "docs"
+      },
+      {
+        "title": "MongoDB Schema Design Patterns",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "orm",
+    "name": "ORM",
+    "category": "tool",
+    "aliases": [
+      "prisma",
+      "sequelize",
+      "typeorm",
+      "drizzle",
+      "sqlalchemy",
+      "hibernate"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Prisma ORM Getting Started",
+        "url": "https://www.prisma.io/docs/getting-started",
+        "type": "docs"
+      },
+      {
+        "title": "Prisma Migrate Workflow Guide",
+        "url": "https://www.prisma.io/docs/orm/prisma-migrate/getting-started",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "redis",
+    "name": "Redis",
+    "category": "database",
+    "aliases": [
+      "redis cache",
+      "ioredis"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Redis Data Types Documentation",
+        "url": "https://redis.io/docs/latest/develop/data-types/",
+        "type": "docs"
+      },
+      {
+        "title": "Redis Caching Strategies Guide",
+        "url": "https://redis.io/docs/latest/develop/use/patterns/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "caching",
+    "name": "Caching",
+    "category": "concept",
+    "aliases": [
+      "cache",
+      "cdn",
+      "memoization",
+      "ttl"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: HTTP Caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+        "type": "docs"
+      },
+      {
+        "title": "AWS Caching Best Practices",
+        "url": "https://aws.amazon.com/caching/best-practices/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "authentication",
+    "name": "Authentication",
+    "category": "security",
+    "aliases": [
+      "jwt",
+      "oauth",
+      "session auth",
+      "bcrypt",
+      "login system",
+      "authorization",
+      "rbac"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+        "type": "reference"
+      },
+      {
+        "title": "Supabase Auth Documentation",
+        "url": "https://supabase.com/docs/guides/auth",
+        "type": "docs"
+      }
+    ]
+  },
+  {
+    "slug": "security",
+    "name": "Backend Security",
+    "category": "security",
+    "aliases": [
+      "owasp",
+      "cors",
+      "csrf",
+      "xss",
+      "sql injection",
+      "helmet",
+      "input validation"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "OWASP Top 10 Web Application Security Risks",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "type": "reference"
+      },
+      {
+        "title": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "testing",
+    "name": "Testing",
+    "category": "quality",
+    "aliases": [
+      "unit testing",
+      "integration testing",
+      "jest",
+      "vitest",
+      "mocha",
+      "supertest",
+      "pytest",
+      "junit"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Vitest Guide",
+        "url": "https://vitest.dev/guide/",
+        "type": "docs"
+      },
+      {
+        "title": "Node.js Test Runner Documentation",
+        "url": "https://nodejs.org/api/test.html",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "git",
+    "name": "Git",
+    "category": "tool",
+    "aliases": [
+      "github",
+      "version control",
+      "git flow",
+      "pull request"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "type": "docs"
+      },
+      {
+        "title": "GitHub Git Cheat Sheet & Guides",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "category": "devops",
+    "aliases": [
+      "dockerfile",
+      "docker compose",
+      "containers",
+      "containerization"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Docker Official Getting Started Guide",
+        "url": "https://docs.docker.com/get-started/",
+        "type": "docs"
+      },
+      {
+        "title": "Docker Compose Overview",
+        "url": "https://docs.docker.com/compose/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "ci-cd",
+    "name": "CI/CD",
+    "category": "devops",
+    "aliases": [
+      "github actions",
+      "gitlab ci",
+      "jenkins",
+      "continuous integration",
+      "continuous deployment"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "GitHub Actions Quickstart",
+        "url": "https://docs.github.com/en/actions/get-started/quickstart",
+        "type": "docs"
+      },
+      {
+        "title": "Building & Testing Node.js with GitHub Actions",
+        "url": "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-nodejs",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "linux",
+    "name": "Linux",
+    "category": "devops",
+    "aliases": [
+      "bash",
+      "shell scripting",
+      "ubuntu",
+      "command line",
+      "ssh"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "GNU Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html",
+        "type": "reference"
+      },
+      {
+        "title": "Ubuntu Command Line for Beginners",
+        "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "websockets",
+    "name": "WebSockets",
+    "category": "concept",
+    "aliases": [
+      "socket.io",
+      "websocket",
+      "ws",
+      "real-time",
+      "realtime"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "MDN: The WebSocket API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+        "type": "docs"
+      },
+      {
+        "title": "Socket.IO Documentation",
+        "url": "https://socket.io/docs/v4/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "message-queues",
+    "name": "Message Queues",
+    "category": "architecture",
+    "aliases": [
+      "bullmq",
+      "rabbitmq",
+      "kafka",
+      "sqs",
+      "job queue",
+      "background jobs",
+      "pub/sub"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "BullMQ Documentation",
+        "url": "https://docs.bullmq.io/",
+        "type": "docs"
+      },
+      {
+        "title": "RabbitMQ Tutorials",
+        "url": "https://www.rabbitmq.com/tutorials",
+        "type": "course"
+      }
+    ]
+  },
+  {
+    "slug": "system-design",
+    "name": "System Design",
+    "category": "architecture",
+    "aliases": [
+      "microservices",
+      "scalability",
+      "load balancing",
+      "api gateway",
+      "distributed systems"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "AWS Well-Architected Reliability Pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+        "type": "guide"
+      },
+      {
+        "title": "Microsoft Azure Cloud Design Patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+        "type": "reference"
+      }
+    ]
+  },
+  {
+    "slug": "graphql",
+    "name": "GraphQL",
+    "category": "concept",
+    "aliases": [
+      "apollo",
+      "graphql api"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "GraphQL Official Introduction",
+        "url": "https://graphql.org/learn/",
+        "type": "docs"
+      },
+      {
+        "title": "Apollo GraphQL Server Documentation",
+        "url": "https://www.apollographql.com/docs/apollo-server/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "python",
+    "name": "Python",
+    "category": "language",
+    "aliases": [
+      "django",
+      "flask",
+      "fastapi"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Python Official Tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html",
+        "type": "docs"
+      },
+      {
+        "title": "FastAPI Official Tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/",
+        "type": "guide"
+      }
+    ]
+  },
+  {
+    "slug": "java",
+    "name": "Java",
+    "category": "language",
+    "aliases": [
+      "spring",
+      "spring boot",
+      "jvm"
+    ],
+    "contextHints": [],
+    "resources": [
+      {
+        "title": "Oracle Java Documentation & Tutorials",
+        "url": "https://dev.java/learn/",
+        "type": "docs"
+      },
+      {
+        "title": "Spring Boot Reference Documentation",
+        "url": "https://docs.spring.io/spring-boot/index.html",
+        "type": "guide"
+      }
+    ]
+  }
+]
